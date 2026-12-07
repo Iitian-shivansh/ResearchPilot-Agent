@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-multi-01",
+  "question": "The knowledge base names the erasure-coding scheme Project Halcyon uses. Who invented that scheme, and in what year was it first published? Use the knowledge base and the web, and cite both.",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T11:35:13+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:959cd0903e9a170da6e9dd7720f8bd111514c54539a6d652f2f842e57e1ee9fd",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Query the knowledge base to identify the specific erasure-coding scheme used by Project Halcyon.\n2. Search the web for the historical origin of that specific scheme, identifying the inventors and the year of first publication.\n3. Cross-reference the web findings with the knowledge base to verify consistency and compile citations from both sources.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 71,
+              "prompt_tokens": 118,
+              "total_tokens": 189,
+              "completion_time": 0.148692545,
+              "completion_tokens_details": null,
+              "prompt_time": 0.009564922,
+              "prompt_tokens_details": null,
+              "queue_time": 0.056561298,
+              "total_time": 0.158257467
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_3f7cb2e2dd",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b22-ff15-7f93-9c60-b8edbf3f522f-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 118,
+            "output_tokens": 71,
+            "total_tokens": 189
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 118,
+        "output_tokens": 71,
+        "total_tokens": 189
+      },
+      "latency_ms": 397.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:7150b051c9197fee1cf3055ce1a3a4e292014e9beb6e4ff12d4722f35866ee7d",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "yrhypyb6b",
+                "function": {
+                  "arguments": "{\"query\":\"What erasure-coding scheme does Project Halcyon use?\"}",
+                  "name": "query_knowledge_base"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 39,
+              "prompt_tokens": 669,
+              "total_tokens": 708,
+              "completion_time": 0.203588958,
+              "completion_tokens_details": null,
+              "prompt_time": 0.059537789,
+              "prompt_tokens_details": null,
+              "queue_time": 0.06389809,
+              "total_time": 0.263126747
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_3f7cb2e2dd",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b23-00a4-7d43-9e94-d6fa93b05830-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "What erasure-coding scheme does Project Halcyon use?"
+              },
+              "id": "yrhypyb6b",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 669,
+            "output_tokens": 39,
+            "total_tokens": 708
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 669,
+        "output_tokens": 39,
+        "total_tokens": 708
+      },
+      "latency_ms": 4498.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:73b2e466bb44a8734d1bc1bd3c6be0c50d2e857d57d1afebb7df2f65eb1adf43",
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: parameters for tool tavily_search did not match schema: errors: [missing properties: 'query']\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': 'The knowledge base identifies the scheme as **Reed-Solomon erasure coding** [KB-1]. Now let me search the web for the historical origin of Reed-Solomon codes.\\n\\n<tool_call>\\n<function=tavily_search>\\n< parameter>\\nReed-Solomon codes inventors first publication year history\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      },
+      "latency_ms": 6692.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:46fdee7b00a259f01e53c80d171ed6af910e5e70e59dced4a9926b4633b94b14",
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_knight_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_knight_base>\\n<parameter=query>\\nReed-Solomon erasure coding inventors first publication year\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      },
+      "latency_ms": 12515.9
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "What erasure-coding scheme does Project Halcyon use?"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.749]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip... [truncated]\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.661]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Remaining results truncated to fit token limits]\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip\", \"score\": 0.74916077, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.66146195, \"title\": \"\"}]}",
+      "latency_ms": 5308.1
+    }
+  ]
+}

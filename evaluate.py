@@ -1,7 +1,17 @@
-"""Reproducible Milestone 2 benchmark runner.
+"""ResearchPilot evaluation runner.
 
-Offline is deliberately the default and never constructs the production agent.
-Use ``--live`` only when network-backed evaluation is explicitly requested.
+Three modes:
+
+- default (offline): the milestone2 **grader self-test**. Fixture states are
+  built from each case's expected values; the agent is never run. This checks
+  the grader and metrics code, not the agent.
+- ``--replay``: the agent_v1 suite. The real agent graph runs end to end on
+  recorded model and tool responses (cassettes), offline and deterministic.
+- ``--record``: runs agent_v1 against live providers and writes the cassettes
+  that ``--replay`` uses. Needs API keys and the benchmark KB collection.
+
+``--live`` (milestone2 against live providers) is kept for compatibility, but
+milestone2 questions are synthetic placeholders; use ``--record`` instead.
 """
 
 from __future__ import annotations
@@ -20,6 +30,16 @@ from src.evaluation import (
 ROOT = Path(__file__).parent
 BENCHMARK = ROOT / "benchmark" / "milestone2_v1.json"
 THRESHOLDS = ROOT / "benchmark" / "thresholds.json"
+AGENT_BENCHMARK = ROOT / "benchmark" / "agent_v1.json"
+AGENT_THRESHOLDS = ROOT / "benchmark" / "thresholds_agent_v1.json"
+AGENT_CASSETTES = ROOT / "benchmark" / "cassettes" / "agent_v1"
+RESULTS = ROOT / "results"
+SELF_TEST_NOTE = (
+    "> **Grader self-test.** These fixture states are built from each case's expected values and\n"
+    "> never run the agent, so they test the grader and metrics code, not agent quality.\n"
+    "> Real agent runs (recorded, then replayed in CI) are in\n"
+    "> [`results/agent_v1_replay.md`](results/agent_v1_replay.md).\n\n"
+)
 
 
 def _fixture(case):
@@ -97,6 +117,8 @@ def run_offline_evaluation(selected_cases=None, write_outputs: bool = True) -> i
     if write_outputs:
         (ROOT / "evaluation-results.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     markdown = render_evaluation_markdown(results)
+    title, _, body = markdown.partition("\n\n")
+    markdown = f"{title}\n\n{SELF_TEST_NOTE}{body}"
     markdown += (
         "\n## Metric definitions\n\n"
         "- **Expected-behavior pass rate:** correctly handled cases / attempted cases; includes expected failures and abstentions.\n"
@@ -115,6 +137,13 @@ def run_offline_evaluation(selected_cases=None, write_outputs: bool = True) -> i
 
 
 def _check_live_configuration() -> list[str]:
+    """Load .env (like the app does) and report missing live-provider settings.
+
+    Only the live paths call this, so the offline modes never read credentials.
+    """
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
     required = ("GROQ_API_KEY", "TAVILY_API_KEY", "GEMINI_API_KEY", "QDRANT_URL", "QDRANT_API_KEY")
     return [name for name in required if not os.getenv(name)]
 
@@ -169,9 +198,66 @@ def run_live_evaluation(limit=None, categories=None, thresholds_path=None) -> in
     return 0 if summary["regression_passed"] and not errored else 1
 
 
+def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
+                    write_outputs: bool = True) -> int:
+    """Record (live) or replay (offline) the agent_v1 suite through the real graph."""
+
+    from src.evals.agent_runs import load_agent_benchmark, render_markdown, run_suite, summarize
+    from src.tools import get_tools
+
+    meta, cases = load_agent_benchmark(AGENT_BENCHMARK)
+    if categories:
+        cases = tuple(case for case in cases if case.category in categories)
+    if limit:
+        cases = cases[:limit]
+    if not cases:
+        raise ValueError("no agent_v1 cases selected")
+    llm_factory, model_name = None, ""
+    if mode == "record":
+        missing = _check_live_configuration()
+        if missing:
+            raise SystemExit("Record mode requires configuration; missing: " + ", ".join(missing))
+        os.environ["KB_COLLECTION"] = kb_collection or meta.get("kb_collection", "researchpilot_bench")
+        from langchain_groq import ChatGroq
+        from src.agent import DEFAULT_MODEL
+
+        model_name = DEFAULT_MODEL
+        # A bounded timeout stops one hung request from stalling a recording for minutes.
+        llm_factory = lambda: ChatGroq(model=DEFAULT_MODEL, temperature=0, timeout=120, max_retries=2)  # noqa: E731
+    rows = run_suite(mode, cases, AGENT_CASSETTES, tools_factory=get_tools,
+                     llm_factory=llm_factory, model_name=model_name, suite=meta["benchmark_version"])
+    if mode == "record":
+        # Report what replay of the full suite now gives, so the tracked report stays consistent.
+        _, all_cases = load_agent_benchmark(AGENT_BENCHMARK)
+        rows = run_suite("replay", all_cases, AGENT_CASSETTES, tools_factory=get_tools)
+    thresholds = (
+        json.loads(AGENT_THRESHOLDS.read_text(encoding="utf-8")) if AGENT_THRESHOLDS.exists() else None
+    )
+    summary = summarize(rows, thresholds)
+    markdown = render_markdown(meta, rows, summary)
+    partial = mode == "replay" and bool(categories or limit)
+    if write_outputs and not partial:
+        RESULTS.mkdir(exist_ok=True)
+        (RESULTS / "agent_v1_replay.json").write_text(
+            json.dumps({"benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
+                        "summary": summary, "results": rows}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        (RESULTS / "agent_v1_replay.md").write_text(markdown, encoding="utf-8")
+    print(markdown)
+    return 0 if summary["regression_passed"] else 1
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run ResearchPilot's Milestone 2 benchmark.")
-    parser.add_argument("--live", action="store_true", help="Opt in to network-backed evaluation.")
+    parser.add_argument("--live", action="store_true",
+                        help="milestone2 against live providers (placeholder questions; prefer --record).")
+    parser.add_argument("--record", action="store_true",
+                        help="agent_v1: run live and write cassettes (needs keys and the benchmark KB).")
+    parser.add_argument("--replay", action="store_true",
+                        help="agent_v1: replay cassettes through the real graph, offline.")
+    parser.add_argument("--kb-collection", default=None,
+                        help="Record mode: Qdrant collection holding benchmark/kb_fixture.")
     parser.add_argument("--limit", type=int, default=None, help="Limit selected benchmark cases.")
     parser.add_argument("--category", action="append", help="Restrict cases by category.")
     parser.add_argument(
@@ -184,6 +270,11 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     selected = set(args.category or [])
+    if sum((args.live, args.record, args.replay)) > 1:
+        parser.error("choose at most one of --live, --record, --replay")
+    if args.record or args.replay:
+        raise SystemExit(run_agent_suite("record" if args.record else "replay", selected or None,
+                                         args.limit, args.kb_collection, not args.no_write))
     raise SystemExit(
         run_live_evaluation(args.limit, selected, args.thresholds) if args.live
         else run_offline_evaluation(selected or None, write_outputs=not args.no_write)

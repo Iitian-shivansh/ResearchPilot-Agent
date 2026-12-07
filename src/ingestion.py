@@ -16,6 +16,7 @@ from qdrant_client.models import (
     FieldCondition,
     Filter,
     MatchValue,
+    PayloadSchemaType,
     PointStruct,
     VectorParams,
 )
@@ -180,15 +181,24 @@ def _ensure_collection(
             collection_name=collection_name,
             vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),
         )
-        return
-
-    info = client.get_collection(collection_name)
-    configured_size = info.config.params.vectors.size
-    if configured_size != vector_size:
-        raise ValueError(
-            f"Collection '{collection_name}' has vector size {configured_size}, "
-            f"but the embedding model returned vectors of size {vector_size}."
-        )
+    else:
+        info = client.get_collection(collection_name)
+        configured_size = info.config.params.vectors.size
+        if configured_size != vector_size:
+            raise ValueError(
+                f"Collection '{collection_name}' has vector size {configured_size}, "
+                f"but the embedding model returned vectors of size {vector_size}."
+            )
+    # Re-ingestion deletes a document's old chunks by filtering on document_id.
+    # Qdrant Cloud clusters in strict mode reject filters on unindexed payload
+    # fields, so the index must exist. Creating an existing index is a no-op,
+    # which also upgrades collections created before this index was added.
+    client.create_payload_index(
+        collection_name=collection_name,
+        field_name="document_id",
+        field_schema=PayloadSchemaType.KEYWORD,
+        wait=True,
+    )
 
 
 def _upsert_batch(

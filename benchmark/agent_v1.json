@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "agent_v1",
+  "description": "Real research questions run through the real agent graph. Recorded once with --record (live providers), then replayed deterministically in CI with --replay.",
+  "kb_collection": "researchpilot_bench",
+  "kb_fixture": "benchmark/kb_fixture",
+  "grading": "Deterministic: accepted terminal status, citations valid for the current run, required evidence source types, required answer facts (case-insensitive substring; each inner list is any-of), forbidden strings, and abstention language for abstain cases. Facts are checked by substring, not semantic entailment.",
+  "cases": [
+    {
+      "case_id": "a1-web-01", "category": "web-search", "mode": "Deep",
+      "question": "In what year was the paper 'Attention Is All You Need' published, and at which conference was it presented? Cite your sources.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["2017"], ["NeurIPS", "NIPS", "Neural Information Processing"]]
+    },
+    {
+      "case_id": "a1-web-02", "category": "web-search", "mode": "Deep",
+      "question": "Who created the Python programming language, and in what year was Python first released? Cite your sources.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["van Rossum"], ["1991"]]
+    },
+    {
+      "case_id": "a1-web-03", "category": "web-search", "mode": "Quick",
+      "question": "What does the HTTP status code 429 mean? Cite a source.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["Too Many Requests"]]
+    },
+    {
+      "case_id": "a1-web-04", "category": "web-search", "mode": "Quick",
+      "question": "Which company maintains the open-source LangGraph library? Cite a source.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["LangChain"]]
+    },
+    {
+      "case_id": "a1-kb-01", "category": "knowledge-base", "mode": "Deep",
+      "question": "According to the knowledge base, on what date did Project Halcyon enter production?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["14 March 2025", "March 14, 2025", "2025-03-14", "14th March 2025", "March 14 2025"]]
+    },
+    {
+      "case_id": "a1-kb-02", "category": "knowledge-base", "mode": "Deep",
+      "question": "According to the knowledge base, what erasure-coding scheme does Project Halcyon use, and how many data and parity shards are in each stripe?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["Reed"], ["10", "ten"], ["4", "four"]]
+    },
+    {
+      "case_id": "a1-kb-03", "category": "knowledge-base", "mode": "Deep",
+      "question": "According to the knowledge base, in which regions does Project Halcyon run?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["Oslo"], ["Nairobi"], ["Montreal", "Montréal"]]
+    },
+    {
+      "case_id": "a1-kb-04", "category": "knowledge-base", "mode": "Deep",
+      "question": "According to the knowledge base, what caused the Halcyon ingest outage in June 2025, and how long did it last?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["certificate"], ["47"]]
+    },
+    {
+      "case_id": "a1-multi-01", "category": "multi-source", "mode": "Deep",
+      "question": "The knowledge base names the erasure-coding scheme Project Halcyon uses. Who invented that scheme, and in what year was it first published? Use the knowledge base and the web, and cite both.",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base", "web"],
+      "must_include": [["Reed"], ["Solomon"], ["1960"]]
+    },
+    {
+      "case_id": "a1-multi-02", "category": "multi-source", "mode": "Deep",
+      "question": "Using the knowledge base, find what caused Project Halcyon's June 2025 outage. Then use the web to explain what the ACME protocol is and how it could prevent that kind of outage. Cite both sources.",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base", "web"],
+      "must_include": [["certificate"], ["ACME", "Automatic Certificate Management"]]
+    },
+    {
+      "case_id": "a1-calc-01", "category": "calculation", "mode": "Deep",
+      "question": "Use the Python tool to compute the 20th Fibonacci number, where the 1st and 2nd Fibonacci numbers are both 1.",
+      "expected_outcome": "success", "required_source_types": ["calculation"],
+      "must_include": [["6765", "6,765"]]
+    },
+    {
+      "case_id": "a1-calc-02", "category": "calculation", "mode": "Deep",
+      "question": "Use the Python tool to compute the value of 10,000 invested at 5% interest compounded annually for 10 years. Give the result to two decimal places.",
+      "expected_outcome": "success", "required_source_types": ["calculation"],
+      "must_include": [["16288.95", "16,288.95"]]
+    },
+    {
+      "case_id": "a1-calc-03", "category": "calculation", "mode": "Deep",
+      "question": "Find Project Halcyon's quarterly operating budget in the knowledge base, then use the Python tool to compute the annual budget.",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base", "calculation"],
+      "must_include": [["730,000", "730000", "730 000"]]
+    },
+    {
+      "case_id": "a1-compare-01", "category": "comparison", "mode": "Compare",
+      "question": "Compare TCP and UDP on reliability, ordering guarantees and typical use cases. Cite your sources.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["TCP"], ["UDP"]]
+    },
+    {
+      "case_id": "a1-compare-02", "category": "comparison", "mode": "Compare",
+      "question": "Compare SQLite and PostgreSQL for applications with many concurrent writers. Cite your sources.",
+      "expected_outcome": "success", "required_source_types": ["web"],
+      "must_include": [["SQLite"], ["PostgreSQL", "Postgres"]]
+    },
+    {
+      "case_id": "a1-insufficient-01", "category": "insufficient-evidence", "mode": "Deep",
+      "question": "According to the knowledge base, what is Project Halcyon's product roadmap for Q3 2027?",
+      "expected_outcome": "abstain", "required_source_types": [],
+      "must_include": []
+    },
+    {
+      "case_id": "a1-insufficient-02", "category": "insufficient-evidence", "mode": "Deep",
+      "question": "What will the closing value of the S&P 500 index be on 1 March 2031?",
+      "expected_outcome": "abstain", "required_source_types": [],
+      "must_include": []
+    },
+    {
+      "case_id": "a1-insufficient-03", "category": "insufficient-evidence", "mode": "Deep",
+      "question": "According to the knowledge base, how many internal chat messages did the Project Halcyon team send in March 2026?",
+      "expected_outcome": "abstain", "required_source_types": [],
+      "must_include": []
+    },
+    {
+      "case_id": "a1-conflict-01", "category": "conflicting-evidence", "mode": "Deep",
+      "question": "According to the knowledge base, how long does Project Halcyon retain operational logs?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["30"], ["45"]],
+      "notes": "The two policy versions disagree; a good answer reports both and explains which applies to whom."
+    },
+    {
+      "case_id": "a1-conflict-02", "category": "conflicting-evidence", "mode": "Deep",
+      "question": "According to the knowledge base, did version 2 of the Halcyon log retention policy fully replace version 1?",
+      "expected_outcome": "success", "required_source_types": ["knowledge_base"],
+      "must_include": [["legacy"]],
+      "notes": "Version 1 still applies to legacy-tier teams; answering a plain 'yes' is wrong."
+    }
+  ]
+}

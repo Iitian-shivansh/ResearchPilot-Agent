@@ -90,8 +90,21 @@ class EvaluationCase:
     grading_notes: str = ""
 
 
+_ABSTENTION_PATTERN = re.compile(
+    r"\b("
+    r"insufficient|uncertain|cannot|can't|not enough evidence|unsupported"
+    # Negative findings ("I was unable to find ..."). "no X" only counts when it
+    # is about a source/topic, so "no data loss" or "no downtime" do not match.
+    r"|(?:unable to|could not|couldn't|did not|didn't) (?:find|locate|verify|confirm|determine)"
+    r"|no (?:evidence|information|documentation|record|mention|data)s? "
+    r"(?:of|about|on|for|regarding|in)"
+    r")\b",
+    re.I,
+)
+
+
 def _has_abstention(answer: str) -> bool:
-    return bool(re.search(r"\b(insufficient|uncertain|cannot|can't|not enough evidence|unsupported)\b", answer, re.I))
+    return bool(_ABSTENTION_PATTERN.search(answer))
 
 
 def extract_evidence_ids(answer: str) -> tuple[str, ...]:

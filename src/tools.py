@@ -14,7 +14,12 @@ logger = logging.getLogger(__name__)
 DEFAULT_KB_LIMIT = 5
 DEFAULT_KB_SCORE_THRESHOLD = 0.0
 DEFAULT_KB_COLLECTION = "documents"
-MAX_KB_RESULT_CHARS = 1200
+# Show the model whole chunks: ingestion chunks are up to 1200 characters by default, and
+# facts past a smaller per-chunk cut were silently invisible (found by the agent_v1 recording,
+# 2026-12-06: Halcyon's regions at character 651 of an 809-character chunk never reached the model).
+MAX_KB_CHUNK_CHARS = 1500
+# Total budget for one query: about three full chunks (~1,100 tokens).
+MAX_KB_RESULT_CHARS = 4500
 
 
 def knowledge_base_collection() -> str:
@@ -114,8 +119,8 @@ def query_knowledge_base(query: str) -> str:
         for point in results.points:
             payload = point.payload or {}
             raw_text = payload.get("text", "")
-            text = raw_text[:500]
-            if len(raw_text) > 500:
+            text = raw_text[:MAX_KB_CHUNK_CHARS]
+            if len(raw_text) > MAX_KB_CHUNK_CHARS:
                 text += "... [truncated]"
                 
             doc_id = payload.get("document_id", "Unknown")
@@ -144,7 +149,7 @@ def query_knowledge_base(query: str) -> str:
                     evidence_id=f"KB-{index}",
                     source_type="knowledge_base",
                     source_id=str((point.payload or {}).get("document_id", "Unknown")),
-                    excerpt=str((point.payload or {}).get("text", ""))[:500],
+                    excerpt=str((point.payload or {}).get("text", ""))[:MAX_KB_CHUNK_CHARS],
                     score=point.score,
                 )
                 for index, point in enumerate(evidence_points, start=1)
@@ -212,14 +217,20 @@ def get_tools():
     """
     Returns a list of tools available for the agent.
     """
-    from langchain_tavily import TavilySearch
-
-    provider = TavilySearch(max_results=3)
+    # The provider is created on first use, not here: building the tool list must
+    # not need TAVILY_API_KEY, so replayed evaluation runs (src/harness/replay.py)
+    # can bind the real tool definitions without credentials.
+    provider = None
 
     @tool
     def tavily_search(query: str) -> str:
         """Search the web and return normalized, citeable evidence."""
+        nonlocal provider
         try:
+            if provider is None:
+                from langchain_tavily import TavilySearch
+
+                provider = TavilySearch(max_results=3)
             output = provider.invoke({"query": query})
             return _normalize_tavily_output(output)
         except Exception as error:

@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-kb-01",
+  "question": "According to the knowledge base, on what date did Project Halcyon enter production?",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T11:34:46+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:cd7e82bc9f8ede6f0fd4a8cd7788131f642a087d395b8fd657e89af0c6d5d032",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Search the knowledge base for \"Project Halcyon\" and \"production start date\" or \"entered production\".",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 93,
+              "total_tokens": 118,
+              "completion_time": 0.047787017,
+              "completion_tokens_details": null,
+              "prompt_time": 0.006310552,
+              "prompt_tokens_details": null,
+              "queue_time": 0.048827725,
+              "total_time": 0.054097569
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_a1293f40b5",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b22-963b-7e11-958a-29b467d4fa9c-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 93,
+            "output_tokens": 25,
+            "total_tokens": 118
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 93,
+        "output_tokens": 25,
+        "total_tokens": 118
+      },
+      "latency_ms": 318.3
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:60e8c30b86fe35221c51b4be3c85c3a4b6587e63daa0a619768c6a25bd1c0cbe",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "rx09x2jff",
+                "function": {
+                  "arguments": "{\"query\":\"Project Halcyon production start date\"}",
+                  "name": "query_knowledge_base"
+                },
+                "type": "function"
+              },
+              {
+                "id": "r3g03e25j",
+                "function": {
+                  "arguments": "{\"query\":\"Project Halcyon entered production\"}",
+                  "name": "query_knowledge_base"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 598,
+              "total_tokens": 663,
+              "completion_time": 0.187890794,
+              "completion_tokens_details": null,
+              "prompt_time": 0.04226069,
+              "prompt_tokens_details": null,
+              "queue_time": 0.051510579,
+              "total_time": 0.230151484
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b22-977a-7b22-90cf-9a4bc8c63309-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon production start date"
+              },
+              "id": "rx09x2jff",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon entered production"
+              },
+              "id": "r3g03e25j",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 598,
+            "output_tokens": 65,
+            "total_tokens": 663
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 598,
+        "output_tokens": 65,
+        "total_tokens": 663
+      },
+      "latency_ms": 4546.6
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:b8e0abfb6ea6a0972ac12c640d855daeb453f8fa3e107cd536142f3fe2d5bdf2",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "## Answer\n\nAccording to the knowledge base, **Project Halcyon entered production on 14 March 2025**, following an eight-month pilot period.\n\n### Evidence\n- **[KB-1] / [KB-3]** — *halcyon_overview.md* (Project Halcyon: platform overview), \"Launch\" section: *\"Halcyon entered production on 14 March 2025, after an eight-month pilot.\"* This statement appears consistently across both queries (retrieval scores 0.69 and 0.71), confirming it is the authoritative source for the launch date.\n\n### Cross-check & Limitations\n- The other retrieved documents ([KB-2] retention policy v1, issued Feb 2025; [KB-4] retention policy v2, issued Sept 2025) do not mention a production date, so they neither corroborate nor contradict the 14 March 2025 figure.\n- The date is stated in a single source document (*halcyon_overview.md*), so it is not independently corroborated by a second document. However, the two independent queries both surfaced the same passage, reducing the chance of a retrieval artifact.\n- Note: the source documents are marked as a *synthetic benchmark fixture* (Larkfield Institute / Project Halcyon are fictional), so this is a fixture answer rather than a real-world fact.\n\n**Bottom line:** 14 March 2025 [KB-1].",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 321,
+              "prompt_tokens": 1945,
+              "total_tokens": 2266,
+              "completion_time": 0.647537539,
+              "completion_tokens_details": null,
+              "prompt_time": 0.138139223,
+              "prompt_tokens_details": null,
+              "queue_time": 0.051622014,
+              "total_time": 0.785676762
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b22-c06c-79f2-a79c-4fdfdc028dbe-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1945,
+            "output_tokens": 321,
+            "total_tokens": 2266
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1945,
+        "output_tokens": 321,
+        "total_tokens": 2266
+      },
+      "latency_ms": 11263.7
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:21b361b497b6eca40290203b7d1184a0124db5219c4ce979d6e7de7b7749c6d8",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n\"decision\": \"approved\",\n\"feedback\": \"The answer is complete, directly addresses the query, and provides specific evidence from the knowledge base. The inclusion of cross-checks and limitations demonstrates thoroughness. The citation is present and supports the claim.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 56,
+              "prompt_tokens": 457,
+              "total_tokens": 513,
+              "completion_time": 0.106146353,
+              "completion_tokens_details": null,
+              "prompt_time": 0.032112638,
+              "prompt_tokens_details": null,
+              "queue_time": 0.049742071,
+              "total_time": 0.138258991
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24b22-ec7e-78f3-a2e9-65104f3ca902-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 457,
+            "output_tokens": 56,
+            "total_tokens": 513
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 457,
+        "output_tokens": 56,
+        "total_tokens": 513
+      },
+      "latency_ms": 3364.4
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon entered production"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.711]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip... [truncated]\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.662]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Remaining results truncated to fit token limits]\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip\", \"score\": 0.7112738, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6615755, \"title\": \"\"}]}",
+      "latency_ms": 5919.3
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon production start date"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.690]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip... [truncated]\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.638]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Remaining results truncated to fit token limits]\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per strip\", \"score\": 0.6903993, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6382089, \"title\": \"\"}]}",
+      "latency_ms": 5928.5
+    }
+  ]
+}

@@ -24,6 +24,7 @@ from src.evaluation import (
 )
 from src.modes import get_mode
 
+DEFAULT_MODEL = "qwen/qwen3.8-27b"
 MAX_TOOL_ROUNDS = 4
 MAX_TOOL_ERRORS = 2
 RATE_LIMIT_RETRY_DELAY = 5
@@ -200,6 +201,18 @@ def _recent_tool_errors(messages: list[AnyMessage]) -> int:
     return count
 
 
+def _has_current_run_evidence(messages: list[AnyMessage]) -> bool:
+    """True when a successful tool in the current run returned citeable evidence."""
+
+    for message in _current_run_messages(messages):
+        if message.type != "tool":
+            continue
+        result = parse_tool_result(str(message.content))
+        if result and result.ok and result.evidence:
+            return True
+    return False
+
+
 def _citation_status(messages: list[AnyMessage], draft: str) -> str:
     evidence_ids: list[str] = []
     current_messages = _current_run_messages(messages)
@@ -238,7 +251,7 @@ def create_agent_graph(
 ):
     """Build the production graph, accepting injected dependencies for tests."""
 
-    llm = llm or ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
+    llm = llm or ChatGroq(model=DEFAULT_MODEL, temperature=0)
     if tools is None:
         from src.tools import get_tools
 
@@ -355,6 +368,18 @@ def create_agent_graph(
             try:
                 response = llm_with_tools.invoke([sys_msg] + llm_messages + [retry_msg])
             except Exception as error:
+                if isinstance(error, groq.BadRequestError) and _has_current_run_evidence(state["messages"]):
+                    # The model keeps producing tool calls the provider cannot parse, but
+                    # the run already holds usable evidence. Answer from it through the
+                    # synthesis step (still critic- and citation-checked) instead of
+                    # discarding it. With no evidence this still fails closed below.
+                    return {
+                        "run_status": "tool_call_malformed",
+                        "messages": normalized_tools,
+                        "evidence_registry": evidence_registry,
+                        "evidence_bindings": evidence_bindings,
+                        "trace": [_trace("executor", "malformed_tool_call")],
+                    }
                 return {
                     "run_status": "executor_failed",
                     "messages": [AIMessage(content=f"Tool-call formatting failed: {describe_api_error(error)}")],
@@ -390,7 +415,7 @@ def create_agent_graph(
                 "Produce the best final answer from the available evidence. Do not "
                 "request more tools. State limitations clearly and cite evidence IDs "
                 "when present. This is a forced synthesis because the tool budget or "
-                "tool-error budget was reached."
+                "tool-error budget was reached, or a further tool call could not be made."
             )
         )
         try:
@@ -414,6 +439,8 @@ def create_agent_graph(
         effective_max_rounds = max_tool_rounds or get_mode(state.get("mode")).max_tool_rounds
         if state.get("run_status") == "executor_failed":
             return END
+        if state.get("run_status") == "tool_call_malformed":
+            return "synthesis"
         last_message = state["messages"][-1]
         if not last_message.tool_calls:
             return "critic"

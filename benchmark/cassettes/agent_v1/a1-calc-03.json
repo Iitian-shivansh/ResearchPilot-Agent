@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-calc-03",
+  "question": "Find Project Halcyon's quarterly operating budget in the knowledge base, then use the Python tool to compute the annual budget.",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-07T14:17:49+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:bab98cd90c7d4cb73ee862f1ab60bd3984949059f7323d7f93e02264d1e17536",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Search the knowledge base for Project Halcyon's quarterly operating budget figures.\n2. Use the Python tool to multiply the identified quarterly budget by 4 to compute the annual budget.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 40,
+              "prompt_tokens": 101,
+              "total_tokens": 141,
+              "completion_time": 0.078091249,
+              "completion_tokens_details": null,
+              "prompt_time": 0.006953251,
+              "prompt_tokens_details": null,
+              "queue_time": 0.053349668,
+              "total_time": 0.0850445
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a250de-3977-7c73-b078-902c13cbba48-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 101,
+            "output_tokens": 40,
+            "total_tokens": 141
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 101,
+        "output_tokens": 40,
+        "total_tokens": 141
+      },
+      "latency_ms": 4481.7
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:47f0d5178d11f4405762e8ad40dbec4b41149b975c950126bad101bc277a8f13",
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_kpective_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_kpective_base>\\n<parameter=query>\\nProject Halcyon quarterly operating budget\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      },
+      "latency_ms": 259.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:50799cde9a240c9ccb81f8037968356b5436f39488c816ac8075b29d00a11c97",
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_k knowledge_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_k knowledge_base>\\n<parameter=query>\\nProject Halcyon quarterly operating budget\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      },
+      "latency_ms": 380.4
+    }
+  ],
+  "tool_calls": []
+}

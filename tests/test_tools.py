@@ -67,3 +67,37 @@ class TestKnowledgeBaseTool(TestCase):
 
         self.assertEqual(client.kwargs["limit"], 5)
         self.assertEqual(client.kwargs["score_threshold"], 0.0)
+
+
+class LongChunkClient(FakeClient):
+    """One full-size ingested chunk whose key fact sits past character 500."""
+
+    TEXT = ("Background paragraph. " * 30)[:640] + " Halcyon runs in Oslo, Nairobi and Montreal."
+
+    def query_points(self, **kwargs):
+        self.kwargs = kwargs
+        return SimpleNamespace(points=[
+            SimpleNamespace(payload={"text": self.TEXT, "document_id": "overview.md", "chunk_index": 0},
+                            score=0.9),
+        ])
+
+
+class TestKnowledgeBaseChunkVisibility(TestCase):
+    def test_fact_late_in_a_full_size_chunk_reaches_the_model(self):
+        # Regression: chunks were cut to 500 characters, so this fact was invisible.
+        with patch.dict(os.environ, {"QDRANT_URL": "https://example", "QDRANT_API_KEY": "key"}), \
+                patch("src.tools.QdrantClient", return_value=LongChunkClient()), \
+                patch("src.tools.GoogleGenerativeAIEmbeddings", return_value=FakeEmbeddings()):
+            result = json.loads(query_knowledge_base.invoke({"query": "regions"}))
+        self.assertGreater(LongChunkClient.TEXT.find("Oslo"), 500)
+        self.assertIn("Oslo, Nairobi and Montreal", result["data"]["results"])
+        self.assertIn("Oslo, Nairobi and Montreal", result["evidence"][0]["excerpt"])
+        self.assertNotIn("[truncated]", result["data"]["results"])
+
+    def test_chunk_size_cap_covers_default_ingestion_chunks(self):
+        from src.tools import MAX_KB_CHUNK_CHARS, MAX_KB_RESULT_CHARS
+        import inspect
+        import ingest
+        default_chunk = int(inspect.getsource(ingest).split('"--chunk-size"')[1].split("default=")[1].split(",")[0])
+        self.assertGreaterEqual(MAX_KB_CHUNK_CHARS, default_chunk)
+        self.assertGreaterEqual(MAX_KB_RESULT_CHARS, 3 * default_chunk)

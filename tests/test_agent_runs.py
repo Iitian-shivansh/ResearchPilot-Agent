@@ -138,6 +138,17 @@ class TestBenchmarkAndSummary(TestCase):
         mismatch = {"case_id": "3", "category": "c", "outcome": "mismatch", "passed": False}
         self.assertFalse(summarize(rows + [mismatch])["regression_passed"])
 
+    def test_gate_separates_blocked_attempts_from_verified_answers(self):
+        blocked = {"case_id": "1", "category": "c", "outcome": "failed", "passed": False,
+                   "status": "critic_failed", "checks": {"citations_valid": False}}
+        shown = dict(blocked, case_id="2", status="completed")
+        gate = {"max_verified_runs_with_invalid_citations": 0}
+        summary = summarize([blocked], gate)
+        self.assertEqual(summary["runs_with_invalid_citations"], 1)
+        self.assertEqual(summary["verified_runs_with_invalid_citations"], 0)
+        self.assertTrue(summary["regression_passed"])
+        self.assertFalse(summarize([blocked, shown], gate)["regression_passed"])
+
     def test_wilson_interval_known_values(self):
         low, high = wilson_interval(18, 20)
         self.assertAlmostEqual(low, 0.699, places=3)

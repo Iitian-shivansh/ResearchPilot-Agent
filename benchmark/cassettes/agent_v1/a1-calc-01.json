@@ -4,8 +4,8 @@
   "case_id": "a1-calc-01",
   "question": "Use the Python tool to compute the 20th Fibonacci number, where the 1st and 2nd Fibonacci numbers are both 1.",
   "mode": "Deep",
-  "model": "qwen/qwen3.8-27b",
-  "recorded_at": "2026-12-06T14:13:50+00:00",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:23:22+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -14,223 +14,270 @@
       "response": {
         "type": "ai",
         "data": {
-          "content": "1. Define a Python function to compute the n-th Fibonacci number with F(1)=1 and F(2)=1, then execute it for n=20 to obtain the result.",
-          "additional_kwargs": {},
+          "content": "\n\n1. Run a Python snippet that defines the Fibonacci sequence with F₁ = F₂ = 1 and prints the 20th value.",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 40,
-              "prompt_tokens": 106,
-              "total_tokens": 146,
-              "completion_time": 0.076003905,
-              "completion_tokens_details": null,
-              "prompt_time": 0.007525572,
-              "prompt_tokens_details": null,
-              "queue_time": 0.049508016,
-              "total_time": 0.083529477
+              "completion_tokens": 332,
+              "prompt_tokens": 142,
+              "total_tokens": 474,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 301,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_a1293f40b5",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-0d478172-01bf-4ae1-96cf-e325cb5fb1f5",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bb4-382d-72b3-b2ca-26f12ce32fea-0",
+          "id": "lc_run--01a259af-7dff-7230-8de9-c01072489116-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 106,
-            "output_tokens": 40,
-            "total_tokens": 146
+            "input_tokens": 142,
+            "output_tokens": 332,
+            "total_tokens": 474,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 301
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 106,
-        "output_tokens": 40,
-        "total_tokens": 146
+        "input_tokens": 142,
+        "output_tokens": 332,
+        "total_tokens": 474
       },
-      "latency_ms": 8820.2
+      "latency_ms": 506.3
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:5fc12208103277fd26b66c330d4939d437171013178db8946e4f4fef6d329fd1",
-      "error": {
-        "type": "BadRequestError",
-        "status_code": 400,
-        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: parameters for tool execute_python did not match schema: errors: [missing properties: 'code']\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=execute_python>\\n<parameters>\\n{\"code\": \"def fib(n):\\\\n    if n < 1:\\\\n        raise ValueError(\\\\\"n must be >= 1\\\\\")\\\\n    a, b = 1, 1\\\\n    for _ in range(2, n + 1):\\\\n        a, b = b, a + b\\\\n    return b\\\\n\\\\nprint(fib(20))\"}\\n</parameter>\\n</function>\\n</tool_call>'}}"
-      },
-      "latency_ms": 29613.6
-    },
-    {
-      "channel": "tools",
-      "fingerprint": "sha256:78a152d084c92beaaa257ce722825727a52f9044e55726381be4e496eeb4fa92",
+      "fingerprint": "sha256:0c79e081039ebdf872c7674cb67fb4fe10b90bf81ca49cd9b0d375167b6d56bb",
       "response": {
         "type": "ai",
         "data": {
-          "content": "",
+          "content": "\n\n",
           "additional_kwargs": {
-            "tool_calls": [
-              {
-                "id": "4dg22k62m",
-                "function": {
-                  "arguments": "{\"code\":\"def fib(n):\\n    a, b = 1, 1\\n    for _ in range(2, n+1):\\n        a, b = b, a+b\\n    return b\\n\\nprint(fib(20))\"}",
-                  "name": "execute_python"
-                },
-                "type": "function"
-              }
-            ]
+            "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 76,
-              "prompt_tokens": 664,
-              "total_tokens": 740,
-              "completion_time": 0.294914666,
-              "completion_tokens_details": null,
-              "prompt_time": 0.048634858,
-              "prompt_tokens_details": null,
-              "queue_time": 0.053944264,
-              "total_time": 0.343549524
+              "completion_tokens": 306,
+              "prompt_tokens": 668,
+              "total_tokens": 974,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 209,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_424cb89518",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-5b50d2bb-ff3d-4272-9c5a-532bff42e000",
             "finish_reason": "tool_calls",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bb4-ce50-7071-bb7e-6bc4169ab7f0-0",
+          "id": "lc_run--01a259af-7ffa-7c43-9a57-4d04863fba32-0",
           "tool_calls": [
             {
               "name": "execute_python",
               "args": {
-                "code": "def fib(n):\n    a, b = 1, 1\n    for _ in range(2, n+1):\n        a, b = b, a+b\n    return b\n\nprint(fib(20))"
+                "code": "def fibonacci(n):\n    a, b = 1, 1  # F1 = F2 = 1\n    for _ in range(3, n + 1):\n        a, b = b, a + b\n    return b if n > 2 else a\n\nprint(fibonacci(20))"
               },
-              "id": "4dg22k62m",
+              "id": "d973460f3",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 664,
-            "output_tokens": 76,
-            "total_tokens": 740
+            "input_tokens": 668,
+            "output_tokens": 306,
+            "total_tokens": 974,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 209
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 664,
-        "output_tokens": 76,
-        "total_tokens": 740
+        "input_tokens": 668,
+        "output_tokens": 306,
+        "total_tokens": 974
       },
-      "latency_ms": 7452.8
+      "latency_ms": 548.8
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:43ea3d4220eba8d27b67196e2e40999e5d52a5883040356c6b51e489d052b08c",
+      "fingerprint": "sha256:a6355ed0e845711ceeb91f3b26eb535797350701b34049c63d2c6a7f67b7321c",
       "response": {
         "type": "ai",
         "data": {
-          "content": "The 20th Fibonacci number is **10946** [CALC-1].\n\n**How it was computed:**\n- Defined `fib(n)` with the base case F(1) = 1 and F(2) = 1.\n- Iteratively computed each subsequent term as the sum of the two preceding terms (F(n) = F(n−1) + F(n−2)).\n- Executed for n = 20, yielding 10946.\n\n**Verification of the sequence:**\n1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, **10946**\n\nThis matches the well-known value of the 20th Fibonacci number under the 1-indexed convention where F(1) = F(2) = 1.",
-          "additional_kwargs": {},
+          "content": "\n\nThe 20th Fibonacci number is **6765** [CALC-1].\n\nWith the convention F₁ = F₂ = 1, the sequence runs: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, **6765**.\n\nNote: this indexing (F₁ = 1) differs from the zero-based convention (F₀ = 0, F₁ = 1), where the 20th value would be 6765 as well only if you count F₀ as the 0th term — under zero-based indexing, F₂₀ = 6765, while F₁₉ = 4181. The result above follows your specified 1-based definition.",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 238,
-              "prompt_tokens": 816,
-              "total_tokens": 1054,
-              "completion_time": 0.465137902,
-              "completion_tokens_details": null,
-              "prompt_time": 0.059439673,
-              "prompt_tokens_details": null,
-              "queue_time": 0.083157424,
-              "total_time": 0.524577575
+              "completion_tokens": 405,
+              "prompt_tokens": 876,
+              "total_tokens": 1281,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 181,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_424cb89518",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-4872e512-087b-4504-a855-b0d7eed7e483",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bb4-ec09-7270-8f95-886850d6a5fa-0",
+          "id": "lc_run--01a259af-82b9-7172-8f11-9f2d30c60401-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 816,
-            "output_tokens": 238,
-            "total_tokens": 1054
+            "input_tokens": 876,
+            "output_tokens": 405,
+            "total_tokens": 1281,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 181
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 816,
-        "output_tokens": 238,
-        "total_tokens": 1054
+        "input_tokens": 876,
+        "output_tokens": 405,
+        "total_tokens": 1281
       },
-      "latency_ms": 32231.2
+      "latency_ms": 585.8
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:54e55769619442571e6e00b15c2266c29f4496d29ffdbe29548d6acabdd99401",
+      "fingerprint": "sha256:ce44dcafe3111e46d5df89e4f08544494806f3050ffb319bf6b47e1d5277ded4",
       "response": {
         "type": "ai",
         "data": {
-          "content": "{\n  \"decision\": \"approved\",\n  \"feedback\": \"The computation is correct. The 20th Fibonacci number, defined with F(1)=1 and F(2)=1, is indeed 10946. The provided sequence verification is accurate and supports the final result.\"\n}",
-          "additional_kwargs": {},
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The cited Python code correctly implements F₁ = F₂ = 1 and computes the 20th term as 6765, matching the draft’s answer and listed sequence.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 66,
-              "prompt_tokens": 402,
-              "total_tokens": 468,
-              "completion_time": 0.123821634,
-              "completion_tokens_details": null,
-              "prompt_time": 0.032819255,
-              "prompt_tokens_details": null,
-              "queue_time": 0.063079864,
-              "total_time": 0.156640889
+              "completion_tokens": 747,
+              "prompt_tokens": 657,
+              "total_tokens": 1404,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 699,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_2510d2d224",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-5f806445-cf2e-4741-8b24-eeb24f74460a",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bb5-69f2-7ee2-8086-3b07b4117360-0",
+          "id": "lc_run--01a259af-8504-7202-a6a6-6d0c070c998e-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 402,
-            "output_tokens": 66,
-            "total_tokens": 468
+            "input_tokens": 657,
+            "output_tokens": 747,
+            "total_tokens": 1404,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 699
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 402,
-        "output_tokens": 66,
-        "total_tokens": 468
+        "input_tokens": 657,
+        "output_tokens": 747,
+        "total_tokens": 1404
       },
-      "latency_ms": 13919.5
+      "latency_ms": 815.7
     }
   ],
   "tool_calls": [
     {
       "name": "execute_python",
       "args": {
-        "code": "def fib(n):\n    a, b = 1, 1\n    for _ in range(2, n+1):\n        a, b = b, a+b\n    return b\n\nprint(fib(20))"
+        "code": "def fibonacci(n):\n    a, b = 1, 1  # F1 = F2 = 1\n    for _ in range(3, n + 1):\n        a, b = b, a + b\n    return b if n > 2 else a\n\nprint(fibonacci(20))"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"execute_python\", \"data\": {\"stdout\": \"10946\\n\", \"printed\": true}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"CALC-1\", \"source_type\": \"calculation\", \"source_id\": \"execute_python\", \"excerpt\": \"10946\\n\", \"score\": null, \"title\": \"\"}]}",
-      "latency_ms": 151.4
+      "output": "{\"ok\": true, \"tool_name\": \"execute_python\", \"data\": {\"stdout\": \"6765\\n\", \"printed\": true}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"CALC-1\", \"source_type\": \"calculation\", \"source_id\": \"execute_python\", \"excerpt\": \"6765\\n\", \"score\": null, \"title\": \"\"}]}",
+      "latency_ms": 149.2
     }
   ]
 }

@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-web-02",
+  "question": "Who created the Python programming language, and in what year was Python first released? Cite your sources.",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T14:05:09+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:1fedd1d504f05072521c9b234738fd4d8faad1a122f759c3acfd6c783a49a728",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Verify the identity of the creator of the Python programming language and the specific year of its initial public release using authoritative sources such as the official Python documentation or historical records.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 36,
+              "prompt_tokens": 97,
+              "total_tokens": 133,
+              "completion_time": 0.068452485,
+              "completion_tokens_details": null,
+              "prompt_time": 0.007131476,
+              "prompt_tokens_details": null,
+              "queue_time": 0.054318283,
+              "total_time": 0.075583961
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bac-441a-74f3-93a8-664a80705b16-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 97,
+            "output_tokens": 36,
+            "total_tokens": 133
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 97,
+        "output_tokens": 36,
+        "total_tokens": 133
+      },
+      "latency_ms": 313.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:f3208bc26f1d7558e0e9e8c5b9310a900b77a1d0600df52f05377a510ba275f9",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "bs2dwbdxv",
+                "function": {
+                  "arguments": "{\"query\":\"Python programming language creator Guido van Rossum first release year 1991\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 76,
+              "prompt_tokens": 613,
+              "total_tokens": 689,
+              "completion_time": 0.203329761,
+              "completion_tokens_details": null,
+              "prompt_time": 0.04465884,
+              "prompt_tokens_details": null,
+              "queue_time": 0.050892839,
+              "total_time": 0.247988601
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bac-4555-73c0-93b9-b4a4d9032fe4-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "Python programming language creator Guido van Rossum first release year 1991"
+              },
+              "id": "bs2dwbdxv",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 613,
+            "output_tokens": 76,
+            "total_tokens": 689
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 613,
+        "output_tokens": 76,
+        "total_tokens": 689
+      },
+      "latency_ms": 27716.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:882d6d3cd168c8a9da7506c63b9588efa296d66caf86a0fc27df7f84038f75dc",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "2xwghcn66",
+                "function": {
+                  "arguments": "{\"query\":\"official Python documentation history \\\"first released\\\" 1991 python.org\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 41,
+              "prompt_tokens": 2031,
+              "total_tokens": 2072,
+              "completion_time": 0.13535779,
+              "completion_tokens_details": null,
+              "prompt_time": 0.140184769,
+              "prompt_tokens_details": null,
+              "queue_time": 0.05261354,
+              "total_time": 0.275542559
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bac-bd60-79e3-827d-2c1ff8210f91-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "official Python documentation history \"first released\" 1991 python.org"
+              },
+              "id": "2xwghcn66",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2031,
+            "output_tokens": 41,
+            "total_tokens": 2072
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2031,
+        "output_tokens": 41,
+        "total_tokens": 2072
+      },
+      "latency_ms": 421.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:2b63177ae7e4b2eed435ffc01eac50c70044ec18cf189e8cd86eaa4b686d509e",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "## Answer\n\n**Creator:** The Python programming language was created by **Guido van Rossum**, a Dutch computer programmer.\n\n**Year of first release:** Python was **first publicly released in 1991** (specifically, the first public version — Python 0.9.1 — was posted to the USENET newsgroup `alt.sources` in **February 1991**).\n\n### Supporting Evidence\n\n- **Official Python documentation (History and License):** \"Python was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI) in the Netherlands as a successor of a language called ABC. Guido remains Python's principal author.\" The release table lists versions 0.9.0 through 1.2 as dating from **1991–1995** [WEB-4].\n- **Official Python FAQ:** Van Rossum himself recounts: \"During the 1989 Christmas holidays, I had a lot of time on my hand, so I decided to give it a try... In **February 1991**, after just over a year of development, I decided to post to USENET.\" [WEB-6]\n- **Wikipedia (History of Python):** \"Van Rossum first published the code (for Python version 0.9.1) to alt.sources in **February 1991**.\" [WEB-5]\n- **EBSCO Research Starters:** \"Guido van Rossum is a Dutch computer programmer best known for creating Python... first released in **1991**.\" [WEB-1]\n\n### Nuance / Limitations\n\n- **Development began in 1989** (during the Christmas holidays), but the *first public release* was in **1991**. So \"1991\" is the correct answer for the initial public release, while 1989 marks the start of development.\n- The first *numbered major* release, **Python 1.0**, came later in **January 1994** [WEB-2]. If a source cites \"1994,\" it is referring to the 1.0 milestone, not the initial public release.\n\n**Bottom line:** Guido van Rossum created Python, and it was first publicly released in **1991**.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 501,
+              "prompt_tokens": 3759,
+              "total_tokens": 4260,
+              "completion_time": 2.305788581,
+              "completion_tokens_details": null,
+              "prompt_time": 0.425687683,
+              "prompt_tokens_details": null,
+              "queue_time": 0.060193919,
+              "total_time": 2.731476264
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_3f7cb2e2dd",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bac-cbd6-7e40-b41b-bd40d04bc125-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3759,
+            "output_tokens": 501,
+            "total_tokens": 4260
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3759,
+        "output_tokens": 501,
+        "total_tokens": 4260
+      },
+      "latency_ms": 23557.3
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:1b5bf1503ccc006baa2dcb6e52865114ae868bc5d4900064424e641fca99854d",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n  \"decision\": \"approved\",\n  \"feedback\": \"The draft is accurate, complete, and well-supported by authoritative sources. It correctly identifies Guido van Rossum as the creator and distinguishes between the start of development (1989) and the first public release (1991). The citations provided (Official Python docs, FAQ, Wikipedia, EBSCO) are appropriate and the specific details (version 0.9.1, February 1991, USENET) are factually correct.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 112,
+              "prompt_tokens": 652,
+              "total_tokens": 764,
+              "completion_time": 0.212968776,
+              "completion_tokens_details": null,
+              "prompt_time": 0.045611719,
+              "prompt_tokens_details": null,
+              "queue_time": 0.04970078,
+              "total_time": 0.258580495
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_a1293f40b5",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bad-27de-7771-89ff-b336da54c235-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 652,
+            "output_tokens": 112,
+            "total_tokens": 764
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 652,
+        "output_tokens": 112,
+        "total_tokens": 764
+      },
+      "latency_ms": 7376.0
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "Python programming language creator Guido van Rossum first release year 1991"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.ebsco.com/research-starters/biography/guido-van-rossum]\\nGuido van Rossum is a Dutch computer programmer best known for creating Python, a widely used high-level programming language that was first released in 1991. Initially conceived as a hobby during his Christmas vacation in 1989, Python was designed with a focus on clear syntax and extensibility, making it appealing to both novice and experienced programmers. Van Rossum's background includes a master’s degree in mathematics and computer science from the University of Amsterdam, where he [...] Gui\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://techhistorylab.com/guido-van-rossum-genius-creator-of-python]\\nThe first public version of Python appeared in February 1991. Then came the landmark Python 1.0 release in January 1994, which introduced powerful features including lambda functions, map, filter, and reduce. This version marked Python’s transition from a personal experiment into a legitimate programming language with a real and growing community. [...] Q1: Who is Guido van Rossum?\\n\\nGuido van rossum is a Dutch programmer and the creator of the Python programming language, widely regarded as one \\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://kenji.blog/en/p/biography-guido-van-rossum]\\nIn 1991, the first Python code was released. Python gradually formed a community and, from the late 1990s through the 2000s, spread around the world as an open-source project. As the “Benevolent Dictator For Life (BDFL),” he held the ultimate decision-making power over Python’s design for many years and guided the community (he stepped down as BDFL in 2018). Since then, he has continued to be active as a frontline engineer at world-class technology companies such as Google, Dropbox, and [...] ``\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.ebsco.com/research-starters/biography/guido-van-rossum\", \"excerpt\": \"Guido van Rossum is a Dutch computer programmer best known for creating Python, a widely used high-level programming language that was first released in 1991. Initially conceived as a hobby during his Christmas vacation in 1989, Python was designed with a focus on clear syntax and extensibility, making it appealing to both novice and experienced programmers. Van Rossum's background includes a master’s degree in mathematics and computer science from the University of Amsterdam, where he [...] Guido van Rossum created Python, one of the most popular scripting languages for the Internet. Originally released in 1991, Python takes its name from the comedy group Monty Python and began as a hobby. Although Python has become one of the most widely used languages in internet applications, van Rossum gave no thought to its practical ends when designing it; he was more interested in principles of programming language design than in the purposes to which that language was put.\\n\\n### Early Life [...\", \"score\": null, \"title\": \"Guido van Rossum | Biography | Research Starters | EBSCOhost\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://techhistorylab.com/guido-van-rossum-genius-creator-of-python\", \"excerpt\": \"The first public version of Python appeared in February 1991. Then came the landmark Python 1.0 release in January 1994, which introduced powerful features including lambda functions, map, filter, and reduce. This version marked Python’s transition from a personal experiment into a legitimate programming language with a real and growing community. [...] Q1: Who is Guido van Rossum?\\n\\nGuido van rossum is a Dutch programmer and the creator of the Python programming language, widely regarded as one of the most influential software designers in modern computing history.\\n\\nQ2: When did Guido van Rossum create Python?\\n\\nHe began developing Python in December 1989 during a Christmas holiday, and the first public version was released in February 1991.\\n\\nQ3: What does BDFL mean?\", \"score\": null, \"title\": \"Guido van Rossum: Genius Creator of Python\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://kenji.blog/en/p/biography-guido-van-rossum\", \"excerpt\": \"In 1991, the first Python code was released. Python gradually formed a community and, from the late 1990s through the 2000s, spread around the world as an open-source project. As the “Benevolent Dictator For Life (BDFL),” he held the ultimate decision-making power over Python’s design for many years and guided the community (he stepped down as BDFL in 2018). Since then, he has continued to be active as a frontline engineer at world-class technology companies such as Google, Dropbox, and [...] ```\\ngraph TD A[\\\"Born in Netherlands (1956)\\\"] --> B[\\\"CWI: ABC Language\\\"] B --> C[\\\"Xmas Hobby Project (1989)\\\"] C --> D[\\\"Release Python 0.9.0 (1991)\\\"] D --> E[\\\"BDFL Leadership\\\"] E --> F[\\\"Google (2005-2012)\\\"] E --> G[\\\"Dropbox (2013-2019)\\\"] F --> H[\\\"Python 3.0 Release (2008)\\\"] G --> I[\\\"Resign from BDFL (2018)\\\"] I --> J[\\\"Microsoft (2020-)\\\"] H --> K[\\\"AI & Data Science Boom\\\"] J --> K \\n```\", \"score\": null, \"title\": \"The Creator of Python: The Life and Philosophy of Guido van Rossum\"}]}",
+      "latency_ms": 3010.7
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "official Python documentation history \"first released\" 1991 python.org"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://docs.python.org/3/license.html]\\n| Release | Derived from | Year | Owner | GPL-compatible? (1) |\\n------\\n| 0.9.0 thru 1.2 | n/a | 1991-1995 | CWI | yes |\\n| 1.3 thru 1.5.2 | 1.2 | 1995-1999 | CNRI | yes |\\n| 1.6 | 1.5.2 | 2000 | CNRI | no |\\n| 2.0 | 1.6 | 2000 | BeOpen.com | no |\\n| 1.6.1 | 1.6 | 2001 | CNRI | yes (2) |\\n| 2.1 | 2.0+1.6.1 | 2001 | PSF | no |\\n| 2.0.1 | 2.0+1.6.1 | 2001 | PSF | yes |\\n| 2.1.1 | 2.1+2.0.1 | 2001 | PSF | yes |\\n| 2.1.2 | 2.1.1 | 2002 | PSF | yes |\\n| 2.1.3 | 2.1.2 | 2002 | PSF | yes | [...] # History and Li\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://en.wikipedia.org/wiki/Python_3000]\\nVan Rossum first published the code (for Python version 0.9.1) to alt.sources in February 1991.[\\\\[14\\\\]](#cite_note-14)[\\\\[15\\\\]](#cite_note-15) Several features of the language were already present at this stage, among them classes with inheritance, exception handling, functions, and various core datatypes such as `list`, `dict`, and `str`. The initial release also contained a module system borrowed from Modula-3; Van Rossum describes the module as \\\"one of Python's major programming\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://docs.python.org/3/faq/general.html]\\nFor more information on how Python is developed, consult the Python Developer’s Guide.\\n\\n### Are there any published articles about Python that I can reference?¶\\n\\nIt’s probably best to cite your favorite book about Python.\\n\\nThe very first article about Python was written in 1991 and is now quite outdated.\\n\\n> Guido van Rossum and Jelke de Boer, “Interactively Testing Remote Servers Using the Python Programming Language”, CWI Quarterly, Volume 4, Issue 4 (December 1991), Amsterdam, pp 283–303. [...\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://docs.python.org/3/license.html\", \"excerpt\": \"| Release | Derived from | Year | Owner | GPL-compatible? (1) |\\n------\\n| 0.9.0 thru 1.2 | n/a | 1991-1995 | CWI | yes |\\n| 1.3 thru 1.5.2 | 1.2 | 1995-1999 | CNRI | yes |\\n| 1.6 | 1.5.2 | 2000 | CNRI | no |\\n| 2.0 | 1.6 | 2000 | BeOpen.com | no |\\n| 1.6.1 | 1.6 | 2001 | CNRI | yes (2) |\\n| 2.1 | 2.0+1.6.1 | 2001 | PSF | no |\\n| 2.0.1 | 2.0+1.6.1 | 2001 | PSF | yes |\\n| 2.1.1 | 2.1+2.0.1 | 2001 | PSF | yes |\\n| 2.1.2 | 2.1.1 | 2002 | PSF | yes |\\n| 2.1.3 | 2.1.2 | 2002 | PSF | yes | [...] # History and License¶\\n\\n## History of the software¶\\n\\nPython was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI, see  in the Netherlands as a successor of a language called ABC. Guido remains Python’s principal author, although it includes many contributions from others.\\n\\nIn 1995, Guido continued his work on Python at the Corporation for National Research Initiatives (CNRI, see  in Reston, Virginia where he released several versions of the software.\", \"score\": null, \"title\": \"History and License — Python 3.15.2 documentation\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://en.wikipedia.org/wiki/Python_3000\", \"excerpt\": \"Van Rossum first published the code (for Python version 0.9.1) to alt.sources in February 1991.[\\\\[14\\\\]](#cite_note-14)[\\\\[15\\\\]](#cite_note-15) Several features of the language were already present at this stage, among them classes with inheritance, exception handling, functions, and various core datatypes such as `list`, `dict`, and `str`. The initial release also contained a module system borrowed from Modula-3; Van Rossum describes the module as \\\"one of Python's major programming\", \"score\": null, \"title\": \"History of Python - Wikipedia\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://docs.python.org/3/faq/general.html\", \"excerpt\": \"For more information on how Python is developed, consult the Python Developer’s Guide.\\n\\n### Are there any published articles about Python that I can reference?¶\\n\\nIt’s probably best to cite your favorite book about Python.\\n\\nThe very first article about Python was written in 1991 and is now quite outdated.\\n\\n> Guido van Rossum and Jelke de Boer, “Interactively Testing Remote Servers Using the Python Programming Language”, CWI Quarterly, Volume 4, Issue 4 (December 1991), Amsterdam, pp 283–303. [...] > \\n> During the 1989 Christmas holidays, I had a lot of time on my hand, so I decided to give it a try. During the next year, while still mostly working on it in my own time, Python was used in the Amoeba project with increasing success, and the feedback from colleagues made me add many early improvements.\\n> \\n> In February 1991, after just over a year of development, I decided to post to USENET. The rest is in the `Misc/HISTORY` file. [...] Very stable. New, stable releases have been coming ou\", \"score\": null, \"title\": \"General Python FAQ — Python 3.15.2 documentation\"}]}",
+      "latency_ms": 3275.5
+    }
+  ]
+}

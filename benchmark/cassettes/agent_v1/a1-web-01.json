@@ -4,8 +4,8 @@
   "case_id": "a1-web-01",
   "question": "In what year was the paper 'Attention Is All You Need' published, and at which conference was it presented? Cite your sources.",
   "mode": "Deep",
-  "model": "qwen/qwen3.8-27b",
-  "recorded_at": "2026-12-07T14:14:48+00:00",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:21:20+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -14,335 +14,382 @@
       "response": {
         "type": "ai",
         "data": {
-          "content": "1. Verify the publication year and presenting conference (NeurIPS 2017) for the paper \"Attention Is All You Need\" using primary sources such as the official NeurIPS proceedings or the authors' institutional repositories.",
-          "additional_kwargs": {},
+          "content": "\n\n1. Verify the publication year and conference for “Attention Is All You Need” using primary sources such as the arXiv record and the official conference proceedings, then cite those sources.",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 47,
-              "prompt_tokens": 104,
-              "total_tokens": 151,
-              "completion_time": 0.102334652,
-              "completion_tokens_details": null,
-              "prompt_time": 0.00716165,
-              "prompt_tokens_details": null,
-              "queue_time": 0.04854913,
-              "total_time": 0.109496302
+              "completion_tokens": 240,
+              "prompt_tokens": 140,
+              "total_tokens": 380,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 201,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_21e59ac2de",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-40950521-e8d7-4d9c-bd1b-2d630d4aaa43",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250db-78fc-7993-a1dd-f86c906697ba-0",
+          "id": "lc_run--01a259ad-a97a-75e2-a332-e544dd2aa98a-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 104,
-            "output_tokens": 47,
-            "total_tokens": 151
+            "input_tokens": 140,
+            "output_tokens": 240,
+            "total_tokens": 380,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 201
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 104,
-        "output_tokens": 47,
-        "total_tokens": 151
+        "input_tokens": 140,
+        "output_tokens": 240,
+        "total_tokens": 380
       },
-      "latency_ms": 1130.5
+      "latency_ms": 818.9
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:a86ebc510258260a4482c74e44c2d3f7cf470b298be93f052d54ce3345694a3d",
+      "fingerprint": "sha256:9695fd9043fdca75fe359ae7915eaec3a27e3fae9d7b33f8ad17b774aa901c11",
       "response": {
         "type": "ai",
         "data": {
-          "content": "",
+          "content": "\n\n",
           "additional_kwargs": {
-            "tool_calls": [
-              {
-                "id": "1xjpbw4rr",
-                "function": {
-                  "arguments": "{\"query\":\"\\\"Attention Is All You Need\\\" NeurIPS 2017 proceedings\"}",
-                  "name": "tavily_search"
-                },
-                "type": "function"
-              },
-              {
-                "id": "6jzc7md07",
-                "function": {
-                  "arguments": "{\"query\":\"\\\"Attention Is All You Need\\\" Vaswani arXiv 2017 NIPS\"}",
-                  "name": "tavily_search"
-                },
-                "type": "function"
-              }
-            ]
+            "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 87,
-              "prompt_tokens": 631,
-              "total_tokens": 718,
-              "completion_time": 0.298012132,
-              "completion_tokens_details": null,
-              "prompt_time": 0.045623618,
-              "prompt_tokens_details": null,
-              "queue_time": 0.05429528,
-              "total_time": 0.34363575
+              "completion_tokens": 165,
+              "prompt_tokens": 674,
+              "total_tokens": 839,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 64,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_a1293f40b5",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-763e6967-44bf-41f5-a6fb-cb924c79de24",
             "finish_reason": "tool_calls",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250db-7d68-7ca1-97d0-7411732aed10-0",
+          "id": "lc_run--01a259ad-acaf-79a0-ba2e-ba216fcfefc5-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
-                "query": "\"Attention Is All You Need\" NeurIPS 2017 proceedings"
+                "query": "\"Attention Is All You Need\" arXiv 1706.03762 Vaswani"
               },
-              "id": "1xjpbw4rr",
+              "id": "520c1df45",
               "type": "tool_call"
             },
             {
               "name": "tavily_search",
               "args": {
-                "query": "\"Attention Is All You Need\" Vaswani arXiv 2017 NIPS"
+                "query": "\"Attention Is All You Need\" NeurIPS 2017 proceedings Advances in Neural Information Processing Systems 30"
               },
-              "id": "6jzc7md07",
+              "id": "80ebf0651",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 631,
-            "output_tokens": 87,
-            "total_tokens": 718
+            "input_tokens": 674,
+            "output_tokens": 165,
+            "total_tokens": 839,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 64
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 631,
-        "output_tokens": 87,
-        "total_tokens": 718
+        "input_tokens": 674,
+        "output_tokens": 165,
+        "total_tokens": 839
       },
-      "latency_ms": 526.8
+      "latency_ms": 540.2
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:60c3ecb7ac503c926ff81131a532b8e44d93b7783b04d897ca9838763f35eadb",
+      "fingerprint": "sha256:782c81d567406c87438a9e88b46666be7cdf01b6ee04118999cb2db88a0729df",
       "response": {
         "type": "ai",
         "data": {
-          "content": "",
+          "content": "\n\n",
           "additional_kwargs": {
-            "tool_calls": [
-              {
-                "id": "ymr3wsyxy",
-                "function": {
-                  "arguments": "{\"query\":\"proceedings.neurips.cc 2017 \\\"Attention is All You Need\\\" Vaswani\"}",
-                  "name": "tavily_search"
-                },
-                "type": "function"
-              },
-              {
-                "id": "2hpkwxhmn",
-                "function": {
-                  "arguments": "{\"query\":\"arxiv.org 1706.03762 \\\"Attention is All You Need\\\"\"}",
-                  "name": "tavily_search"
-                },
-                "type": "function"
-              }
-            ]
+            "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 95,
-              "prompt_tokens": 3477,
-              "total_tokens": 3572,
-              "completion_time": 0.327513405,
-              "completion_tokens_details": null,
-              "prompt_time": 0.251386922,
-              "prompt_tokens_details": null,
-              "queue_time": 0.057505033,
-              "total_time": 0.578900327
+              "completion_tokens": 160,
+              "prompt_tokens": 3253,
+              "total_tokens": 3413,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 60,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_424cb89518",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-94c3d900-6c9d-4ecd-ac0d-791f51f7b093",
             "finish_reason": "tool_calls",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250db-89ce-7ca3-9898-ee95ecf31b92-0",
+          "id": "lc_run--01a259ad-b371-7da1-bd55-c04d0da840a5-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
-                "query": "proceedings.neurips.cc 2017 \"Attention is All You Need\" Vaswani"
+                "query": "proceedings.neurips.cc \"Attention Is All You Need\" Vaswani 2017"
               },
-              "id": "ymr3wsyxy",
+              "id": "6ba4ff436",
               "type": "tool_call"
             },
             {
               "name": "tavily_search",
               "args": {
-                "query": "arxiv.org 1706.03762 \"Attention is All You Need\""
+                "query": "arxiv.org/abs/1706.03762 \"Submitted\" June 2017"
               },
-              "id": "2hpkwxhmn",
+              "id": "8ad214e13",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 3477,
-            "output_tokens": 95,
-            "total_tokens": 3572
+            "input_tokens": 3253,
+            "output_tokens": 160,
+            "total_tokens": 3413,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 60
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 3477,
-        "output_tokens": 95,
-        "total_tokens": 3572
+        "input_tokens": 3253,
+        "output_tokens": 160,
+        "total_tokens": 3413
       },
-      "latency_ms": 750.1
+      "latency_ms": 698.3
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:9959bbac279fcab287791d424a9ae76d2d7f572a65f38627a23f3ec5c6479d0f",
+      "fingerprint": "sha256:0dcbe000fbb36a59563dc341a0f49efc648ab97c1e1f0905399a3fb6aa4207dd",
       "response": {
         "type": "ai",
         "data": {
-          "content": "## Answer\n\n**\"Attention Is All You Need\" was published in 2017 and presented at NeurIPS 2017** (the 31st Conference on Neural Information Processing Systems, held in Long Beach, California, December 4–9, 2017).\n\n### Primary-source verification\n\n1. **Official NeurIPS proceedings (primary source).** The paper's BibTeX record is hosted on the official NeurIPS proceedings site at `proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib`, which lists:\n   - `booktitle = {Advances in Neural Information Processing Systems}`\n   - `volume = {30}`\n   - `year = {2017}`\n   - Authors: Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin [WEB-7, WEB-8]\n\n   The URL path itself (`/paper/2017/`) and the volume number (30) independently confirm the 2017 NeurIPS (NIPS) proceedings.\n\n2. **arXiv preprint (authors' repository).** The paper was first posted to arXiv as **arXiv:1706.03762** on 12 June 2017, with the same author list and title [WEB-11, WEB-12]. The arXiv ID prefix \"1706\" encodes the June 2017 submission date, consistent with the 2017 NeurIPS cycle (NeurIPS 2017 abstract deadline was May 2017).\n\n3. **Corroborating secondary sources.** Multiple independent references cite it as \"Advances in Neural Information Processing Systems 30 (NIPS 2017)\" [WEB-5, WEB-6], and the conference is described as the 31st annual NIPS/NeurIPS meeting [WEB-6].\n\n### Notes and limitations\n\n- **Naming:** The conference was officially called **NIPS** (Neural Information Processing Systems) in 2017; it was rebranded to **NeurIPS** starting in 2018. So \"NeurIPS 2017\" is the modern convention, while the proceedings themselves are labeled \"NIPS 2017\" / \"Advances in Neural Information Processing Systems 30.\"\n- **Discrepancy in one source:** One secondary source [WEB-6] describes it as the \"31st Conference\" while another [WEB-3] says \"Thirty-second Annual Conference.\" The official proceedings volume is **30**, which corresponds to the 31st annual meeting (the first NIPS was 1987, volume 1). The volume number 30 from the primary BibTeX [WEB-7] is the authoritative figure.\n- **Publication vs. presentation:** The arXiv preprint appeared in June 2017; the peer-reviewed conference presentation and proceedings publication occurred in December 2017. Both are correctly dated 2017.\n\n**Conclusion:** The paper was published in **2017** and presented at **NeurIPS (NIPS) 2017**, as confirmed by the official NeurIPS proceedings BibTeX record (primary source) and the authors' arXiv preprint.",
-          "additional_kwargs": {},
+          "content": "\n\n**\"Attention Is All You Need\" was published in 2017 and presented at NeurIPS 2017** (the 31st Conference on Neural Information Processing Systems, proceedings volume 30), held in Long Beach, California, December 4–9, 2017.\n\n**Evidence from primary sources:**\n\n1. **arXiv record** (arXiv:1706.03762): The paper was first submitted on **12 June 2017** (v1), with later revisions through v7 (2 Aug 2023). Authors: Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin. [WEB-10][WEB-11]\n\n2. **Official conference proceedings**: The paper appears in *Advances in Neural Information Processing Systems 30* (NeurIPS 2017), pp. 5998–6008, with the official proceedings page at proceedings.neurips.cc (hash 3f5ee243547dee91fbd053c1c4a845aa). [WEB-5][WEB-6][WEB-7][WEB-9]\n\n**A note on a common source of confusion:** arXiv's auto-generated BibTeX for this paper lists `year={2023}` [WEB-2], but that reflects the date of the latest arXiv revision (v7, 2023), not the original publication. The original submission was June 2017, and the peer-reviewed conference publication was NeurIPS 2017 — so **2017** is the correct publication year.",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 762,
-              "prompt_tokens": 6092,
-              "total_tokens": 6854,
-              "completion_time": 1.685421112,
-              "completion_tokens_details": null,
-              "prompt_time": 0.490961378,
-              "prompt_tokens_details": null,
-              "queue_time": 0.144080567,
-              "total_time": 2.17638249
+              "completion_tokens": 716,
+              "prompt_tokens": 6352,
+              "total_tokens": 7068,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 333,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_21e59ac2de",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-94fe7dde-de72-42ac-aacf-9038272d509e",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250db-97de-7203-b9f1-33d3d63db3b5-0",
+          "id": "lc_run--01a259ad-ba69-73a1-8378-5fe066d02a7e-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 6092,
-            "output_tokens": 762,
-            "total_tokens": 6854
+            "input_tokens": 6352,
+            "output_tokens": 716,
+            "total_tokens": 7068,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 333
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 6092,
-        "output_tokens": 762,
-        "total_tokens": 6854
+        "input_tokens": 6352,
+        "output_tokens": 716,
+        "total_tokens": 7068
       },
-      "latency_ms": 24734.7
+      "latency_ms": 876.4
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:21514d9859462e542445c1ce25706602f46d0e2be7380d45c0fc44ca1281f182",
+      "fingerprint": "sha256:e92bbea9914917f266b56c2066fdc07168021924dd1cd72c823a6a3d218ca461",
       "response": {
         "type": "ai",
         "data": {
-          "content": "{\n  \"decision\": \"approved\",\n  \"feedback\": \"The draft is accurate, well-supported by primary sources (NeurIPS proceedings and arXiv), and correctly addresses the nuance between the NIPS/NeurIPS naming conventions and the volume number vs. conference iteration. The citations are appropriate for the claims made.\"\n}",
-          "additional_kwargs": {},
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The core answer is supported by the cited evidence: the arXiv record shows the paper was submitted in 2017, and the proceedings references identify it as appearing in Advances in Neural Information Processing Systems 30 / NeurIPS 2017, held in Long Beach, California, December 4–9, 2017. The note about the arXiv BibTeX year 2023 is also supported by the provided arXiv BibTeX and submission history.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 72,
-              "prompt_tokens": 931,
-              "total_tokens": 1003,
-              "completion_time": 0.138818436,
-              "completion_tokens_details": null,
-              "prompt_time": 0.082841959,
-              "prompt_tokens_details": null,
-              "queue_time": 0.090961982,
-              "total_time": 0.221660395
+              "completion_tokens": 3695,
+              "prompt_tokens": 2564,
+              "total_tokens": 6259,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 3582,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_21e59ac2de",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-224d1866-28f0-43ac-a2d4-310dbc9f32c1",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250db-f880-7343-8d66-67679327fd1c-0",
+          "id": "lc_run--01a259ad-bdd8-7aa0-b1d6-e722b1000eb0-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 931,
-            "output_tokens": 72,
-            "total_tokens": 1003
+            "input_tokens": 2564,
+            "output_tokens": 3695,
+            "total_tokens": 6259,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 3582
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 931,
-        "output_tokens": 72,
-        "total_tokens": 1003
+        "input_tokens": 2564,
+        "output_tokens": 3695,
+        "total_tokens": 6259
       },
-      "latency_ms": 6279.7
+      "latency_ms": 2337.1
     }
   ],
   "tool_calls": [
     {
       "name": "tavily_search",
       "args": {
-        "query": "\"Attention Is All You Need\" NeurIPS 2017 proceedings"
+        "query": "\"Attention Is All You Need\" arXiv 1706.03762 Vaswani"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://velog.io/@yenguage/Transformer]\\nAttention is all you need, NeurIPS 2017\\n\\nsequence modeling and transduction problem을 잘 푸는 것\\n\\nConstraint of sequential computation\\n\\nScaled dot-product QKV multi-head attention  \\nPositional Encoding\\n\\nEvaluation on Translation task : BLEU  \\nComparing Training cost\\n\\nsource:  \\nVaswani, Ashish, et al. \\\"Attention is all you need.\\\" Advances in neural information processing systems. 2017.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.studocu.com/sg/document/singapore-university-of-social-sciences/a-primer-on-aerospace-and-aviation-cranfield/nips-2017-attention-is-all-you-need-paper/66833593]\\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\\n\\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\\n\\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\\n\\nand semantic structure of the sentences.\\n\\n5 Training\\n\\nThis section describes the training regime for our models.\\n\\n5.1 Training Data and Batching [...] Abstract\\n\\nThe dominant sequence tran\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.facebook.com/fb-answers/attention-is-all-you-need-neurips-2017-proceedings]\\nLog in\\n\\nLog in\\n\\nForgotten account?\\n\\n## Attention Is All You Need NeurIPS 2017 Proceedings\\n\\nSummarized by Meta AI\\n\\n51 people talking about this\\n\\nThe 2017 paper \\\"Attention Is All You Need\\\" introduced the Transformer architecture at NeurIPS 2017 and became one of the biggest ML breakthroughs. You can find the original proceedings, code implementations from the Global NIPS Paper Implementation Challenge, and later discussions about its inductive biases and limitations. [...] Original NeurIPS 2017 Pa\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://velog.io/@yenguage/Transformer\", \"excerpt\": \"Attention is all you need, NeurIPS 2017\\n\\nsequence modeling and transduction problem을 잘 푸는 것\\n\\nConstraint of sequential computation\\n\\nScaled dot-product QKV multi-head attention  \\nPositional Encoding\\n\\nEvaluation on Translation task : BLEU  \\nComparing Training cost\\n\\nsource:  \\nVaswani, Ashish, et al. \\\"Attention is all you need.\\\" Advances in neural information processing systems. 2017.\", \"score\": null, \"title\": \"Attention is all you need, NeurIPS 2017\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.studocu.com/sg/document/singapore-university-of-social-sciences/a-primer-on-aerospace-and-aviation-cranfield/nips-2017-attention-is-all-you-need-paper/66833593\", \"excerpt\": \"As side benefit, self-attention could yield more interpretable models. We inspect attention distributions\\n\\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\\n\\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\\n\\nand semantic structure of the sentences.\\n\\n5 Training\\n\\nThis section describes the training regime for our models.\\n\\n5.1 Training Data and Batching [...] Abstract\\n\\nThe dominant sequence transduction models are based on complex recurrent or\\n\\nconvolutional neural networks that include an encoder and a decoder. The best\\n\\nperforming models also connect the encoder and decoder through an attention\\n\\nmechanism. We propose a new simple network architecture, the Transformer,\\n\\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\\n\\nentirely. Experiments on two machine translation tasks show these models to [...] where the query, keys, values, and output are all vec\", \"score\": null, \"title\": \"NIPS 2017: Attention Is All You Need - Paper Overview and Insights - Studocu\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.facebook.com/fb-answers/attention-is-all-you-need-neurips-2017-proceedings\", \"excerpt\": \"Log in\\n\\nLog in\\n\\nForgotten account?\\n\\n## Attention Is All You Need NeurIPS 2017 Proceedings\\n\\nSummarized by Meta AI\\n\\n51 people talking about this\\n\\nThe 2017 paper \\\"Attention Is All You Need\\\" introduced the Transformer architecture at NeurIPS 2017 and became one of the biggest ML breakthroughs. You can find the original proceedings, code implementations from the Global NIPS Paper Implementation Challenge, and later discussions about its inductive biases and limitations. [...] Original NeurIPS 2017 Paper and Proceedings\\n\\nThe paper \\\"Attention Is All You Need\\\" was presented at the Thirty-second Annual Conference on Neural Information Processing Systems (NeurIPS) in Montréal from December 2-8, 2017. The conference had 2,400+ paper submissions and 8,000 attendees that year, and Facebook researchers also presented oral papers and posters there.\", \"score\": null, \"title\": \"Facebook\"}]}",
-      "latency_ms": 2595.9
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.arxiv-txt.org/abs/1706.03762]\\n\\\\# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. [...] We propose a new simple network architecture, the Transformer, based solely on\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://arxiv.org/bibtex/1706.03762]\\n@misc{vaswani2023attentionneed, title={Attention Is All You Need}, author={Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Lukasz Kaiser and Illia Polosukhin}, year={2023}, eprint={1706.03762}, archivePrefix={arXiv}, primaryClass={cs.CL}, url={ }\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://tinycto.tv/ml-atlas/literature/vaswani-2017-attention-is-all-you-need]\\n> ML\\\\_LITERATURE // VASWANI-2017-ATTENTION-IS-ALL-YOU-NEED\\\\_v1.0\\n\\n# Attention Is All You Need\\n\\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin · Advances in Neural Information Processing Systems (NeurIPS) (2017)\\n\\nseminal-architecture2017foundationalthirdPartyReproduced\\n\\narXiv:1706.03762Back to Literature\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.arxiv-txt.org/abs/1706.03762\", \"excerpt\": \"\\\\# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. [...] We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. [...] \\n# Categories cs.CL, cs.LG # Publication Details - Published: June 12, 2017 - arXiv ID: 1\", \"score\": null, \"title\": \"https://www.arxiv-txt.org/abs/1706.03762\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://arxiv.org/bibtex/1706.03762\", \"excerpt\": \"@misc{vaswani2023attentionneed, title={Attention Is All You Need}, author={Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Lukasz Kaiser and Illia Polosukhin}, year={2023}, eprint={1706.03762}, archivePrefix={arXiv}, primaryClass={cs.CL}, url={ }\", \"score\": null, \"title\": \"https://arxiv.org/bibtex/1706.03762\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://tinycto.tv/ml-atlas/literature/vaswani-2017-attention-is-all-you-need\", \"excerpt\": \"> ML\\\\_LITERATURE // VASWANI-2017-ATTENTION-IS-ALL-YOU-NEED\\\\_v1.0\\n\\n# Attention Is All You Need\\n\\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin · Advances in Neural Information Processing Systems (NeurIPS) (2017)\\n\\nseminal-architecture2017foundationalthirdPartyReproduced\\n\\narXiv:1706.03762Back to Literature\", \"score\": null, \"title\": \"Attention Is All You Need (2017) — ML Atlas Literature Record | TinyCTO.tv\"}]}",
+      "latency_ms": 1182.9
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "\"Attention Is All You Need\" Vaswani arXiv 2017 NIPS"
+        "query": "\"Attention Is All You Need\" NeurIPS 2017 proceedings Advances in Neural Information Processing Systems 30"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.skillsdirectory.com/skills/michalstrnadel-attention-is-all-you-need]\\n``Security: A — Skills Directory--- name: attention-is-all-you-need description: The Transformer paper (Vaswani et al., NIPS 2017, arXiv 1706.03762) distilled - scaled dot-product and multi-head attention, encoder-decoder stacks, sinusoidal positional encoding, the warmup learning-rate schedule, base/big hyperparameters, WMT 2014 translation and constituency-parsing results, and the ablation table. Load when explaining, implementing, or checking details of the original Transformer, comparing [..\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://metaintelligencesystems.com/research/paper-attention-is-all-you-need]\\nVaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin. Submitted to arXiv as 1706.03762 on 12 June 2017 and last revised 2 August 2023 (v7); published as “Attention is All you Need” in Advances in Neural Information Processing Systems 30 (NIPS 2017). Author affiliations are Google Brain and Google Research; the paper states equal contribution with a random listing order.\\n\\n## The problem it addressed\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://computervisiononline.com/explains/attention-is-all-you-need-paper]\\n1. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems 30 (NIPS).\\n2. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017). Attention Is All You Need. arXiv:1706.03762 (v5, December 2017; v7, August 2023). [...] Deep Learning for Vision\\n\\n# Attention Is All You Need\\n\\nThe 2017 NIPS paper by Vaswani and \", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.skillsdirectory.com/skills/michalstrnadel-attention-is-all-you-need\", \"excerpt\": \"``Security: A — Skills Directory--- name: attention-is-all-you-need description: The Transformer paper (Vaswani et al., NIPS 2017, arXiv 1706.03762) distilled - scaled dot-product and multi-head attention, encoder-decoder stacks, sinusoidal positional encoding, the warmup learning-rate schedule, base/big hyperparameters, WMT 2014 translation and constituency-parsing results, and the ablation table. Load when explaining, implementing, or checking details of the original Transformer, comparing [...] The Transformer paper (Vaswani et al., NIPS 2017, arXiv 1706.03762) distilled - scaled dot-product and multi-head attention, encoder-decoder stacks, sinusoidal positional encoding, the warmup learning-rate schedule, base/big hyperparameters, WMT 2014 translation and constituency-parsing results, and the ablation table. Load when explaining, implementing, or checking details of the original Transformer, comparing self-attention against recurrent or convolutional layers, or citing the paper's [\", \"score\": null, \"title\": \"Attention Is All You Need (Grade A) - Claude Skill | Skills Directory\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://metaintelligencesystems.com/research/paper-attention-is-all-you-need\", \"excerpt\": \"Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin. Submitted to arXiv as 1706.03762 on 12 June 2017 and last revised 2 August 2023 (v7); published as “Attention is All you Need” in Advances in Neural Information Processing Systems 30 (NIPS 2017). Author affiliations are Google Brain and Google Research; the paper states equal contribution with a random listing order.\\n\\n## The problem it addressed\", \"score\": null, \"title\": \"\\\"Attention Is All You Need\\\" - what it actually said | Meta Intelligence Systems\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://computervisiononline.com/explains/attention-is-all-you-need-paper\", \"excerpt\": \"1. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems 30 (NIPS).\\n2. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017). Attention Is All You Need. arXiv:1706.03762 (v5, December 2017; v7, August 2023). [...] Deep Learning for Vision\\n\\n# Attention Is All You Need\\n\\nThe 2017 NIPS paper by Vaswani and colleagues at Google that introduced the transformer, an encoder–decoder for machine translation built from attention alone, which later became a standard architecture for image classification and object detection.\\n\\nintermediate [...] “Attention Is All You Need” was written by Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser and Illia Polosukhin, and presented at the 31st Conference on Neural Information Processing Systems (NIPS 2017) in Long\", \"score\": null, \"title\": \"Attention Is All You Need · Computer Vision Online\"}]}",
-      "latency_ms": 2617.7
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://velog.io/@yenguage/Transformer]\\nAttention is all you need, NeurIPS 2017\\n\\nsequence modeling and transduction problem을 잘 푸는 것\\n\\nConstraint of sequential computation\\n\\nScaled dot-product QKV multi-head attention  \\nPositional Encoding\\n\\nEvaluation on Translation task : BLEU  \\nComparing Training cost\\n\\nsource:  \\nVaswani, Ashish, et al. \\\"Attention is all you need.\\\" Advances in neural information processing systems. 2017.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.mdpi.com/2227-7390/14/10/1686]\\n# References\\n24. Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A.N.; Kaiser, Ł.; Polosukhin, I. Attention Is All You Need. In Proceedings of the Advances in Neural Information Processing Systems 30, Long Beach, CA, USA, 4–9 December 2017; pp. 5998–6008. \\\\[Google Scholar]\\n25. Wolpert, D.H. Stacked generalization. Neural Netw. 1992, 5, 241–259. \\\\[Google Scholar] \\\\[CrossRef] \\\\[Scilit]\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://aiwiki.ai/wiki/neurips]\\n# NeurIPS\\n## Proceedings and representative papers\\n| Year | Paper | Contribution described by the proceedings record |\\n|---|---|---|\\n| 2017 | Attention Is All You Need | Proposed the Transformer, an encoder-decoder architecture based on attention rather than recurrence or convolution.[\\\\[29\\\\]](#cite_note-29) |\\n| 2020 | Language Models are Few-Shot Learners | Reported GPT-3 and evaluated task performance from text interaction without gradient updates or task-specific fine-tuning.[\\\\[30\\\\]](#cite_not\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://velog.io/@yenguage/Transformer\", \"excerpt\": \"Attention is all you need, NeurIPS 2017\\n\\nsequence modeling and transduction problem을 잘 푸는 것\\n\\nConstraint of sequential computation\\n\\nScaled dot-product QKV multi-head attention  \\nPositional Encoding\\n\\nEvaluation on Translation task : BLEU  \\nComparing Training cost\\n\\nsource:  \\nVaswani, Ashish, et al. \\\"Attention is all you need.\\\" Advances in neural information processing systems. 2017.\", \"score\": null, \"title\": \"Attention is all you need, NeurIPS 2017\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.mdpi.com/2227-7390/14/10/1686\", \"excerpt\": \"# References\\n24. Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A.N.; Kaiser, Ł.; Polosukhin, I. Attention Is All You Need. In Proceedings of the Advances in Neural Information Processing Systems 30, Long Beach, CA, USA, 4–9 December 2017; pp. 5998–6008. \\\\[Google Scholar]\\n25. Wolpert, D.H. Stacked generalization. Neural Netw. 1992, 5, 241–259. \\\\[Google Scholar] \\\\[CrossRef] \\\\[Scilit]\", \"score\": null, \"title\": \"Adaptive Future-Guided Ensemble Learning for Non-Stationary Time Series Forecasting with Drift-Aware Routing\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://aiwiki.ai/wiki/neurips\", \"excerpt\": \"# NeurIPS\\n## Proceedings and representative papers\\n| Year | Paper | Contribution described by the proceedings record |\\n|---|---|---|\\n| 2017 | Attention Is All You Need | Proposed the Transformer, an encoder-decoder architecture based on attention rather than recurrence or convolution.[\\\\[29\\\\]](#cite_note-29) |\\n| 2020 | Language Models are Few-Shot Learners | Reported GPT-3 and evaluated task performance from text interaction without gradient updates or task-specific fine-tuning.[\\\\[30\\\\]](#cite_note-30) | [...] \\n## References\\n28. ^Goodfellow, I. et al. \\\"Generative Adversarial Nets.\\\" \\\\Advances in Neural Information Processing Systems 27\\\\, 2014. proceedings.neurips.cc/...9a61f95710dbe25-Abstract\\n29. ^Vaswani, A. et al. \\\"Attention Is All You Need.\\\" \\\\Advances in Neural Information Processing Systems 30\\\\, 2017. proceedings.neurips.cc/...bd053c1c4a845aa-Abstract\", \"score\": null, \"title\": \"NeurIPS | AI Wiki\"}]}",
+      "latency_ms": 1183.4
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "arxiv.org 1706.03762 \"Attention is All You Need\""
+        "query": "proceedings.neurips.cc \"Attention Is All You Need\" Vaswani 2017"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://bitbootcamp.com/view?doc=..%2Fpapers%2FPAPERS-01%2FPAPERS-01-005-attention-is-all-you-need.md]\\nAttention Is All You Need, by Vaswani et al., 2017, published at NeurIPS (arXiv:1706.03762). It introduced the Transformer — an encoder-decoder built entirely from attention and feed-forward layers, with no recurrence and no convolution. The title is a deliberate provocation: attention had been a helpful _add-on_ to recurrent translators, and the paper's claim was that it could be the _whole_ model. That one architecture is the direct ancestor of every large language model in use today.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.arxiv-txt.org/raw/abs/1706.03762]\\n# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.arxiv-txt.org/abs/1706.03762]\\n\\\\# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://bitbootcamp.com/view?doc=..%2Fpapers%2FPAPERS-01%2FPAPERS-01-005-attention-is-all-you-need.md\", \"excerpt\": \"Attention Is All You Need, by Vaswani et al., 2017, published at NeurIPS (arXiv:1706.03762). It introduced the Transformer — an encoder-decoder built entirely from attention and feed-forward layers, with no recurrence and no convolution. The title is a deliberate provocation: attention had been a helpful _add-on_ to recurrent translators, and the paper's claim was that it could be the _whole_ model. That one architecture is the direct ancestor of every large language model in use today.\", \"score\": null, \"title\": \"BitBootcamp, Attention Is All You Need\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.arxiv-txt.org/raw/abs/1706.03762\", \"excerpt\": \"# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on\", \"score\": null, \"title\": \"https://www.arxiv-txt.org/raw/abs/1706.03762\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.arxiv-txt.org/abs/1706.03762\", \"excerpt\": \"\\\\# Title Attention Is All You Need # Authors Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin # Abstract The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on\", \"score\": null, \"title\": \"https://www.arxiv-txt.org/abs/1706.03762\"}]}",
-      "latency_ms": 1810.0
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://scholar.google.com/scholar?as_sdt=0%2C5&q=Vaswani%2C+A.%2C+et+al.%3A+Attention+is+all+you+need.+NeurIPS+30+%282017%29&hl=en&as_rr=1&as_vis=1]\\n# Quick read\\n* Any type\\n* Review articles\\n[[PDF] neurips.cc]()\\n\\n### Attention is all you need\\n\\nA Vaswani, N Shazeer, N Parmar… - Advances in neural …, 2017 - proceedings.neurips.cc\\n\\nA Vaswani, N Shazeer, N Parmar, J Uszkoreit, L Jones, AN Gomez, Ł Kaiser, I Polosukhin\\n\\nAdvances in neural information processing systems, 2017•proceedings.neurips.cc\\n\\nThe dominant sequence transduction models are based on complex recurrent   \\norconvolutional neural networks in an encoder and decoder configuration. T\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://medium.com/@adnanmasood/attention-is-all-you-need-explained-like-youre-smart-and-busy-2a3d7436144f]\\n# Attention Is All You Need, explained like you’re smart and busy\\n## How a simple idea — self-attention — replaced recurrence, unlocked parallelism, and reshaped modern language models\\n“Attention Is All You Need” (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin) is the 2017 NeurIPS paper from Google Brain/Google Research that introduced the Transformer, a sequence-to-sequence architecture built entirely on attention, eliminating recurrence and convolutions.\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://en.wikipedia.org/wiki/Attention_Is_All_You_Need]\\n# Attention Is All You Need\\n2017 paper conceptualizing the transformer-based deep learning architecture\\n- Project type: Artificial intelligence research\\n- Sponsors: Google\\n- Objective: Provide a novel approach to train AI\\n- Duration: June 12, 2017 –\\n- Website: proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html [...] \\n\\\"Attention Is All You Need\\\" is a 2017 research paper on machine learning authored by eight scientists and engineers working at Google. The paper i\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://scholar.google.com/scholar?as_sdt=0%2C5&q=Vaswani%2C+A.%2C+et+al.%3A+Attention+is+all+you+need.+NeurIPS+30+%282017%29&hl=en&as_rr=1&as_vis=1\", \"excerpt\": \"# Quick read\\n* Any type\\n* Review articles\\n[[PDF] neurips.cc]()\\n\\n### Attention is all you need\\n\\nA Vaswani, N Shazeer, N Parmar… - Advances in neural …, 2017 - proceedings.neurips.cc\\n\\nA Vaswani, N Shazeer, N Parmar, J Uszkoreit, L Jones, AN Gomez, Ł Kaiser, I Polosukhin\\n\\nAdvances in neural information processing systems, 2017•proceedings.neurips.cc\\n\\nThe dominant sequence transduction models are based on complex recurrent   \\norconvolutional neural networks in an encoder and decoder configuration. The best\", \"score\": null, \"title\": \"Google Scholar\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://medium.com/@adnanmasood/attention-is-all-you-need-explained-like-youre-smart-and-busy-2a3d7436144f\", \"excerpt\": \"# Attention Is All You Need, explained like you’re smart and busy\\n## How a simple idea — self-attention — replaced recurrence, unlocked parallelism, and reshaped modern language models\\n“Attention Is All You Need” (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin) is the 2017 NeurIPS paper from Google Brain/Google Research that introduced the Transformer, a sequence-to-sequence architecture built entirely on attention, eliminating recurrence and convolutions.\", \"score\": null, \"title\": \"Medium\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://en.wikipedia.org/wiki/Attention_Is_All_You_Need\", \"excerpt\": \"# Attention Is All You Need\\n2017 paper conceptualizing the transformer-based deep learning architecture\\n- Project type: Artificial intelligence research\\n- Sponsors: Google\\n- Objective: Provide a novel approach to train AI\\n- Duration: June 12, 2017 –\\n- Website: proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html [...] \\n\\\"Attention Is All You Need\\\" is a 2017 research paper on machine learning authored by eight scientists and engineers working at Google. The paper introduced a new deep learning architecture known as the transformer, based on the attention mechanism proposed in 2014 by Bahdanau et al. The transformer approach it describes has become the main architecture of a wide variety of artificial intelligence systems, including large language models. [...] \\n## Historical context\\n### Parallelizing attention\\nOn 2017-06-12, the original (100M-parameter) encoder–decoder transformer model was published in the \\\"Attention is All you need\\\" paper. At the time,\", \"score\": null, \"title\": \"Attention Is All You Need\"}]}",
+      "latency_ms": 1076.3
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "proceedings.neurips.cc 2017 \"Attention is All You Need\" Vaswani"
+        "query": "arxiv.org/abs/1706.03762 \"Submitted\" June 2017"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib]\\n@inproceedings{NIPS2017\\\\_3f5ee243, author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, \\\\\\\\L ukasz and Polosukhin, Illia}, booktitle = {Advances in Neural Information Processing Systems}, editor = {I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett}, pages = {}, publisher = {Curran Associates, Inc.}, title = {Attention is All you Need}, url = { volume = {30}, year =\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib]\\n@inproceedings{NIPS2017\\\\_3f5ee243, author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, \\\\\\\\L ukasz and Polosukhin, Illia}, booktitle = {Advances in Neural Information Processing Systems}, editor = {I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett}, pages = {}, publisher = {Curran Associates, Inc.}, title = {Attention is All you Need}, url = { volume = {30}, year =\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://medium.com/@adnanmasood/attention-is-all-you-need-explained-like-youre-smart-and-busy-2a3d7436144f]\\nAdnan Masood, PhD.\\n\\n“Attention Is All You Need” (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin) is the 2017 NeurIPS paper from Google Brain/Google Research that introduced the Transformer, a sequence-to-sequence architecture built entirely on attention, eliminating recurrence and convolutions.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib\", \"excerpt\": \"@inproceedings{NIPS2017\\\\_3f5ee243, author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, \\\\\\\\L ukasz and Polosukhin, Illia}, booktitle = {Advances in Neural Information Processing Systems}, editor = {I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett}, pages = {}, publisher = {Curran Associates, Inc.}, title = {Attention is All you Need}, url = { volume = {30}, year =\", \"score\": null, \"title\": \"https://proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib\", \"excerpt\": \"@inproceedings{NIPS2017\\\\_3f5ee243, author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, \\\\\\\\L ukasz and Polosukhin, Illia}, booktitle = {Advances in Neural Information Processing Systems}, editor = {I. Guyon and U. Von Luxburg and S. Bengio and H. Wallach and R. Fergus and S. Vishwanathan and R. Garnett}, pages = {}, publisher = {Curran Associates, Inc.}, title = {Attention is All you Need}, url = { volume = {30}, year =\", \"score\": null, \"title\": \"https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://medium.com/@adnanmasood/attention-is-all-you-need-explained-like-youre-smart-and-busy-2a3d7436144f\", \"excerpt\": \"Adnan Masood, PhD.\\n\\n“Attention Is All You Need” (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin) is the 2017 NeurIPS paper from Google Brain/Google Research that introduced the Transformer, a sequence-to-sequence architecture built entirely on attention, eliminating recurrence and convolutions.\", \"score\": null, \"title\": \"Medium\"}]}",
-      "latency_ms": 2843.5
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://arxiv.org/abs/1706.03762]\\nComputer Science > Computation and Language\\n\\narXiv:1706.03762 (cs) \\n\\n Submitted on 12 Jun 2017 ([v1), last revised 2 Aug 2023 (this version, v7)]\\n\\nTitle:Attention Is All You Need\\n\\nAuthors:Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin\\n\\nView a PDF of the paper titled Attention Is All You Need, by Ashish Vaswani and 7 other authors\\n\\nView PDFHTML (experimental) [...] Comments:15 pages, 5 figures\\nSubjects:Computation and Langu\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://arxiv.org/abs/1706.03762?context=cs.CL]\\n# Computer Science &gt; Computation and Language\\nSubmitted on 12 Jun 2017 (\\n\\n[v1), last revised 2 Aug 2023 (this version, v7)]\\n\\n# Title:Attention Is All You Need\\n\\nView PDF\\n\\nHTML (experimental)\\n\\n> Abstract:The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. [...] We propose a new simple network architecture, the \\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.llms.blog/posts/what-is-a-transformer-the-architecture-behind-every-modern-llm]\\nThe design comes from a single paper: \\\"Attention Is All You Need,\\\" submitted to arXiv in June 2017 by eight researchers from Google Brain, Google Research and the University of Toronto (arXiv:1706.03762). The original model was built for machine translation and had 65 million parameters. Its direct descendants now run to hundreds of billions.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://arxiv.org/abs/1706.03762\", \"excerpt\": \"Computer Science > Computation and Language\\n\\narXiv:1706.03762 (cs) \\n\\n Submitted on 12 Jun 2017 ([v1), last revised 2 Aug 2023 (this version, v7)]\\n\\nTitle:Attention Is All You Need\\n\\nAuthors:Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin\\n\\nView a PDF of the paper titled Attention Is All You Need, by Ashish Vaswani and 7 other authors\\n\\nView PDFHTML (experimental) [...] Comments:15 pages, 5 figures\\nSubjects:Computation and Language (cs.CL); Machine Learning (cs.LG)\\nCite as:arXiv:1706.03762 [cs.CL]\\n(or arXiv:1706.03762v7 [cs.CL] for this version)\\n\\nFocus to learn more\\n\\n arXiv-issued DOI via DataCite\\n\\nSubmission history\\n\\n From: Llion Jones [view email] \\n\\n() Mon, 12 Jun 2017 17:57:34 UTC (1,102 KB)\\n\\n() Mon, 19 Jun 2017 16:49:45 UTC (1,125 KB)\\n\\n() Tue, 20 Jun 2017 05:20:02 UTC (1,125 KB)\\n\\n() Fri, 30 Jun 2017 17:29:30 UTC (1,124 KB) [...] () Wed, 6 Dec 2017 03:30:32 UTC (1,124 KB)\\n\\n() Mon, 24 Jul 2023 00:48:54 UTC (1,124 KB)\", \"score\": null, \"title\": \"https://arxiv.org/abs/1706.03762?_hsenc=p2ANqtz-_nelTeEyWAjHgEQMDyv_-CFagQoVm2CEHkKN3_Ua0xQYTGOY20Yb4izGrre2AE3c7xZoLt\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://arxiv.org/abs/1706.03762?context=cs.CL\", \"excerpt\": \"# Computer Science &gt; Computation and Language\\nSubmitted on 12 Jun 2017 (\\n\\n[v1), last revised 2 Aug 2023 (this version, v7)]\\n\\n# Title:Attention Is All You Need\\n\\nView PDF\\n\\nHTML (experimental)\\n\\n> Abstract:The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. [...] We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. [...] \\n## Submission history\\n[view email]\\n\\nMon, 12 Jun 2017 17:57:3\", \"score\": null, \"title\": \"[1706.03762] Attention Is All You Need\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.llms.blog/posts/what-is-a-transformer-the-architecture-behind-every-modern-llm\", \"excerpt\": \"The design comes from a single paper: \\\"Attention Is All You Need,\\\" submitted to arXiv in June 2017 by eight researchers from Google Brain, Google Research and the University of Toronto (arXiv:1706.03762). The original model was built for machine translation and had 65 million parameters. Its direct descendants now run to hundreds of billions.\", \"score\": null, \"title\": \"What Is a Transformer? LLM Architecture Explained | LLMs Blog\"}]}",
+      "latency_ms": 1076.0
     }
   ]
 }

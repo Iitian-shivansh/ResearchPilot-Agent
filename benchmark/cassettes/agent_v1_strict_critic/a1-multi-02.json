@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-multi-02",
+  "question": "Using the knowledge base, find what caused Project Halcyon's June 2025 outage. Then use the web to explain what the ACME protocol is and how it could prevent that kind of outage. Cite both sources.",
+  "mode": "Deep",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:06:30+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:2c65d75895ee81c3a8b8e4ffc8640337900ca94a7a2a3c1217edd1fd9425936f",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Query the knowledge base for Project Halcyon’s June 2025 outage, identify the documented root cause, and note the specific source or incident record.\n\n2. Search the web for an authoritative explanation of the ACME protocol, such as RFC 8555 or Let’s Encrypt documentation, and summarize how it automates certificate issuance and renewal.\n\n3. Compare the outage cause with ACME’s capabilities, explain how ACME could prevent that failure mode, and note any limitations if the outage was not certificate-related.\n\n4. Prepare the final answer with clear citations for both the knowledge-base source and the web source.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 487,
+              "prompt_tokens": 160,
+              "total_tokens": 647,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 353,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-438cd89d-ad38-4e13-9d07-11afb92ba907",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-0a24-7bf2-8081-642801cfe549-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 160,
+            "output_tokens": 487,
+            "total_tokens": 647,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 353
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 160,
+        "output_tokens": 487,
+        "total_tokens": 647
+      },
+      "latency_ms": 592.6
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:1a9b8cdc282324c43327f08029cc0eba6630a5568d6ebd64f8d233e96cc17dfa",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 181,
+              "prompt_tokens": 773,
+              "total_tokens": 954,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 100,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-2d111f15-d40f-4cdc-adc5-714ceb87f685",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-0c76-78b0-9beb-36ba649ff201-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon June 2025 outage root cause"
+              },
+              "id": "93eba6d9d",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "ACME protocol RFC 8555 automated certificate management how it works"
+              },
+              "id": "f3d9c9afa",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 773,
+            "output_tokens": 181,
+            "total_tokens": 954,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 100
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 773,
+        "output_tokens": 181,
+        "total_tokens": 954
+      },
+      "latency_ms": 530.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:77da63b4913f995ed2748d2f3e20115f2004635b638ea4a4f1908b5b3855ca08",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nI have both pieces of evidence. Let me cross-check the ACME renewal details against Let's Encrypt's own documentation to strengthen the web citation.\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 3570,
+              "total_tokens": 3822,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 179,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-f9476c3b-4b43-4356-8f09-ea49b44192d4",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-224b-7801-b69f-990aea132cb3-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "Let's Encrypt how it works ACME 90-day certificate validity automatic renewal"
+              },
+              "id": "cb5d8e83c",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3570,
+            "output_tokens": 252,
+            "total_tokens": 3822,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 179
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3570,
+        "output_tokens": 252,
+        "total_tokens": 3822
+      },
+      "latency_ms": 907.2
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:dab78dcb260d45b691fc998536e47cd9c1a96c57aef4944409a1e1f20240b3cc",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n# Project Halcyon's June 2025 Outage and the ACME Protocol\n\n## 1. What caused the outage (knowledge base)\n\nAccording to the incident report `halcyon_incident_2025_06.md` [KB-1]:\n\n- **On 3 June 2025**, the Halcyon ingest gateway **rejected all uploads for 47 minutes**.\n- **Root cause:** the **TLS certificate on the ingest gateway had expired**.\n- **Why it expired:** certificate renewal was a **manual task**, and the renewal reminder was sent to a **mailbox that was no longer monitored** — so nobody acted on it.\n- **Documented follow-up actions:** automate certificate renewal and add an alert 21 days before expiry.\n\nContext from the platform overview [KB-2]: Halcyon is the Larkfield Institute's long-term archival data platform (in production since 14 March 2025), so an ingest-gateway outage blocked all data uploads for nearly an hour.\n\n> ⚠️ Caveat: the KB document itself is labeled a *synthetic benchmark fixture* (the Larkfield Institute and Project Halcyon are fictional), so this is a documented scenario, not a real-world incident.\n\n## 2. What the ACME protocol is (web)\n\n**ACME (Automatic Certificate Management Environment)** is an IETF standards-track protocol defined in **RFC 8555** that automates the **issuance, renewal, and revocation** of Web PKI (TLS) certificates by coordinating domain-control validation and certificate delivery between a Certification Authority (CA) and an automated client [WEB-1]. It became widely deployed through services like **Let's Encrypt**, which issue free domain-validated certificates via ACME [WEB-1][WEB-6].\n\nThe RFC 8555 flow works roughly as follows [WEB-1][WEB-2]:\n\n1. **Account registration** — the ACME client generates a key pair and registers with the CA's ACME directory endpoint; the account key signs all subsequent requests (no usernames/passwords) [WEB-2][WEB-5].\n2. **Order creation** — the client requests a certificate for one or more identifiers (domain names); the CA returns authorization URLs [WEB-2].\n3. **Domain-control challenges** — the client proves control via one of three challenge types: **HTTP-01** (port 80), **DNS-01** (TXT record), or **TLS-ALPN-01** (port 443); DNS-01 is the only one that supports wildcards and works behind CDNs/proxies [WEB-3][WEB-5].\n4. **Issuance** — after validation, the client submits a CSR and the CA signs and delivers the certificate [WEB-2][WEB-5].\n5. **Automatic renewal** — ACME clients (e.g., Certbot) run on a timer (typically twice daily) and renew automatically well before expiry — for a standard 90-day Let's Encrypt certificate, renewal kicks in around **day 60** (when a third of the lifetime remains), following the CA's ACME Renewal Information (ARI) window [WEB-4][WEB-6].\n\nThe key point: **no human is in the loop** for the renewal cycle [WEB-6].\n\n## 3. How ACME would have prevented this outage\n\nThe failure mode in [KB-1] was precisely the one ACME was designed to eliminate:\n\n| Failure in the incident | How ACME addresses it |\n|---|---|\n| Renewal was a **manual task** | ACME clients renew **automatically** on a timer, with no human action required [WEB-4][WEB-5] |\n| Reminder went to an **unmonitored mailbox** | There is no human reminder to miss — the client itself renews ~30 days before expiry (day 60 of 90) [WEB-4][WEB-5] |\n| Certificate **expired** and the gateway rejected uploads | With automated renewal, the certificate would have been replaced weeks before expiry; \"no more expired certificates because someone forgot to renew\" [WEB-5] |\n\nNotably, the incident report's own follow-up action — *\"automate certificate renewal\"* [KB-1] — is exactly what an ACME client (e.g., Certbot + Let's Encrypt) provides. ACME also makes short-lived certificates (90 days, shrinking to 64 days in 2027 and 45 days in 2028 per the CA/Browser Forum schedule [WEB-6]) operationally practical, which further reduces the window of exposure if a cert does lapse.\n\n## 4. Limitations\n\n- **ACME only covers the certificate lifecycle.** It would not have helped if the outage had been caused by anything other than certificate expiry (e.g., a storage or network failure).\n- **ACME automation can itself fail** — the client must be running, and domain-control validation must succeed (HTTP-01 needs port 80 reachable; DNS-01 needs DNS API access) [WEB-3]. So the incident report's complementary action — an **alert 21 days before expiry** [KB-1] — remains valuable as a safety net, and monitoring best practice is to alert when the automatic renewal window has passed (e.g., 15 days remaining) [WEB-4].\n- **It doesn't fix the underlying process gap** (an unmonitored mailbox) for other manual tasks; it just removes this particular task from the manual queue.\n\n## Sources\n\n- **[KB-1]** Knowledge base: `halcyon_incident_2025_06.md` — \"Incident report: Halcyon ingest outage, 3 June 2025\" (root cause: expired TLS certificate; manual renewal; unmonitored reminder mailbox).\n- **[KB-2]** Knowledge base: `halcyon_overview.md` — Project Halcyon platform overview (context).\n- **[WEB-1]** ICANN Wiki — \"Automatic Certificate Management Environment\" (https://icannwiki.org/Automatic_Certificate_Management_Environment), citing RFC 8555 and Let's Encrypt.\n- **[WEB-2]** AxelSpire — \"What Is the ACME Protocol? The Enterprise Guide to RFC 8555\" (https://axelspire.com/business/acme-what-is-protocol).\n- **[WEB-3]/[WEB-5]** QCECuring — \"What is ACME Protocol\" (https://www.qcecuring.com/education/ssl-tls/what-is-acme-protocol) — challenge types, 90-day validity, elimination of human error.\n- **[WEB-4]** Generator Labs — \"Certificate Monitoring and Let's Encrypt\" (https://generatorlabs.com/blog/certificate-monitoring-and-lets-encrypt) — Certbot timer-based renewal at ~day 60, ARI, alert thresholds.\n- **[WEB-6]** BlazingCDN — \"Let's Encrypt Certificates: How ACME Automation Works\" (https://blog.blazingcdn.com/en-us/lets-encrypt-certificates-how-acme-automation-works) — RFC 8555, 90-day validity, no human in the loop, future validity shortening.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 2243,
+              "prompt_tokens": 5115,
+              "total_tokens": 7358,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 659,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 4096,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-0dc8ef38-ee95-4843-b162-8c741c1900dc",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-299c-7763-a4b4-4c5167fde758-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 5115,
+            "output_tokens": 2243,
+            "total_tokens": 7358,
+            "input_token_details": {
+              "cache_read": 4096
+            },
+            "output_token_details": {
+              "reasoning": 659
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 5115,
+        "output_tokens": 2243,
+        "total_tokens": 7358
+      },
+      "latency_ms": 1636.1
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:d46d8a79cdac998d6d988a557d48c15e5da78d24e5cc58929a9131b0235ea966",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer correctly identifies the KB-documented root cause (expired TLS certificate due to manual renewal and an unmonitored reminder mailbox) and explains ACME in a way that directly addresses that failure mode. The core claims are supported by the cited KB and web evidence. A few ancillary details (e.g., ARI, twice-daily Certbot behavior, 15-day alert threshold) are not visible in the provided excerpt, but they are not essential to the requested answer.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 5445,
+              "prompt_tokens": 3390,
+              "total_tokens": 8835,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 5338,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 1024,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-540d879a-7ad2-4cc4-bacd-0b792c4ca78c",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-3003-7fd2-a12a-6fc5ace11727-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3390,
+            "output_tokens": 5445,
+            "total_tokens": 8835,
+            "input_token_details": {
+              "cache_read": 1024
+            },
+            "output_token_details": {
+              "reasoning": 5338
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3390,
+        "output_tokens": 5445,
+        "total_tokens": 8835
+      },
+      "latency_ms": 3179.9
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "ACME protocol RFC 8555 automated certificate management how it works"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://icannwiki.org/Automatic_Certificate_Management_Environment]\\n# Automatic Certificate Management Environment\\nAutomatic Certificate Management Environment (ACME) is an IETF standards-track protocol used to automate the issuance, renewal, and revocation of Web PKI certificates by coordinating domain control validation and certificate delivery between a Certification Authority and an automated client.[\\\\[1\\\\]](#cite_note-rfc8555-1) ACME became widely deployed through services such as Let’s Encrypt, which use ACME-based automation to provide domain-validated [..\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://axelspire.com/business/acme-what-is-protocol]\\n# What Is the ACME Protocol? The Enterprise Guide to RFC 8555\\n## How ACME Works: The RFC 8555 Flow\\n### Account Registration\\nBefore requesting any certificates, an ACME client registers an account with the CA's ACME server. The client generates a public-private key pair, submits the public key, and receives an account URL. All subsequent requests are signed with this account key, which establishes identity without usernames or passwords. [...] \\n### Order Creation\\nWhen the client needs a certifica\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.qcecuring.com/education/ssl-tls/what-is-acme-protocol]\\n# What is ACME Protocol\\n## Key Takeaways\\n- ACME (RFC 8555) automates the entire certificate lifecycle — from account creation to issuance to renewal\\n- Three challenge types prove domain control: HTTP-01 (port 80), DNS-01 (TXT record), and TLS-ALPN-01 (port 443)\\n- DNS-01 is the only challenge type that supports wildcard certificates and works behind CDNs/proxies\\n- Without ACME, 90-day certificate validity would be operationally impossible at scale [...] \\nACME (Automatic Certificate Management Env\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://icannwiki.org/Automatic_Certificate_Management_Environment\", \"excerpt\": \"# Automatic Certificate Management Environment\\nAutomatic Certificate Management Environment (ACME) is an IETF standards-track protocol used to automate the issuance, renewal, and revocation of Web PKI certificates by coordinating domain control validation and certificate delivery between a Certification Authority and an automated client.[\\\\[1\\\\]](#cite_note-rfc8555-1) ACME became widely deployed through services such as Let’s Encrypt, which use ACME-based automation to provide domain-validated [...] \\n## Operation (High-Level)\\\\[edit / edit source]\\n- The client establishes an ACME account (identified by an account key).\\n- The client requests an order for one or more identifiers (usually DNS names).\\n- The CA issues one or more authorizations containing challenges that prove control over the identifier.\\n- After successful validation, the CA issues a certificate and the client deploys it and renews it periodically.[\\\\[1\\\\]](#cite_note-rfc8555-1)[\\\\[3\\\\]](#cite_note-le-how-it-works-3)\\nCommon valid\", \"score\": null, \"title\": \"Automatic Certificate Management Environment - ICANNWiki\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://axelspire.com/business/acme-what-is-protocol\", \"excerpt\": \"# What Is the ACME Protocol? The Enterprise Guide to RFC 8555\\n## How ACME Works: The RFC 8555 Flow\\n### Account Registration\\nBefore requesting any certificates, an ACME client registers an account with the CA's ACME server. The client generates a public-private key pair, submits the public key, and receives an account URL. All subsequent requests are signed with this account key, which establishes identity without usernames or passwords. [...] \\n### Order Creation\\nWhen the client needs a certificate, it creates an order by sending the CA a list of identifiers (typically domain names) it wants included on the certificate. The CA responds with an order object containing a set of authorization URLs — one for each identifier. Each authorization must be completed before the certificate can be issued. [...] \\n### Certificate Issuance and Installation\\nOnce all challenges are validated, the client submits a Certificate Signing Request (CSR) and the CA issues the certificate. The client downloads \", \"score\": null, \"title\": \"What Is the ACME Protocol? The Enterprise Guide to RFC 8555 | AxelSpire\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.qcecuring.com/education/ssl-tls/what-is-acme-protocol\", \"excerpt\": \"# What is ACME Protocol\\n## Key Takeaways\\n- ACME (RFC 8555) automates the entire certificate lifecycle — from account creation to issuance to renewal\\n- Three challenge types prove domain control: HTTP-01 (port 80), DNS-01 (TXT record), and TLS-ALPN-01 (port 443)\\n- DNS-01 is the only challenge type that supports wildcard certificates and works behind CDNs/proxies\\n- Without ACME, 90-day certificate validity would be operationally impossible at scale [...] \\nACME (Automatic Certificate Management Environment) is a protocol defined in RFC 8555 that automates interactions between certificate authorities and servers requesting certificates. It replaces the manual process of generating a CSR, submitting it to a CA, proving domain ownership via email, and downloading the issued certificate. [...] \\n## How it works\\n1. Account creation — the ACME client generates a key pair and registers with the CA’s ACME directory endpoint. The account key signs all subsequent requests.\\n2. Order submission — the \", \"score\": null, \"title\": \"What is ACME Protocol — Automated Certificate Issuance Explained\"}]}",
+      "latency_ms": 1115.6
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon June 2025 outage root cause"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.758]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.715]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.682]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.674]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.7579924, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.71541476, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6820984, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.67449546, \"title\": \"\"}]}",
+      "latency_ms": 5051.6
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "Let's Encrypt how it works ACME 90-day certificate validity automatic renewal"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://generatorlabs.com/blog/certificate-monitoring-and-lets-encrypt]\\n# How Automated Renewal Works\\nCertbot and other ACME clients typically run on a timer (usually twice daily via a cron job or systemd unit). Since certbot 4.0, the renewal rule is proportional: a certificate is renewed once a third of its lifetime remains (half, if the lifetime is under 10 days), and certbot follows the CA's ACME Renewal Information (ARI) window by default. For a standard 90-day Let's Encrypt certificate, a third of the lifetime is 30 days, so renewal kicks off around day 60. [..\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.qcecuring.com/education/ssl-tls/what-is-acme-protocol]\\n# What is ACME Protocol\\n## Key Takeaways\\n- ACME (RFC 8555) automates the entire certificate lifecycle — from account creation to issuance to renewal\\n- Three challenge types prove domain control: HTTP-01 (port 80), DNS-01 (TXT record), and TLS-ALPN-01 (port 443)\\n- DNS-01 is the only challenge type that supports wildcard certificates and works behind CDNs/proxies\\n- Without ACME, 90-day certificate validity would be operationally impossible at scale [...] \\n## Why it matters\\n- 90-day validity requir\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://blog.blazingcdn.com/en-us/lets-encrypt-certificates-how-acme-automation-works]\\n# OCSP Stapling Explained: Faster TLS Certificate Checks\\nA Let's Encrypt certificate is a free, domain-validated X.509 certificate that an ACME client requests, proves control for, and renews without a human in the loop. As of 2026 the default lifetime is 90 days, so a fleet of 10,000 hostnames renewing at day 60 generates roughly 1,170 issuances a week. That volume drives both the rate-limit math and the decision about where a CDN terminates TLS. [...] Let's Encrypt issues certificates through \", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://generatorlabs.com/blog/certificate-monitoring-and-lets-encrypt\", \"excerpt\": \"# How Automated Renewal Works\\nCertbot and other ACME clients typically run on a timer (usually twice daily via a cron job or systemd unit). Since certbot 4.0, the renewal rule is proportional: a certificate is renewed once a third of its lifetime remains (half, if the lifetime is under 10 days), and certbot follows the CA's ACME Renewal Information (ARI) window by default. For a standard 90-day Let's Encrypt certificate, a third of the lifetime is 30 days, so renewal kicks off around day 60. [...] \\n# Setting the Right Alert Threshold\\nFor a 90-day Let's Encrypt certificate:\\n- Alert at 15 days: The right balance. At this point, the automatic renewal window has passed. Something has been failing for two weeks. You still have 15 days to diagnose and fix the problem before any user is affected. If you are not sure whether a renewal ran, check the live certificate on the host to see the date it is actually serving.\", \"score\": null, \"title\": \"Certificate Monitoring and Let's Encrypt\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.qcecuring.com/education/ssl-tls/what-is-acme-protocol\", \"excerpt\": \"# What is ACME Protocol\\n## Key Takeaways\\n- ACME (RFC 8555) automates the entire certificate lifecycle — from account creation to issuance to renewal\\n- Three challenge types prove domain control: HTTP-01 (port 80), DNS-01 (TXT record), and TLS-ALPN-01 (port 443)\\n- DNS-01 is the only challenge type that supports wildcard certificates and works behind CDNs/proxies\\n- Without ACME, 90-day certificate validity would be operationally impossible at scale [...] \\n## Why it matters\\n- 90-day validity requires automation — Let’s Encrypt issues certificates valid for only 90 days. Manual renewal at that cadence across hundreds of domains is impossible. ACME makes short-lived certificates practical.\\n- Eliminates human error — no more expired certificates because someone forgot to renew. ACME clients run on timers and renew automatically 30 days before expiry. [...] \\n## How it works\\n6. CSR submission and issuance — the client submits a CSR via the finalize URL. The CA signs it and makes the certificat\", \"score\": null, \"title\": \"What is ACME Protocol — Automated Certificate Issuance Explained\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://blog.blazingcdn.com/en-us/lets-encrypt-certificates-how-acme-automation-works\", \"excerpt\": \"# OCSP Stapling Explained: Faster TLS Certificate Checks\\nA Let's Encrypt certificate is a free, domain-validated X.509 certificate that an ACME client requests, proves control for, and renews without a human in the loop. As of 2026 the default lifetime is 90 days, so a fleet of 10,000 hostnames renewing at day 60 generates roughly 1,170 issuances a week. That volume drives both the rate-limit math and the decision about where a CDN terminates TLS. [...] Let's Encrypt issues certificates through the ACME protocol defined in RFC 8555, and as of 2026 its default certificates are valid for 90 days, with clients expected to renew when roughly one third of the lifetime remains. Let's Encrypt has announced that default lifetimes shrink to 64 days in 2027 and 45 days in 2028, in line with the CA/Browser Forum schedule that caps public TLS certificates at 200 days from March 2026, 100 days from March 2027 and 47 days from March 2029. [...] A default Let's Encrypt certificate is valid for 90 day\", \"score\": null, \"title\": \"Let's Encrypt Certificates: How ACME Automation Works\"}]}",
+      "latency_ms": 959.7
+    }
+  ]
+}

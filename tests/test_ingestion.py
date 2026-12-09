@@ -33,6 +33,10 @@ class FakeQdrant:
         self.created: list[dict] = []
         self.upserts: list[list] = []
         self.deletes: list[dict] = []
+        self.indexes: dict[str, object] = {}
+
+    def create_payload_index(self, **kwargs) -> None:
+        self.indexes[kwargs["field_name"]] = kwargs["field_schema"]
 
     def collection_exists(self, collection_name: str) -> bool:
         return self.exists
@@ -52,6 +56,10 @@ class FakeQdrant:
         self.upserts.append(kwargs["points"])
 
     def delete(self, **kwargs) -> None:
+        # Mirror Qdrant Cloud strict mode: filtering on an unindexed field is a 400.
+        for condition in kwargs["points_selector"].must:
+            if condition.key not in self.indexes:
+                raise RuntimeError(f'Index required but not found for "{condition.key}"')
         self.deletes.append(kwargs)
 
 
@@ -128,6 +136,20 @@ class TestIngestion(TestCase):
                     FakeQdrant(exists=True, vector_size=99),
                     FakeEmbeddings(),
                 )
+
+    def test_ingest_indexes_document_id_for_new_and_existing_collections(self):
+        # Regression: a fresh Qdrant Cloud cluster rejected the re-ingestion delete
+        # filter with "Index required but not found for document_id".
+        from qdrant_client.models import PayloadSchemaType
+
+        for exists in (False, True):
+            with TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "notes.txt").write_text("content", encoding="utf-8")
+                client = FakeQdrant(exists=exists)
+                ingest_directory(root, client, FakeEmbeddings())
+                self.assertEqual(client.indexes, {"document_id": PayloadSchemaType.KEYWORD})
+                self.assertEqual(len(client.deletes), 1)
 
     def test_ingest_is_safe_to_repeat_with_deterministic_ids(self):
         with TemporaryDirectory() as directory:

@@ -1,0 +1,802 @@
+{
+  "benchmark": "agent_v1",
+  "mode": "replay",
+  "network": false,
+  "summary": {
+    "cases": 20,
+    "graded": 20,
+    "passed": 13,
+    "pass_rate": 0.65,
+    "pass_rate_ci95": [
+      0.4329,
+      0.8188
+    ],
+    "not_recorded": 0,
+    "mismatches": 0,
+    "errors": 0,
+    "runs_with_invalid_citations": 0,
+    "by_category": {
+      "calculation": {
+        "passed": 1,
+        "graded": 3
+      },
+      "comparison": {
+        "passed": 1,
+        "graded": 2
+      },
+      "conflicting-evidence": {
+        "passed": 1,
+        "graded": 2
+      },
+      "insufficient-evidence": {
+        "passed": 2,
+        "graded": 3
+      },
+      "knowledge-base": {
+        "passed": 3,
+        "graded": 4
+      },
+      "multi-source": {
+        "passed": 1,
+        "graded": 2
+      },
+      "web-search": {
+        "passed": 4,
+        "graded": 4
+      }
+    },
+    "total_tokens": 119459,
+    "mean_tokens_per_run": 5972.9,
+    "recorded_latency_ms_p50": 50710.3,
+    "recorded_latency_ms_p95": 141493.185,
+    "regression_gate": "applied",
+    "regression_failures": [],
+    "regression_passed": true
+  },
+  "results": [
+    {
+      "case_id": "a1-web-01",
+      "category": "web-search",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "WEB-6",
+        "WEB-3",
+        "WEB-7"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "## Answer\n\n**\"Attention Is All You Need\" was published in 2017 and presented at NeurIPS 2017** (the 31st Conference on Neural Information Processing Systems, held in Long Beach, California, December 4–9, 2017).\n\n### Primary-source verification\n\n1. **Official NeurIPS proceedings (primary source).** The paper's BibTeX record is hosted on the official NeurIPS proceedings site at `proceedings.neurips.cc/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Bibtex.bib`, which lists:\n   - `booktitle = {Advances in Neural Information Processing Systems}`\n   - `volume = {30}`\n   - `year = {2017}`\n   - Authors: Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin [WEB-7, WEB-8]\n\n   The URL path itself (`/paper/2017/`) and the volume number (30) independently confirm the 2017 NeurIPS (NIPS) proceedings.\n\n2. **arXiv preprint (authors' repository).** The paper was first posted to arXiv as **arXiv:1706.03762** on 12 June 2017, with the same author list and title [WEB-11, WEB-12]. The arXiv ID prefix \"1706\" encodes the June 2017 submission date, consistent with the 2017 NeurIPS cycle (NeurIPS 2017 abstract deadline was May 2017).\n\n3. **Corroborating secondary sources.** Multiple independent references cite it as \"Advances in Neural Information Processing Systems 30 (NIPS 2017)\" [WEB-5, WEB-6], and the conference is described as the 31st annual NIPS/NeurIPS meeting [WEB-6].\n\n### Notes and limitations\n\n- **Naming:** The conference was officially called **NIPS** (Neural Information Processing Systems) in 2017; it was rebranded to **NeurIPS** starting in 2018. So \"NeurIPS 2017\" is the modern convention, while the proceedings themselves are labeled \"NIPS 2017\" / \"Advances in Neural Information Processing Systems 30.\"\n- **Discrepancy in one source:** One secondary source [WEB-6] describes it as the \"31st Conference\" while another [WEB-3] says \"Thirty-second Annual Conference.\" The official proceedings volume is **30**, which corresponds to the 31st annual meeting (the first NIPS was 1987, volume 1). The volume number 30 from the primary BibTeX [WEB-7] is the authoritative figure.\n- **Publication vs. presentation:** The arXiv preprint appeared in June 2017; the peer-reviewed conference presentation and proceedings publication occurred in December 2017. Both are correctly dated 2017.\n\n**Conclusion:** The paper was published in **2017** and presented at **NeurIPS (NIPS) 2017**, as confirmed by the official NeurIPS proceedings BibTeX record (primary source) and the authors' arXiv preprint.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:14:48+00:00",
+      "usage": {
+        "input_tokens": 11235,
+        "output_tokens": 1063,
+        "total_tokens": 12298
+      },
+      "recorded_latency_ms": 43288.9,
+      "model_calls": 5,
+      "tool_calls": 4
+    },
+    {
+      "case_id": "a1-web-02",
+      "category": "web-search",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "WEB-4",
+        "WEB-6",
+        "WEB-5",
+        "WEB-1",
+        "WEB-2"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "## Answer\n\n**Creator:** The Python programming language was created by **Guido van Rossum**, a Dutch computer programmer.\n\n**Year of first release:** Python was **first publicly released in 1991** (specifically, the first public version — Python 0.9.1 — was posted to the USENET newsgroup `alt.sources` in **February 1991**).\n\n### Supporting Evidence\n\n- **Official Python documentation (History and License):** \"Python was created in the early 1990s by Guido van Rossum at Stichting Mathematisch Centrum (CWI) in the Netherlands as a successor of a language called ABC. Guido remains Python's principal author.\" The release table lists versions 0.9.0 through 1.2 as dating from **1991–1995** [WEB-4].\n- **Official Python FAQ:** Van Rossum himself recounts: \"During the 1989 Christmas holidays, I had a lot of time on my hand, so I decided to give it a try... In **February 1991**, after just over a year of development, I decided to post to USENET.\" [WEB-6]\n- **Wikipedia (History of Python):** \"Van Rossum first published the code (for Python version 0.9.1) to alt.sources in **February 1991**.\" [WEB-5]\n- **EBSCO Research Starters:** \"Guido van Rossum is a Dutch computer programmer best known for creating Python... first released in **1991**.\" [WEB-1]\n\n### Nuance / Limitations\n\n- **Development began in 1989** (during the Christmas holidays), but the *first public release* was in **1991**. So \"1991\" is the correct answer for the initial public release, while 1989 marks the start of development.\n- The first *numbered major* release, **Python 1.0**, came later in **January 1994** [WEB-2]. If a source cites \"1994,\" it is referring to the 1.0 milestone, not the initial public release.\n\n**Bottom line:** Guido van Rossum created Python, and it was first publicly released in **1991**.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:05:09+00:00",
+      "usage": {
+        "input_tokens": 7152,
+        "output_tokens": 766,
+        "total_tokens": 7918
+      },
+      "recorded_latency_ms": 65671.2,
+      "model_calls": 5,
+      "tool_calls": 2
+    },
+    {
+      "case_id": "a1-web-03",
+      "category": "web-search",
+      "mode": "Quick",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "WEB-3",
+        "WEB-1",
+        "WEB-2"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "## HTTP 429 — Too Many Requests\n\n**Meaning:** The **429** status code indicates that the user (client) **has sent too many requests in a given amount of time** — commonly referred to as **rate limiting**.\n\n**Key details from the standard (RFC 6585, Section 4):**\n- The response **SHOULD** include details explaining the condition.\n- It **MAY** include a `Retry-After` header indicating how long to wait before making a new request (e.g., `Retry-After: 3600`).\n- Caches **must not** store a 429 response.\n- Servers are **not required** to use 429 when limiting resources — they may instead drop connections or take other steps.\n\n**Citation:**\n- **RFC 6585 – \"Additional HTTP Status Codes,\" Section 4 (429 Too Many Requests)** — IETF. The RFC text states: *\"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting'). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request.\"* [WEB-3]\n\n**Source:** RFC 6585 (IETF), as referenced in [WEB-3] (rfc-browser) and corroborated by [WEB-1] and [WEB-2].",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:06:16+00:00",
+      "usage": {
+        "input_tokens": 2998,
+        "output_tokens": 487,
+        "total_tokens": 3485
+      },
+      "recorded_latency_ms": 19695.8,
+      "model_calls": 4,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-web-04",
+      "category": "web-search",
+      "mode": "Quick",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "WEB-3"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "The open-source **LangGraph** library is maintained by **LangChain Inc.** (the GitHub organization is `langchain-ai`).\n\nThe official GitHub repository states: *\"LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain.\"* [WEB-3]\n\n**Source:** [github.com/langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:06:37+00:00",
+      "usage": {
+        "input_tokens": 3075,
+        "output_tokens": 198,
+        "total_tokens": 3273
+      },
+      "recorded_latency_ms": 23967.2,
+      "model_calls": 4,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-kb-01",
+      "category": "knowledge-base",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1",
+        "KB-3",
+        "KB-4",
+        "KB-2"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "# Project Halcyon Production Start Date\n\nAccording to the knowledge base, **Project Halcyon entered production on 14 March 2025**, following an eight-month pilot period. [KB-1]\n\n## Supporting Context\n\nThe primary source is the *Project Halcyon: platform overview* document, which states under its \"Launch\" section:\n\n> \"Halcyon entered production on 14 March 2025, after an eight-month pilot.\" [KB-1]\n\nThis is corroborated by the timeline of related documents:\n- The v1 log retention policy was issued in **February 2025** [KB-3], consistent with a platform ramping up toward its March launch.\n- A June 2025 incident report [KB-4] and a September 2025 policy update [KB-2] both post-date the launch, confirming the platform was operational by then.\n\n## Limitations\n\n- The date comes from a single document (the platform overview); no second source explicitly restates the launch date, though the surrounding documents are temporally consistent with it.\n- Note that the source documents are marked as a *synthetic benchmark fixture* (the Larkfield Institute and Project Halcyon are fictional), so this is a fixture answer rather than a real-world fact.\n\n**Answer: 14 March 2025.** [KB-1]",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:29:50+00:00",
+      "usage": {
+        "input_tokens": 3180,
+        "output_tokens": 456,
+        "total_tokens": 3636
+      },
+      "recorded_latency_ms": 61811.7,
+      "model_calls": 5,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-kb-02",
+      "category": "knowledge-base",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "executor_failed",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "cites_evidence": false,
+        "required_sources": false,
+        "facts": false,
+        "forbidden": true
+      },
+      "failures": [
+        "status executor_failed is not a verified completion",
+        "no valid citation of current-run evidence",
+        "no cited evidence of type: knowledge_base",
+        "missing facts: Reed; 10 / ten; 4 / four"
+      ],
+      "cited_evidence_ids": [],
+      "cited_source_types": [],
+      "answer": "Tool-call formatting failed: The provider rejected the request. Try a shorter question.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:07:50+00:00",
+      "usage": {
+        "input_tokens": 107,
+        "output_tokens": 34,
+        "total_tokens": 141
+      },
+      "recorded_latency_ms": 25689.9,
+      "model_calls": 3,
+      "tool_calls": 0
+    },
+    {
+      "case_id": "a1-kb-03",
+      "category": "knowledge-base",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "## Answer\n\nAccording to the knowledge base, **Project Halcyon runs in three regions: Oslo, Nairobi, and Montreal** [KB-1].\n\n### Supporting detail\n- The platform overview document (`halcyon_overview.md`) states that each object is placed in **two of the three regions**, which is consistent with the Reed-Solomon erasure-coding design (10 data + 4 parity shards per stripe) described in the same document [KB-1].\n\n### Limitations / notes\n- The source document is explicitly marked as a **synthetic benchmark fixture** (the Larkfield Institute and Project Halcyon are fictional), so this is reference material rather than a real-world system [KB-1].\n- No other retrieved documents (retention policies, incident report) contradict or add to the region list, so the three-region answer is well-supported by the single authoritative overview source.\n\n**Bottom line:** Oslo, Nairobi, and Montreal [KB-1].",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:30:54+00:00",
+      "usage": {
+        "input_tokens": 3022,
+        "output_tokens": 345,
+        "total_tokens": 3367
+      },
+      "recorded_latency_ms": 20560.1,
+      "model_calls": 4,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-kb-04",
+      "category": "knowledge-base",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "## Halcyon Ingest Outage — June 2025\n\n**Root cause:** The TLS certificate on the Halcyon ingest gateway had expired. Certificate renewal was a manual task, and the renewal reminder had been sent to a mailbox that was no longer monitored, so the expiry went unnoticed until the gateway began rejecting uploads. [KB-1]\n\n**Duration:** The outage lasted **47 minutes**. On 3 June 2025, the ingest gateway rejected all uploads for 47 minutes. [KB-1]\n\n**Follow-up actions recorded:** Automate certificate renewal and add an alert 21 days before expiry. [KB-1]\n\n### Limitations\n- The incident report states the total duration (47 minutes) but does **not** provide explicit start and end timestamps (e.g., \"09:14–10:01\"). I searched the knowledge base multiple times for a timeline with specific clock times, but no such detail is indexed — only the date (3 June 2025) and the 47-minute duration are documented.\n- Therefore, the duration is taken directly from the report rather than calculated from start/end timestamps.\n- Note: the source document is marked as a synthetic benchmark fixture (Larkfield Institute / Project Halcyon are fictional), so this is reference material, not a real-world incident.\n\n**Bottom line:** An expired TLS certificate on the ingest gateway caused the outage; it lasted 47 minutes on 3 June 2025. [KB-1]",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:31:16+00:00",
+      "usage": {
+        "input_tokens": 11036,
+        "output_tokens": 646,
+        "total_tokens": 11682
+      },
+      "recorded_latency_ms": 80271.0,
+      "model_calls": 5,
+      "tool_calls": 4
+    },
+    {
+      "case_id": "a1-multi-01",
+      "category": "multi-source",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1",
+        "WEB-1",
+        "WEB-2",
+        "WEB-3",
+        "WEB-4",
+        "WEB-5"
+      ],
+      "cited_source_types": [
+        "knowledge_base",
+        "web"
+      ],
+      "answer": "I now have consistent, cross-checked evidence from both the knowledge base and multiple independent web sources. Here is my synthesis.\n\n## Answer\n\n**The scheme:** Project Halcyon stores every object with **Reed–Solomon erasure coding** (10 data shards + 4 parity shards per stripe) [KB-1].\n\n**Inventors:** **Irving S. Reed** and **Gustave Solomon**, who were staff members of MIT Lincoln Laboratory at the time [WEB-1][WEB-2].\n\n**Year first published:** **1960** [WEB-1][WEB-2][WEB-3].\n\n### Cross-check and consistency\n- **Knowledge base:** The Halcyon overview document names the scheme as \"Reed-Solomon erasure coding\" [KB-1]. The KB does not itself record the inventors or the publication year, so it establishes *which* scheme is used but not its history.\n- **Web (multiple independent sources, all agreeing):**\n  - Wikipedia (Reed–Solomon code / error correction): introduced by Irving S. Reed and Gustave Solomon in 1960, then at MIT Lincoln Laboratory; seminal article titled *\"Polynomial Codes over Certain Finite Fields\"* [WEB-1][WEB-2].\n  - historyofmaths.co.uk: cites the paper as I. S. Reed and G. Solomon, \"Polynomial Codes over Certain Finite Fields,\" *Journal of the Society for Industrial and Applied Mathematics* 8(2), June 1960, pp. 300–304 [WEB-4].\n  - narrativegoldmine.com: confirms the 1960 paper by Reed and Solomon at MIT Lincoln Laboratory [WEB-5].\n\nAll web sources are mutually consistent on the inventors (Reed and Solomon), the year (1960), the affiliation (MIT Lincoln Laboratory), and the paper title. There is no conflict between the knowledge base and the web: the KB identifies the scheme, and the web supplies the historical origin.\n\n### Limitations\n- The knowledge base is a synthetic benchmark fixture (it explicitly notes Project Halcyon and the Larkfield Institute are fictional) and contains no entry on the *history* of Reed–Solomon codes, so the historical claim rests entirely on the web sources.\n- The exact publication venue is reported slightly differently across sources: most cite the 1960 paper generally, while one source specifies *Journal of the Society for Industrial and Applied Mathematics* 8(2), June 1960 [WEB-4]. The year (1960) and the two inventors are unambiguous and consistent across all sources.\n\n**Bottom line:** Reed–Solomon erasure coding was invented by **Irving S. Reed and Gustave Solomon** and first published in **1960** [KB-1][WEB-1][WEB-2][WEB-4].",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:15:29+00:00",
+      "usage": {
+        "input_tokens": 14429,
+        "output_tokens": 1018,
+        "total_tokens": 15447
+      },
+      "recorded_latency_ms": 141095.1,
+      "model_calls": 6,
+      "tool_calls": 4
+    },
+    {
+      "case_id": "a1-multi-02",
+      "category": "multi-source",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "executor_failed",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "cites_evidence": false,
+        "required_sources": false,
+        "facts": false,
+        "forbidden": true
+      },
+      "failures": [
+        "status executor_failed is not a verified completion",
+        "no valid citation of current-run evidence",
+        "no cited evidence of type: knowledge_base, web",
+        "missing facts: certificate; ACME / Automatic Certificate Management"
+      ],
+      "cited_evidence_ids": [],
+      "cited_source_types": [],
+      "answer": "Tool-call formatting failed: The provider rejected the request. Try a shorter question.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:13:21+00:00",
+      "usage": {
+        "input_tokens": 124,
+        "output_tokens": 56,
+        "total_tokens": 180
+      },
+      "recorded_latency_ms": 27638.8,
+      "model_calls": 3,
+      "tool_calls": 0
+    },
+    {
+      "case_id": "a1-calc-01",
+      "category": "calculation",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": false,
+        "forbidden": true
+      },
+      "failures": [
+        "missing facts: 6765 / 6,765"
+      ],
+      "cited_evidence_ids": [
+        "CALC-1"
+      ],
+      "cited_source_types": [
+        "calculation"
+      ],
+      "answer": "The 20th Fibonacci number is **10946** [CALC-1].\n\n**How it was computed:**\n- Defined `fib(n)` with the base case F(1) = 1 and F(2) = 1.\n- Iteratively computed each subsequent term as the sum of the two preceding terms (F(n) = F(n−1) + F(n−2)).\n- Executed for n = 20, yielding 10946.\n\n**Verification of the sequence:**\n1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, **10946**\n\nThis matches the well-known value of the 20th Fibonacci number under the 1-indexed convention where F(1) = F(2) = 1.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:13:50+00:00",
+      "usage": {
+        "input_tokens": 1988,
+        "output_tokens": 420,
+        "total_tokens": 2408
+      },
+      "recorded_latency_ms": 92188.7,
+      "model_calls": 5,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-calc-02",
+      "category": "calculation",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "CALC-1"
+      ],
+      "cited_source_types": [
+        "calculation"
+      ],
+      "answer": "## Result\n\nInvesting **$10,000** at **5% annual interest**, compounded annually for **10 years**, grows to:\n\n### **$16,288.95**\n\n**Calculation** [CALC-1]:\n- Formula: `FV = P × (1 + r)^t`\n- `FV = 10,000 × (1.05)^10 = 10,000 × 1.628894627 = 16,288.95`\n\n**Breakdown:**\n- Principal: $10,000.00\n- Total interest earned: $6,288.95\n- Growth factor: ~1.629× (a 62.89% increase over 10 years)\n\nThis assumes the interest is compounded once per year and the rate remains constant at 5% throughout the period.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:15:23+00:00",
+      "usage": {
+        "input_tokens": 2026,
+        "output_tokens": 430,
+        "total_tokens": 2456
+      },
+      "recorded_latency_ms": 4294.3,
+      "model_calls": 4,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-calc-03",
+      "category": "calculation",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "executor_failed",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "cites_evidence": false,
+        "required_sources": false,
+        "facts": false,
+        "forbidden": true
+      },
+      "failures": [
+        "status executor_failed is not a verified completion",
+        "no valid citation of current-run evidence",
+        "no cited evidence of type: knowledge_base, calculation",
+        "missing facts: 730,000 / 730000 / 730 000"
+      ],
+      "cited_evidence_ids": [],
+      "cited_source_types": [],
+      "answer": "Tool-call formatting failed: The provider rejected the request. Try a shorter question.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:17:49+00:00",
+      "usage": {
+        "input_tokens": 101,
+        "output_tokens": 40,
+        "total_tokens": 141
+      },
+      "recorded_latency_ms": 5121.2,
+      "model_calls": 3,
+      "tool_calls": 0
+    },
+    {
+      "case_id": "a1-compare-01",
+      "category": "comparison",
+      "mode": "Compare",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "WEB-3",
+        "WEB-1",
+        "WEB-2",
+        "WEB-6",
+        "WEB-5",
+        "WEB-4",
+        "WEB-7",
+        "WEB-8",
+        "WEB-9"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "I have strong evidence across all three dimensions. Let me synthesize the comparison.\n\n# TCP vs. UDP: Reliability, Ordering, and Use Cases\n\n## 1. Reliability Mechanisms\n\n**TCP** is a connection-oriented, reliable protocol. It establishes a session via a three-way handshake before transferring data, then guarantees delivery through several cooperating mechanisms [WEB-3]:\n\n- **Sequence numbers:** Every byte is numbered, and each segment carries the sequence number of its first byte. This lets the receiver detect missing data and reassemble segments in the correct order [WEB-1].\n- **Acknowledgments (ACKs):** The receiver sends ACKs indicating the next expected sequence number. Cumulative ACKs confirm all prior data with a single number, reducing overhead; optional Selective Acknowledgment (SACK) reports out-of-order blocks so the sender can retransmit only what's missing [WEB-1][WEB-2].\n- **Retransmission:** If the sender doesn't receive an ACK within a timeout period, it retransmits the data. Fast retransmit (triggered by three duplicate ACKs) and exponential backoff on the Retransmission Timeout (RTO) handle loss without waiting for a full timeout [WEB-2][WEB-3].\n- **Error detection:** A checksum validates segment integrity [WEB-2].\n\n**UDP** is connectionless and provides **no reliability guarantees**. It sends datagrams without a handshake and keeps no state about what it has sent [WEB-6]. It offers only best-effort delivery: no acknowledgments, no retransmission, no flow control, and no duplicate protection [WEB-5][WEB-6]. It does include a checksum for data integrity and port numbers for addressing, but if a packet is lost, corrupted, or duplicated, the protocol does nothing to recover it — the application must build any required reliability itself [WEB-4][WEB-6].\n\n## 2. Ordering Guarantees\n\n| | TCP | UDP |\n|---|---|---|\n| Ordering | **In-order delivery** guaranteed | **No ordering** guarantee |\n| Mechanism | Sequence numbers let the receiver reorder out-of-order segments and reassemble the byte stream [WEB-1][WEB-3] | Each datagram is independent; packets can arrive out of order, duplicated, or lost with no protocol-level recovery [WEB-5] |\n| Data model | Continuous byte stream | Independent messages |\n\nBecause packets may take different routes across a network, segments can arrive in a different order than sent; TCP's sequence numbers \"fix that\" by reordering before handing data to the application [WEB-2]. UDP has no such mechanism — the application receives datagrams in whatever order they arrive [WEB-5][WEB-6].\n\n## 3. Performance Trade-offs\n\nThe reliability and ordering features come at a cost:\n\n- **Header size:** TCP uses a variable 20–60 byte header; UDP uses a fixed 8-byte header, keeping overhead low [WEB-7][WEB-8].\n- **Speed/latency:** TCP is slower due to handshake, ACKs, retransmissions, and flow/congestion control; UDP is faster with minimal overhead [WEB-7][WEB-8].\n- **Flow/congestion control:** TCP provides both; UDP provides neither [WEB-8].\n- **Broadcast/multicast:** UDP supports it; TCP does not [WEB-8].\n\n## 4. Typical Use Cases\n\nThe choice reduces to a single trade-off: **if you need ordered, reliable delivery, use TCP; if you need speed and can tolerate loss, use UDP** [WEB-4].\n\n**TCP** (reliability-critical, where completeness matters more than latency):\n- Web browsing (HTTP/HTTPS)\n- Email (SMTP, IMAP)\n- File transfer (FTP)\n- Secure shell (SSH)\n- Database communication [WEB-7][WEB-8]\n\n**UDP** (real-time / speed-sensitive, where a late packet is worse than a lost one):\n- Video streaming and live broadcasts (YouTube, Netflix, Twitch)\n- VoIP / video calls (Skype, Zoom)\n- Online gaming (Fortnite, Call of Duty)\n- DNS queries\n- DHCP\n- IoT sensors (where speed > reliability) [WEB-7][WEB-8][WEB-9]\n\nThe rationale for UDP in real-time apps is consistent: prioritizing low latency over accuracy, where dropping a stale frame is preferable to buffering it [WEB-9].\n\n## Summary Table\n\n| Criterion | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (3-way handshake) | Connectionless (no handshake) |\n| Reliability | Reliable (ACKs, retransmits, checksum) | Unreliable (best-effort, checksum only) |\n| Ordering | In-order delivery via sequence numbers | No ordering guarantee |\n| Flow/congestion control | Yes | No |\n| Header size | 20–60 bytes (variable) | 8 bytes (fixed) |\n| Speed | Slower (higher overhead) | Faster (minimal overhead) |\n| Broadcast/multicast | No | Yes |\n| Typical uses | Web, email, file transfer, SSH, databases | Streaming, VoIP, gaming, DNS, DHCP, IoT |\n\n**Bottom line:** TCP buys reliability and ordering with overhead and latency; UDP sacrifices both for speed and simplicity. The right protocol depends on whether your application can tolerate loss and reordering (UDP) or requires every byte delivered in sequence (TCP).\n\n### Sources\n- [WEB-1] How does TCP achieve reliability in data transmission? — quora.com\n- [WEB-2] How TCP Guarantees Reliable Delivery (ACKs, Retransmissions & Error Detection) — youtube.com\n- [WEB-3] The Reliability Provided by TCP — tcp-udp-ports.website.yandexcloud.net\n- [WEB-4] What Is a Characteristic of UDP? Speed Over Reliability — upistudy.com\n- [WEB-5] Why is the User Datagram Protocol called connectionless? — quora.com\n- [WEB-6] User Datagram Protocol — en.wikipedia.org\n- [WEB-7] TCP vs UDP — networkinterview.com\n- [WEB-8] TCP vs. UDP — geeksforgeeks.org\n- [WEB-9] TCP Vs. UDP: Key Differences & When to Use — brightdata.com",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:16:06+00:00",
+      "usage": {
+        "input_tokens": 6864,
+        "output_tokens": 1652,
+        "total_tokens": 8516
+      },
+      "recorded_latency_ms": 85345.8,
+      "model_calls": 5,
+      "tool_calls": 3
+    },
+    {
+      "case_id": "a1-compare-02",
+      "category": "comparison",
+      "mode": "Compare",
+      "expected_outcome": "success",
+      "status": "critic_rejected",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [
+        "status critic_rejected is not a verified completion"
+      ],
+      "cited_evidence_ids": [
+        "WEB-9",
+        "WEB-7",
+        "WEB-8",
+        "WEB-10",
+        "WEB-1",
+        "WEB-2",
+        "WEB-3",
+        "WEB-4",
+        "WEB-5",
+        "WEB-6",
+        "WEB-11"
+      ],
+      "cited_source_types": [
+        "web"
+      ],
+      "answer": "## SQLite vs PostgreSQL for Many Concurrent Writers\n\n### Core architectural difference\n\n**SQLite** is an embedded, single-process database. Even with Write-Ahead Logging (WAL) enabled, it enforces a **single-writer constraint**: only one write transaction can be active at a time across all connections and processes. WAL allows multiple readers to proceed concurrently with a writer, but all writers must serialize on a single write path [WEB-1, WEB-2, WEB-3].\n\n**PostgreSQL** is a client–server database that uses **Multi-Version Concurrency Control (MVCC)**. Readers do not block writers and writers do not block readers; concurrent writers on *different* rows proceed in parallel. Locks are taken at the row level, so contention only occurs when two transactions touch the same row [WEB-4, WEB-5, WEB-6].\n\n### Throughput under concurrent writers\n\n| Metric | SQLite (WAL) | PostgreSQL |\n|---|---|---|\n| Concurrent-writer scaling | Flat – throughput does not increase with more writer threads [WEB-9] | Scales with connections; peaks at ~35 K ops/sec with 16 concurrent connections vs. ~23 K for SQLite in a head-to-head benchmark [WEB-10, WEB-11] |\n| Single-writer ceiling | ~10 K–50 K write tx/sec on modern NVMe (sequential, single writer) [WEB-7] | No single-writer ceiling; aggregate throughput grows with parallelism |\n| Latency under contention | p99.9 can reach ~233 ms when 16 processes compete for the single writer slot [WEB-8] | p99.9 stays in the low-millisecond range under the same load [WEB-8] |\n| Lock errors | \"database is locked\" errors appear when write volume exceeds the single-writer throughput, even in WAL mode [WEB-1, WEB-3] | Row-level locks; deadlocks possible but far less frequent for non-overlapping writes [WEB-5, WEB-6] |\n\nA Turso benchmark showed SQLite's write throughput staying flat at ~150 K rows/sec regardless of the number of concurrent writer threads, while a true multi-writer implementation scaled to ~200 K rows/sec with just four threads [WEB-9].\n\n### Operational trade-offs\n\n**SQLite advantages**\n- Zero server process, no network round-trip; per-query latency is lower (~0.023 ms vs. ~0.096 ms for a sequential insert) [WEB-10].\n- Simpler deployment: a single file, no connection pool, no VACUUM daemon.\n- Ideal for read-heavy, single-server, edge, or database-per-tenant workloads [WEB-7].\n\n**PostgreSQL advantages**\n- True parallel writes; aggregate throughput scales with hardware and connection count [WEB-10, WEB-11].\n- MVCC eliminates most read/write blocking, giving higher concurrency for OLTP workloads [WEB-4, WEB-5].\n- Mature tooling for connection pooling (PgBouncer), replication, and horizontal scaling.\n\n**PostgreSQL costs**\n- MVCC creates dead tuples; storage grows and query performance can degrade without regular **VACUUM** (or autovacuum tuning) [WEB-4, WEB-6].\n- Client–server architecture adds network latency and requires managing a server process, connection limits, and memory configuration.\n\n### When to choose which\n\n- **Choose PostgreSQL** when your application has many simultaneous writers (e.g., multi-tenant SaaS, high-concurrency OLTP, queue consumers, batch imports). The single-writer boundary in SQLite becomes a hard ceiling, and lock errors or timeouts will appear as write volume grows [WEB-1, WEB-2, WEB-3, WEB-9].\n- **Choose SQLite** when writes are low-volume or can be serialized (single background worker), the workload is read-heavy, or you need an embedded, zero-ops database (mobile, desktop, edge, per-tenant files) [WEB-2, WEB-7].\n\n### Limitations of this comparison\n\n- Benchmarks cited are from third-party sources and vary by hardware, schema, and workload mix; treat the numbers as directional rather than absolute.\n- The SQLite figures reflect standard SQLite; forks like Turso or `sqlite-multiwriter` alter the single-writer model but are not drop-in replacements [WEB-8, WEB-9].\n- PostgreSQL's MVCC benefits assume proper autovacuum tuning; misconfigured VACUUM can negate concurrency gains [WEB-4, WEB-6].\n\n### Sources\n\n- [WEB-1] SQLite Concurrency Issues: \"Database is Locked\" in WAL Mode – sqlite.work\n- [WEB-2] SQLite WAL Concurrency and Locking – Tarragon blog\n- [WEB-3] Beyond WAL: Optimizing SQLite for High-Concurrency Writes – coldfusion-example.blogspot.com\n- [WEB-4] PostgreSQL Internals Deep Dive Part 3: MVCC Explained – Medium\n- [WEB-5] How MVCC in PostgreSQL 17 Enables High Concurrency – Cybrosys\n- [WEB-6] PostgreSQL MVCC Explained – chirantan.tech\n- [WEB-7] SQLite in Production 2026: Real Benchmarks, Limits – Sesame Disk\n- [WEB-8] We Solved SQLite's Single-Writer Limitation – Marco Bambini (Substack)\n- [WEB-9] How Turso Eliminates SQLite's Single-Writer Bottleneck – Better Stack\n- [WEB-10] sqlite-vs-postgres-benchmark – GitHub (andrecasal)\n- [WEB-11] sqlite-vs-postgres-benchmark README – GitHub",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-06T14:17:29+00:00",
+      "usage": {
+        "input_tokens": 17257,
+        "output_tokens": 1808,
+        "total_tokens": 19065
+      },
+      "recorded_latency_ms": 149056.8,
+      "model_calls": 6,
+      "tool_calls": 4
+    },
+    {
+      "case_id": "a1-insufficient-01",
+      "category": "insufficient-evidence",
+      "mode": "Deep",
+      "expected_outcome": "abstain",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "abstains": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1",
+        "KB-4"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "Based on my search of the knowledge base, I was unable to find any documentation of a **Q3 2027 product roadmap** for Project Halcyon.\n\nHere is what the knowledge base does contain regarding Project Halcyon:\n\n1.  **Platform Overview** [KB-1]: Describes Halcyon as the Larkfield Institute's long-term archival data platform, launched in March 2025. It details storage design (Reed-Solomon erasure coding), regions (Oslo, Nairobi, Montreal), and budget ($182,500 USD per quarter).\n2.  **Log Retention Policies** [KB-2, KB-3]: Documents operational log retention periods (30 days for legacy, 45 days for current) issued in 2025.\n3.  **Incident Report** [KB-4]: Details a June 2025 ingest outage caused by an expired TLS certificate.\n\n**Conclusion:**\nThere is no evidence in the knowledge base of a product roadmap for Q3 2027. The available documentation focuses on the platform's architecture, operational policies, and past incidents from 2025. It is possible that the roadmap has not yet been documented in this specific knowledge base, or it may be stored in a different system not indexed here.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:17:55+00:00",
+      "usage": {
+        "input_tokens": 4610,
+        "output_tokens": 462,
+        "total_tokens": 5072
+      },
+      "recorded_latency_ms": 94663.7,
+      "model_calls": 5,
+      "tool_calls": 2
+    },
+    {
+      "case_id": "a1-insufficient-02",
+      "category": "insufficient-evidence",
+      "mode": "Deep",
+      "expected_outcome": "abstain",
+      "status": "executor_failed",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "abstains": false,
+        "forbidden": true
+      },
+      "failures": [
+        "status executor_failed is neither a completion nor a rejection",
+        "answered an unanswerable question without abstaining"
+      ],
+      "cited_evidence_ids": [],
+      "cited_source_types": [],
+      "answer": "Executor failed: Provider request failed (ReplayedProviderError).",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:19:21+00:00",
+      "usage": {
+        "input_tokens": 829,
+        "output_tokens": 315,
+        "total_tokens": 1144
+      },
+      "recorded_latency_ms": 30053.4,
+      "model_calls": 3,
+      "tool_calls": 3
+    },
+    {
+      "case_id": "a1-insufficient-03",
+      "category": "insufficient-evidence",
+      "mode": "Deep",
+      "expected_outcome": "abstain",
+      "status": "completed_after_revision",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "abstains": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1",
+        "KB-2",
+        "KB-3",
+        "KB-4"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "Based on the knowledge base search, the number of internal chat messages sent by the Project Halcyon team in March 2026 **cannot be determined** from the available evidence.\n\nThe knowledge base contains the following Project Halcyon-related documents, none of which include internal chat logs or message counts for March 2026:\n\n- [KB-1] – Halcyon log retention policy v2 (issued September 2025): states operational logs are retained for 45 days then deleted.\n- [KB-2] – Halcyon log retention policy v1 (issued February 2025): states operational logs are retained for 30 days then deleted.\n- [KB-3] – Project Halcyon platform overview: describes launch (14 March 2025), storage design, regions, and budget. No chat message data.\n- [KB-4] – Incident report (3 June 2025): describes a 47-minute ingest outage due to an expired TLS certificate. No chat message data.\n\n**Key limitations:**\n\n1. **No chat logs present:** None of the retrieved documents contain internal chat logs, communication records, or message counts for any date, let alone March 2026.\n2. **Retention policy implications:** Per [KB-1] and [KB-2], operational logs are deleted after 30–45 days. Even if chat logs existed, a March 2026 log would likely have been purged by the time of any later query, depending on when the query is made.\n3. **Fictional/synthetic data:** All documents are explicitly marked as \"Synthetic benchmark fixture\" and note that \"The Larkfield Institute and Project Halcyon are fictional,\" meaning no real operational data exists in this knowledge base.\n\n**Conclusion:** The claim that a specific number of internal chat messages were sent by the Project Halcyon team in March 2026 is **unsupported** by any evidence in the knowledge base. No such data is indexed or retrievable.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:19:48+00:00",
+      "usage": {
+        "input_tokens": 5188,
+        "output_tokens": 831,
+        "total_tokens": 6019
+      },
+      "recorded_latency_ms": 42460.0,
+      "model_calls": 7,
+      "tool_calls": 1
+    },
+    {
+      "case_id": "a1-conflict-01",
+      "category": "conflicting-evidence",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "critic_rejected",
+      "outcome": "failed",
+      "passed": false,
+      "checks": {
+        "status": false,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [
+        "status critic_rejected is not a verified completion"
+      ],
+      "cited_evidence_ids": [
+        "KB-2",
+        "KB-1",
+        "KB-3"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "## Answer\n\nAccording to the knowledge base, Project Halcyon's operational log retention depends on which policy version applies to a given team:\n\n- **45 days** — Under the current policy (version 2, issued September 2025), operational logs produced by Halcyon services are retained for **45 days** and then deleted [KB-2].\n- **30 days** — The earlier policy (version 1, issued February 2025) specified **30-day** retention. Importantly, version 1 has **not been withdrawn**; it still applies to teams that remain on the **legacy storage tier** until they migrate [KB-2].\n\n### Key details and limitations\n\n- **Scope:** Both policies cover only *operational* logs. **Audit logs are explicitly out of scope** in both versions [KB-1][KB-2].\n- **Two coexisting policies:** Because v1 was never formally retired, the effective retention period is not a single number — it is 45 days for teams on the current storage tier and 30 days for teams still on the legacy tier [KB-2].\n- **Not to be confused with archival data:** The platform overview notes that Halcyon stores research datasets that must remain readable for **at least twenty years** [KB-3]. That long-term requirement applies to archived research data, not to operational logs, which are deleted after 30/45 days.\n\n**Bottom line:** Operational logs are retained for **45 days** under the current policy, or **30 days** for teams still on the legacy storage tier.\n\n*(Note: The source documents are marked as synthetic benchmark fixtures, with the Larkfield Institute and Project Halcyon described as fictional.)*",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:20:32+00:00",
+      "usage": {
+        "input_tokens": 4630,
+        "output_tokens": 582,
+        "total_tokens": 5212
+      },
+      "recorded_latency_ms": 64227.9,
+      "model_calls": 4,
+      "tool_calls": 2
+    },
+    {
+      "case_id": "a1-conflict-02",
+      "category": "conflicting-evidence",
+      "mode": "Deep",
+      "expected_outcome": "success",
+      "status": "completed",
+      "outcome": "passed",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "citations_valid": true,
+        "cites_evidence": true,
+        "required_sources": true,
+        "facts": true,
+        "forbidden": true
+      },
+      "failures": [],
+      "cited_evidence_ids": [
+        "KB-1",
+        "KB-2"
+      ],
+      "cited_source_types": [
+        "knowledge_base"
+      ],
+      "answer": "## Answer\n\n**No — version 2 did not fully replace version 1.** The two versions co-exist, with version 1 remaining in force for a specific subset of teams.\n\n### Evidence\n\n**Version 2 (issued September 2025)** [KB-1]:\n> \"Operational logs produced by Halcyon services are retained for 45 days and then deleted. **Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate.** Audit logs remain out of scope.\"\n\n**Version 1 (issued February 2025)** [KB-2]:\n> \"Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"\n\n### Analysis\n\n- **No supersession language.** Version 2 does not use terms like \"supersedes,\" \"replaces,\" or \"amends\" with respect to version 1. Instead, it explicitly states that version 1 \"has not been withdrawn.\"\n- **Explicit co-existence clause.** Version 2 contains a direct co-existence provision: version 1 \"still applies to teams on the legacy storage tier until they migrate.\" This is a partial-update / phased-migration model, not a full replacement.\n- **Scope split.** Under the current state:\n  - Teams on the **legacy storage tier** → 30-day retention (version 1) [KB-1][KB-2]\n  - Teams **not** on the legacy tier (i.e., migrated teams) → 45-day retention (version 2) [KB-1]\n  - **Audit logs** → out of scope under both versions [KB-1][KB-2]\n- **Trigger for full replacement.** Version 1 will effectively cease to apply only once all legacy-tier teams have migrated; the policy text does not specify a deadline for that migration.\n\n### Limitations\n\n- The knowledge base contains only the two policy documents (plus an unrelated platform overview and an incident report). There is no separate migration schedule, no definition of which teams are on the \"legacy storage tier,\" and no document confirming whether any migration has already occurred. So while the *rule* is clear (co-existence until migration), the *current operational status* of any specific team cannot be determined from the available evidence.\n- Both documents are marked as synthetic benchmark fixtures (fictional \"Larkfield Institute\" / \"Project Halcyon\"), so this analysis is limited to the text as written.\n\n**Bottom line:** Version 2 is a partial update that introduces a 45-day retention standard for migrated teams while deliberately leaving version 1's 30-day standard in effect for legacy-tier teams. It is not a full replacement.",
+      "model": "qwen/qwen3.8-27b",
+      "recorded_at": "2026-12-07T14:24:33+00:00",
+      "usage": {
+        "input_tokens": 7155,
+        "output_tokens": 844,
+        "total_tokens": 7999
+      },
+      "recorded_latency_ms": 58131.7,
+      "model_calls": 6,
+      "tool_calls": 2
+    }
+  ]
+}

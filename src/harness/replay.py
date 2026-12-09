@@ -36,6 +36,7 @@ CASSETTE_SCHEMA_VERSION = "1.0"
 # Values of these variables are replaced before anything is written to disk.
 SECRET_ENV_VARS = (
     "GROQ_API_KEY",
+    "CEREBRAS_API_KEY",
     "TAVILY_API_KEY",
     "GEMINI_API_KEY",
     "GOOGLE_API_KEY",

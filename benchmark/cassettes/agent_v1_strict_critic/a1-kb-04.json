@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-kb-04",
+  "question": "According to the knowledge base, what caused the Halcyon ingest outage in June 2025, and how long did it last?",
+  "mode": "Deep",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:05:56+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:22542d06316e9f01980d6660cb184a99cdc4bd6d05b754aa1a04f34b6f4f67c3",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Search the knowledge base for entries about the Halcyon ingest outage in June 2025.\n2. Extract and cross-check the stated cause and outage duration, noting any conflicting or missing details.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 223,
+              "prompt_tokens": 141,
+              "total_tokens": 364,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 177,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-664a2029-d735-4058-88d9-e28a26dfaf63",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-882a-7c21-9098-6e7e5cc3587e-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 141,
+            "output_tokens": 223,
+            "total_tokens": 364,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 177
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 141,
+        "output_tokens": 223,
+        "total_tokens": 364
+      },
+      "latency_ms": 556.2
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:e5a521bba6c019b84010612055277cf94cf15a66d4e4849089496ebf26057156",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nI'll search the knowledge base for information about the Halcyon ingest outage in June 2025.\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 127,
+              "prompt_tokens": 666,
+              "total_tokens": 793,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 30,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-a9a4aa4d-9e53-4e8a-8a12-bc01d3fcdb50",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-8a57-7aa1-913d-b5ed1a2f9cac-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon ingest outage June 2025 cause duration"
+              },
+              "id": "fc7ae3e06",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon ingest outage incident report"
+              },
+              "id": "25dc1a879",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 666,
+            "output_tokens": 127,
+            "total_tokens": 793,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 30
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 666,
+        "output_tokens": 127,
+        "total_tokens": 793
+      },
+      "latency_ms": 537.3
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:b27903d029389da407658993cd1d91c76f5faaa9e9ee38309e6022f698bc93e8",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nBoth queries returned the same incident report. Let me check for any other documents that might contain conflicting details (e.g., a postmortem or status update).\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 268,
+              "prompt_tokens": 3507,
+              "total_tokens": 3775,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 164,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-37a1ec6c-3f02-41e4-b6bd-9183f9395c91",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-a253-7260-b691-1be455b25033-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon TLS certificate expired upload rejected postmortem"
+              },
+              "id": "c96273240",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon outage minutes downtime June"
+              },
+              "id": "c5f2966de",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3507,
+            "output_tokens": 268,
+            "total_tokens": 3775,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 164
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3507,
+        "output_tokens": 268,
+        "total_tokens": 3775
+      },
+      "latency_ms": 879.4
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:88d4bf73f4188be02504d46a765bd78045aad58593e7792048d6cd048cadcecd",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nAll four searches consistently return the same single incident report as the only relevant document, with no conflicting sources. Here's the synthesis:\n\n## Answer\n\n**Cause:** The Halcyon ingest outage on **3 June 2025** was caused by an **expired TLS certificate on the ingest gateway**. The underlying process failure was that certificate renewal was a manual task, and the renewal reminder had been sent to a mailbox that was no longer monitored, so the expiry went unnoticed until the gateway began rejecting all uploads [KB-1].\n\n**Duration:** The outage lasted **47 minutes**, during which the ingest gateway rejected all uploads [KB-1].\n\n**Follow-up actions** (per the same report): automate certificate renewal and add an alert 21 days before expiry [KB-1].\n\n## Cross-check and limitations\n\n- **Consistency:** I ran four separate knowledge-base queries (cause/duration, incident report, TLS/postmortem, downtime/minutes). All returned the same document (`halcyon_incident_2025_06.md`) with identical content — no conflicting cause or duration figures exist in the indexed corpus.\n- **No corroborating or contradicting documents:** The other retrieved documents (platform overview, log retention policies v1/v2) are unrelated to the outage and contain no mention of it. So the 47-minute figure and the expired-certificate cause rest on a **single source** — there is no independent second document to verify against.\n- **Missing details:** The report does not state exact start/end timestamps, the number of uploads affected, who detected the failure, or whether any data was lost.\n- **Provenance note:** The document itself is labeled a synthetic benchmark fixture (the Larkfield Institute and Project Halcyon are fictional), so this is a fixture answer, not a real-world incident.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 598,
+              "prompt_tokens": 6370,
+              "total_tokens": 6968,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 212,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 6144,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-2df78579-fe0e-4926-839d-65841935d015",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-c64d-7723-915f-d43888c16ab5-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 6370,
+            "output_tokens": 598,
+            "total_tokens": 6968,
+            "input_token_details": {
+              "cache_read": 6144
+            },
+            "output_token_details": {
+              "reasoning": 212
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 6370,
+        "output_tokens": 598,
+        "total_tokens": 6968
+      },
+      "latency_ms": 1191.9
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:4d5d64d68cdbe51ca1aa4d38b559de1e1b1cb612643226a256b747d3ea2bb9f8",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\n  \"decision\": \"revise\",\n  \"feedback\": \"The core answer is supported by the cited evidence: the Halcyon ingest outage on 3 June 2025 lasted 47 minutes and was caused by an expired TLS certificate on the ingest gateway, with certificate renewal being manual and the reminder sent to an unmonitored mailbox. However, the draft includes claims that cannot be verified from the provided evidence, such as that four searches returned only this document, that other retrieved documents were unrelated, and that the expiry went unnoticed until the gateway began rejecting uploads. Remove or qualify those unsupported claims, and keep the answer limited to what the cited KB excerpt directly supports.\"\n}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1045,
+              "prompt_tokens": 831,
+              "total_tokens": 1876,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 900,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-97b1333a-36b5-47b7-9e17-c36225908752",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-caf6-76b0-a488-15d4f6071158-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 831,
+            "output_tokens": 1045,
+            "total_tokens": 1876,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 900
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 831,
+        "output_tokens": 1045,
+        "total_tokens": 1876
+      },
+      "latency_ms": 947.6
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:1f1756791c901fdd9e566bf3fa9b113a75f8f589bedbec14fcca2a68c66ba763",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n## Answer\n\n**Cause:** The Halcyon ingest outage on **3 June 2025** was caused by an **expired TLS certificate on the ingest gateway**. Certificate renewal was a manual task, and the renewal reminder had been sent to a mailbox that was no longer monitored [KB-1].\n\n**Duration:** The outage lasted **47 minutes**, during which the ingest gateway rejected all uploads [KB-1].\n\n**Follow-up actions** (per the same report): automate certificate renewal and add an alert 21 days before expiry [KB-1].\n\n## Limitations\n\n- The cause and duration are drawn from a single incident report in the knowledge base (`halcyon_incident_2025_06.md`); no other indexed document addresses this outage.\n- The report does not state exact start/end timestamps, the number of uploads affected, or whether any data was lost.\n- The document is labeled a synthetic benchmark fixture (the Larkfield Institute and Project Halcyon are fictional), so this is a fixture answer, not a real-world incident.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1512,
+              "prompt_tokens": 6897,
+              "total_tokens": 8409,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1285,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 6144,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-2d12091c-81cf-417e-81f6-06ef5193f9a0",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-ceac-7ed3-8039-8d40393140b2-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 6897,
+            "output_tokens": 1512,
+            "total_tokens": 8409,
+            "input_token_details": {
+              "cache_read": 6144
+            },
+            "output_token_details": {
+              "reasoning": 1285
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 6897,
+        "output_tokens": 1512,
+        "total_tokens": 8409
+      },
+      "latency_ms": 1265.4
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:8741144b263e07a0997fc7cd3f286555cd7a1d1bf2c62b4c999fcb32e1e63b0b",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"revise\",\"feedback\":\"The core cause and duration are directly supported by KB-1, and the follow-up actions and synthetic-fixture note are supported. However, the statement that no other indexed document addresses the outage is not verifiable from the provided evidence; remove or qualify that claim.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1540,
+              "prompt_tokens": 672,
+              "total_tokens": 2212,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1476,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-8567c0c7-1f93-4c7a-bdd3-7aae1d7ee0c6",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-d39f-7471-a338-3d998bd66e6d-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 672,
+            "output_tokens": 1540,
+            "total_tokens": 2212,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1476
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 672,
+        "output_tokens": 1540,
+        "total_tokens": 2212
+      },
+      "latency_ms": 1181.9
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon ingest outage June 2025 cause duration"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.750]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.709]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.693]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.682]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.74988, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.7089586, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6928165, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6820664, \"title\": \"\"}]}",
+      "latency_ms": 5364.2
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon ingest outage incident report"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.780]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.697]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.677]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.670]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.780272, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6965647, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6771586, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6697203, \"title\": \"\"}]}",
+      "latency_ms": 5596.3
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon TLS certificate expired upload rejected postmortem"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.755]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.676]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.671]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.671]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.7554369, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.67593414, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6711155, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.67065084, \"title\": \"\"}]}",
+      "latency_ms": 5801.8
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon outage minutes downtime June"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.738]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.696]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.674]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.668]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.73765326, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.69630075, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.67410284, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6676986, \"title\": \"\"}]}",
+      "latency_ms": 8321.2
+    }
+  ]
+}

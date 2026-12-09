@@ -136,7 +136,7 @@ def run_offline_evaluation(selected_cases=None, write_outputs: bool = True) -> i
     return 0 if summary["regression_passed"] else 1
 
 
-def _check_live_configuration() -> list[str]:
+def _check_live_configuration(model_key: str = "GROQ_API_KEY") -> list[str]:
     """Load .env (like the app does) and report missing live-provider settings.
 
     Only the live paths call this, so the offline modes never read credentials.
@@ -144,7 +144,7 @@ def _check_live_configuration() -> list[str]:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
-    required = ("GROQ_API_KEY", "TAVILY_API_KEY", "GEMINI_API_KEY", "QDRANT_URL", "QDRANT_API_KEY")
+    required = (model_key, "TAVILY_API_KEY", "GEMINI_API_KEY", "QDRANT_URL", "QDRANT_API_KEY")
     return [name for name in required if not os.getenv(name)]
 
 
@@ -199,7 +199,8 @@ def run_live_evaluation(limit=None, categories=None, thresholds_path=None) -> in
 
 
 def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
-                    write_outputs: bool = True) -> int:
+                    write_outputs: bool = True, provider: str | None = None,
+                    model: str | None = None) -> int:
     """Record (live) or replay (offline) the agent_v1 suite through the real graph."""
 
     from src.evals.agent_runs import load_agent_benchmark, render_markdown, run_suite, summarize
@@ -214,16 +215,14 @@ def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
         raise ValueError("no agent_v1 cases selected")
     llm_factory, model_name = None, ""
     if mode == "record":
-        missing = _check_live_configuration()
+        from src.harness.providers import get_provider, make_chat_model, model_label
+
+        missing = _check_live_configuration(get_provider(provider).api_key_env)
         if missing:
             raise SystemExit("Record mode requires configuration; missing: " + ", ".join(missing))
         os.environ["KB_COLLECTION"] = kb_collection or meta.get("kb_collection", "researchpilot_bench")
-        from langchain_groq import ChatGroq
-        from src.agent import DEFAULT_MODEL
-
-        model_name = DEFAULT_MODEL
-        # A bounded timeout stops one hung request from stalling a recording for minutes.
-        llm_factory = lambda: ChatGroq(model=DEFAULT_MODEL, temperature=0, timeout=120, max_retries=2)  # noqa: E731
+        model_name = model_label(provider, model)
+        llm_factory = lambda: make_chat_model(provider, model)  # noqa: E731
     rows = run_suite(mode, cases, AGENT_CASSETTES, tools_factory=get_tools,
                      llm_factory=llm_factory, model_name=model_name, suite=meta["benchmark_version"])
     if mode == "record":
@@ -258,6 +257,9 @@ if __name__ == "__main__":
                         help="agent_v1: replay cassettes through the real graph, offline.")
     parser.add_argument("--kb-collection", default=None,
                         help="Record mode: Qdrant collection holding benchmark/kb_fixture.")
+    parser.add_argument("--provider", choices=("groq", "cerebras"), default="groq",
+                        help="Record mode: model provider (cerebras serves the same Qwen model).")
+    parser.add_argument("--model", default=None, help="Record mode: override the provider's default model.")
     parser.add_argument("--limit", type=int, default=None, help="Limit selected benchmark cases.")
     parser.add_argument("--category", action="append", help="Restrict cases by category.")
     parser.add_argument(
@@ -274,7 +276,8 @@ if __name__ == "__main__":
         parser.error("choose at most one of --live, --record, --replay")
     if args.record or args.replay:
         raise SystemExit(run_agent_suite("record" if args.record else "replay", selected or None,
-                                         args.limit, args.kb_collection, not args.no_write))
+                                         args.limit, args.kb_collection, not args.no_write,
+                                         args.provider, args.model))
     raise SystemExit(
         run_live_evaluation(args.limit, selected, args.thresholds) if args.live
         else run_offline_evaluation(selected or None, write_outputs=not args.no_write)

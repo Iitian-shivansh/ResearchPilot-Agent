@@ -262,6 +262,20 @@ Groq rate limits and `BadRequestError` affect behaviour (the graph has a retry p
 stand-in exception of a class that `_is_rate_limit` or the `except groq.BadRequestError` branch
 recognises. Build it with `groq.BadRequestError(message, response=httpx.Response(400, request=…), body=None)` ⚠.
 
+**As built (2026-12-09), providers:** recording can use Groq or Cerebras
+(`--provider`, `src/harness/providers.py`; Cerebras is reached through `langchain-openai`). The
+agent no longer imports one SDK's exception classes: it classifies errors by HTTP status and
+class name (`_status_code`, `_is_bad_request`, `_is_rate_limit` in `src/agent.py`), since the
+groq and openai SDKs share class names but not types. Replay still rebuilds recorded errors as
+groq classes; that is safe because classification no longer depends on the SDK. Tests run the
+malformed-tool-call and rate-limit paths with openai errors, with a negative control.
+
+**As built, critic evidence:** `_critic_evidence` passes the critic the current-run evidence the
+draft cites (calculations include their code), capped per item at least at the KB chunk size, and
+`_fence_untrusted` wraps it in a boundary derived from a hash of the content: deterministic for
+replay fingerprints, yet not forgeable by injected text. `_without_unanswered_tool_calls` keeps
+model-facing history valid after a tool-budget stop (an OpenAI-format rule Cerebras enforces).
+
 ### 2.7 `evaluate.py` changes
 
 ```text

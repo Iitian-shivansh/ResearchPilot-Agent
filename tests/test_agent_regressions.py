@@ -5,6 +5,7 @@ from unittest import TestCase
 
 import groq
 import httpx
+import openai
 from langchain_core.messages import AIMessage
 from langchain_core.tools import tool
 
@@ -147,8 +148,9 @@ class MalformedSecondToolCallLLM:
     calls were unparseable (broken XML tags, a missing argument, an invented tool).
     """
 
-    def __init__(self, gather_first=True):
+    def __init__(self, gather_first=True, error_cls=groq.BadRequestError):
         self.gather_first = gather_first
+        self.error_cls = error_cls
         self.executor_calls = 0
 
     def bind_tools(self, tools):
@@ -166,7 +168,7 @@ class MalformedSecondToolCallLLM:
         if self.executor_calls == 1 and self.gather_first:
             return AIMessage(content="", tool_calls=[
                 {"name": "colliding_research", "args": {"query": "x"}, "id": "call-1"}])
-        raise _status_error(groq.BadRequestError, 400)
+        raise _status_error(self.error_cls, 400)
 
 
 class TestMalformedToolCallDegradation(TestCase):
@@ -188,3 +190,42 @@ class TestMalformedToolCallDegradation(TestCase):
         state = self.run_graph(MalformedSecondToolCallLLM(gather_first=False))
         self.assertEqual(state["run_status"], "executor_failed")
         self.assertNotIn("synthesis", [t["node"] for t in state["trace"]])
+
+
+class TestOpenAICompatibleProviderErrors(TestCase):
+    """Cerebras is reached through the openai SDK. Its errors share class names with
+    groq's but are different types; the agent must take the same branches for both."""
+
+    def test_classification_matches_groq(self):
+        self.assertTrue(_is_rate_limit(_status_error(openai.RateLimitError, 429)))
+        self.assertIn("CEREBRAS_API_KEY", describe_api_error(_status_error(openai.AuthenticationError, 401)))
+        self.assertIn("rejected", describe_api_error(_status_error(openai.BadRequestError, 400)))
+        self.assertIn("too large", describe_api_error(_status_error(openai.APIStatusError, 413)))
+        connection = openai.APIConnectionError(request=httpx.Request("POST", "https://api.cerebras.ai/v1"))
+        self.assertIn("Could not reach", describe_api_error(connection))
+
+    def test_malformed_call_degrades_to_synthesis(self):
+        state = create_agent_graph(
+            llm=MalformedSecondToolCallLLM(error_cls=openai.BadRequestError),
+            tools=[colliding_research], rate_limit_delay=0,
+        ).invoke({"messages": [{"role": "user", "content": "Research x"}], "mode": "Deep"})
+        self.assertEqual(state["run_status"], "completed")
+        self.assertIn(("executor", "malformed_tool_call"), [(t["node"], t["status"]) for t in state["trace"]])
+
+    def test_executor_rate_limit_is_retried(self):
+        class RateLimitedOnce(AlwaysResearchLLM):
+            failed = False
+
+            def invoke(self, messages):
+                if "research executor" in str(messages[0].content) and not self.failed:
+                    self.failed = True
+                    raise _status_error(openai.RateLimitError, 429)
+                if "research executor" in str(messages[0].content):
+                    return AIMessage(content="Direct answer with no tools.")
+                return super().invoke(messages)
+
+        llm = RateLimitedOnce()
+        state = create_agent_graph(llm=llm, tools=[colliding_research], rate_limit_delay=0).invoke(
+            {"messages": [{"role": "user", "content": "Explain x"}]})
+        self.assertTrue(llm.failed)
+        self.assertNotEqual(state["run_status"], "executor_failed")

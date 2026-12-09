@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-web-04",
+  "question": "Which company maintains the open-source LangGraph library? Cite a source.",
+  "mode": "Quick",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:04:52+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c7349e2a24b265b4d3049304201e254e2d8a94db6d0395dec8f3c213abccbce9",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Verify from LangChain’s official documentation or GitHub that LangGraph is maintained by LangChain, Inc.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 349,
+              "prompt_tokens": 125,
+              "total_tokens": 474,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 325,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-879a01d0-4dad-4a19-9111-d3cc3ceb7d2f",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-8d73-7c93-a021-bbfc5a23e5a4-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 125,
+            "output_tokens": 349,
+            "total_tokens": 474,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 325
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 125,
+        "output_tokens": 349,
+        "total_tokens": 474
+      },
+      "latency_ms": 599.0
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:ad262d871886a5dcf9d4a0cbb34f12bbc9ff881932fdc1fd02becf2dcc5fd820",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 97,
+              "prompt_tokens": 628,
+              "total_tokens": 725,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 28,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-21d594f2-c447-41f0-962c-0256d1f69fa7",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-8fca-7991-8918-8aba94adbe98-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "LangGraph maintained by LangChain Inc official documentation"
+              },
+              "id": "544cd17df",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "LangGraph maintained by LangChain company"
+              },
+              "id": "a20b36929",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 628,
+            "output_tokens": 97,
+            "total_tokens": 725,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 28
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 628,
+        "output_tokens": 97,
+        "total_tokens": 725
+      },
+      "latency_ms": 557.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:4bc836f2dd73fc595874c367718089e49e04872b50f9a64539e18ef8875de0a3",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 122,
+              "prompt_tokens": 3423,
+              "total_tokens": 3545,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 82,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-b56778f3-ce88-49fe-95fa-a75d1fc3cc1b",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-ae7c-7803-a153-5bfe653608ad-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "github.com/langchain-ai/langgraph repository \"LangChain\""
+              },
+              "id": "a74a9cc27",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3423,
+            "output_tokens": 122,
+            "total_tokens": 3545,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 82
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3423,
+        "output_tokens": 122,
+        "total_tokens": 3545
+      },
+      "latency_ms": 1007.5
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:0a2d6de50838d0e4f71cd52b4ab4b165364fe390995446dce8c8ab256b995571",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nThe open-source **LangGraph** library is maintained by **LangChain Inc.**\n\n**Source:** WEB-1 — *LangChain and LangGraph Differences, Explained for 2026* states: “LangGraph is owned and maintained by LangChain Inc.”  \nURL: https://www.botonomy.ai/blog/agentic-ai/difference-between-langchain-langgraph",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 389,
+              "prompt_tokens": 2916,
+              "total_tokens": 3305,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 311,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-585bcdcb-dab7-44c6-a3ad-a6b4b81cde31",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-b26d-7951-8b1f-b62cd8ecc399-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2916,
+            "output_tokens": 389,
+            "total_tokens": 3305,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 311
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2916,
+        "output_tokens": 389,
+        "total_tokens": 3305
+      },
+      "latency_ms": 725.3
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:130308e14c9a5a55d07278b14d775119a10b515edacb319055a303eee67cb8a4",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"rejected\",\"feedback\":\"The important claim that LangGraph is maintained by LangChain Inc. is not supported by the provided cited evidence, which is listed as none. The source line includes a quote, but the explicit cited evidence field is empty, so the claim cannot be verified from the provided evidence. Provide explicit supporting evidence, preferably from an official LangChain or GitHub source.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1857,
+              "prompt_tokens": 287,
+              "total_tokens": 2144,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1777,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-3f3d30a2-32be-4f0f-8041-0f9e5ac55634",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-b545-70f0-a203-1c20b7953426-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 287,
+            "output_tokens": 1857,
+            "total_tokens": 2144,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1777
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 287,
+        "output_tokens": 1857,
+        "total_tokens": 2144
+      },
+      "latency_ms": 1313.7
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "LangGraph maintained by LangChain Inc official documentation"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.botonomy.ai/blog/agentic-ai/difference-between-langchain-langgraph]\\n# Can You Use LangChain and LangGraph Together? (With Examples)\\n## Example 2: SEO Content Pipeline\\nFor those searching for a langchain and langgraph tutorial, the best starting points are LangChain’s official documentation at python.langchain.com and LangGraph’s quickstart guide in its official docs. Both are maintained, current, and include runnable code examples.\\n\\n## Will LangGraph Replace LangChain? Is LangGraph Owned by LangChain?\\n\\nLangGraph will not replace LangChain. Full stop. [...] LangG\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://docs.langchain.com/oss/python/langgraph/overview]\\ndurable execution,\\n\\nstreaming, and\\n\\nhuman-in-the-loop. It does not prescribe prompts or agent architecture. Before you start, learn the building blocks agents use, especially\\n\\nmodelsand\\n\\ntools. Docs examples often use\\n\\nLangChainfor those integrations, but LangGraph does not require LangChain. If you want a higher-level agent loop first, use\\n\\nDeep Agentsor LangChain\\n\\nagents. Use LangGraph when you need explicit control over state and control flow.\\n\\n## Install\\n\\nLangGraph quickstart. [...] \\n\\n# Capa\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://reference.langchain.com/python/langgraph]\\n# 🦜🕸️ LangGraph\\n## 🤔 What is this?\\nLangGraph is a low-level orchestration framework for building, managing, and deploying long-running, stateful agents. LangGraph provides the infrastructure for durable execution, streaming, human-in-the-loop, persistence, memory, and more. [...] \\n## 📖 Documentation\\nFor full documentation, see the API reference. For conceptual guides, tutorials, and examples on using LangGraph, see the LangGraph Docs. Get started with the LangGraph Quickstart.\\n\\n## 📕 Releases & V\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.botonomy.ai/blog/agentic-ai/difference-between-langchain-langgraph\", \"excerpt\": \"# Can You Use LangChain and LangGraph Together? (With Examples)\\n## Example 2: SEO Content Pipeline\\nFor those searching for a langchain and langgraph tutorial, the best starting points are LangChain’s official documentation at python.langchain.com and LangGraph’s quickstart guide in its official docs. Both are maintained, current, and include runnable code examples.\\n\\n## Will LangGraph Replace LangChain? Is LangGraph Owned by LangChain?\\n\\nLangGraph will not replace LangChain. Full stop. [...] LangGraph is owned and maintained by LangChain Inc. Same company, same team, same GitHub organization. Harrison Chase has confirmed this repeatedly in official communications: LangGraph is a sibling project, not a competitor. The LangChain blog explicitly describes LangGraph as “a library for building stateful, multi-actor applications with LLMs, built on top of (and intended to be used with) LangChain.” [...] \\n# FAQ: LangChain vs LangGraph\\nQ: Will LangGraph replace LangChain?  \\nA: No. LangGraph exte\", \"score\": null, \"title\": \"LangChain and LangGraph Differences, Explained for 2026\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://docs.langchain.com/oss/python/langgraph/overview\", \"excerpt\": \"durable execution,\\n\\nstreaming, and\\n\\nhuman-in-the-loop. It does not prescribe prompts or agent architecture. Before you start, learn the building blocks agents use, especially\\n\\nmodelsand\\n\\ntools. Docs examples often use\\n\\nLangChainfor those integrations, but LangGraph does not require LangChain. If you want a higher-level agent loop first, use\\n\\nDeep Agentsor LangChain\\n\\nagents. Use LangGraph when you need explicit control over state and control flow.\\n\\n## Install\\n\\nLangGraph quickstart. [...] \\n\\n# Capabilities\\nLangGraph provides the runtime primitives for stateful, long-running workflows. It does not abstract prompts or force a fixed agent architecture. [...] \\n- Deterministic and agentic steps: Combine hand-coded nodes with model-driven nodes in one graph.\\n- Persistence: Checkpoint state and resume after failures or pauses.\\n- Human-in-the-loop: Pause execution, inspect or edit state, then continue.\\n- Memory: Short-term thread state and longer-term memory across sessions.\\n- Streaming: Stream t\", \"score\": null, \"title\": \"LangGraph overview - Docs by LangChain\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://reference.langchain.com/python/langgraph\", \"excerpt\": \"# 🦜🕸️ LangGraph\\n## 🤔 What is this?\\nLangGraph is a low-level orchestration framework for building, managing, and deploying long-running, stateful agents. LangGraph provides the infrastructure for durable execution, streaming, human-in-the-loop, persistence, memory, and more. [...] \\n## 📖 Documentation\\nFor full documentation, see the API reference. For conceptual guides, tutorials, and examples on using LangGraph, see the LangGraph Docs. Get started with the LangGraph Quickstart.\\n\\n## 📕 Releases & Versioning\\n\\nSee our Releases and Versioning policies.\\n\\n## 💁 Contributing\\n\\nAs an open-source project in a rapidly developing field, we are extremely open to contributions, whether it be in the form of a new feature, improved infrastructure, or better documentation. [...] For detailed information on how to contribute, see the Contributing Guide.\\n\\n## Acknowledgements\\n\\nLangGraph is inspired by Pregel and Apache Beam. The public interface draws inspiration from NetworkX. LangGraph is built by LangChai\", \"score\": null, \"title\": \"langgraph | LangChain Reference\"}]}",
+      "latency_ms": 1267.8
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "LangGraph maintained by LangChain company"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.626]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.617]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.608]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.603]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6258005, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6166791, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.60829484, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.60287756, \"title\": \"\"}]}",
+      "latency_ms": 7292.0
+    }
+  ]
+}

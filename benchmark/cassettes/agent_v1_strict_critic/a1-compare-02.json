@@ -1,0 +1,491 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-compare-02",
+  "question": "Compare SQLite and PostgreSQL for applications with many concurrent writers. Cite your sources.",
+  "mode": "Compare",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:07:28+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:83da6266f6171c50b675557fe6b1c8101083f570f3c083039b5382d818c680b0",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Define consistent criteria for comparing concurrent-write performance, including locking, throughput, durability, connection handling, and scaling limits.\n2. Gather authoritative sources on SQLite’s concurrency model and PostgreSQL’s concurrent writer architecture.\n3. Compare SQLite and PostgreSQL against the criteria, highlighting trade-offs for applications with many concurrent writers.\n4. Summarize the likely better fit and cite the sources used.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 345,
+              "prompt_tokens": 130,
+              "total_tokens": 475,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 263,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-427163ff-5d3b-48ec-b88c-79e24704118b",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-eea5-7403-82ed-82260cabe6a9-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 130,
+            "output_tokens": 345,
+            "total_tokens": 475,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 263
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 130,
+        "output_tokens": 345,
+        "total_tokens": 475
+      },
+      "latency_ms": 555.7
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:0cd6fefe8b3cb89925433b335c49e7221d70a63f92c261feba0e223c45bc656c",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 226,
+              "prompt_tokens": 691,
+              "total_tokens": 917,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 121,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-e9a386d9-8a18-4eed-ae2c-941a47626981",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-f0d2-7662-8b97-252aa5cd1141-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "SQLite concurrency model WAL mode concurrent writers locking limitations"
+              },
+              "id": "33eb5a3a4",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "PostgreSQL concurrent writers MVCC architecture multiple writers performance"
+              },
+              "id": "30cff361d",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "SQLite vs PostgreSQL concurrent write performance locking"
+              },
+              "id": "6becbd3c9",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 691,
+            "output_tokens": 226,
+            "total_tokens": 917,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 121
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 691,
+        "output_tokens": 226,
+        "total_tokens": 917
+      },
+      "latency_ms": 785.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:2a4971b96700e0692a1cc939b217d23e5fdc8177860b158e954f5e73906eb108",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nThe knowledge base returned only unrelated synthetic fixtures, so I'll rely on authoritative web sources. Let me gather official documentation on both systems' concurrency models.\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 217,
+              "prompt_tokens": 4470,
+              "total_tokens": 4687,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 99,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 4096,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-a639e7cd-69a2-4311-9eb3-0e8a5148c6b2",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a1-071a-7193-8662-11e99be0ae9a-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "SQLite official documentation \"concurrent access\" database file locking one writer at a time"
+              },
+              "id": "1baa1d868",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "PostgreSQL documentation concurrency control \"only one transaction at a time can be modifying\" row lock"
+              },
+              "id": "434da2c23",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 4470,
+            "output_tokens": 217,
+            "total_tokens": 4687,
+            "input_token_details": {
+              "cache_read": 4096
+            },
+            "output_token_details": {
+              "reasoning": 99
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 4470,
+        "output_tokens": 217,
+        "total_tokens": 4687
+      },
+      "latency_ms": 994.3
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:d27968367d4f641a34adbac7bf5999c8d63e821df7786043b1d622df05e85cab",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nI have solid evidence on both locking models. Let me get the official documentation pages directly for the most authoritative citations.\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 315,
+              "prompt_tokens": 7142,
+              "total_tokens": 7457,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 195,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 6144,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-935bfc34-fce8-46cc-8c47-43100a332acc",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a1-10c0-7092-8f50-8bad37cf81ec-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "sqlite.org/wal.html \"unlimited number of simultaneous readers\" \"one writer at any instant in time\""
+              },
+              "id": "24af1cd29",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "postgresql.org documentation \"mvcc\" \"only one transaction at a time can be modifying a given row\""
+              },
+              "id": "44ce1407d",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 7142,
+            "output_tokens": 315,
+            "total_tokens": 7457,
+            "input_token_details": {
+              "cache_read": 6144
+            },
+            "output_token_details": {
+              "reasoning": 195
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 7142,
+        "output_tokens": 315,
+        "total_tokens": 7457
+      },
+      "latency_ms": 692.6
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:d1aefb270f95aa6400996f9e4df03b279baddda525f0602a24b0500bfad62050",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nLet me fetch the official documentation pages directly for authoritative citations.\n\n<tool_call>\n<function=web_fetch>\n<parameter=url>\nhttps://www.sqlite.org/lockingv3.html\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=web_fetch>\n<parameter=url>\nhttps://www.postgresql.org/docs/current/mvcc-intro.html\n</parameter>\n</function>\n</tool_call>",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 105,
+              "prompt_tokens": 6605,
+              "total_tokens": 6710,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 17,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-914d5c02-e6ae-4e2f-801d-e2f4bf45aa34",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a1-1377-76a3-9b6b-a8de545cfeb0-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 6605,
+            "output_tokens": 105,
+            "total_tokens": 6710,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 17
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 6605,
+        "output_tokens": 105,
+        "total_tokens": 6710
+      },
+      "latency_ms": 784.5
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:9e3d9642b7d7686b707f9d600c399ff6f8aae3313c79b32372611fd795508c2b",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\n  \"decision\": \"rejected\",\n  \"feedback\": \"The draft does not answer the query. It only states an intention to fetch documentation and provides no comparison of SQLite and PostgreSQL for many concurrent writers, no criteria-based analysis, and no citations. The cited evidence is empty and the citation status is invalid, so no important claims can be verified. Revise by providing a complete comparison supported by authoritative sources, such as SQLite’s locking/concurrency documentation and PostgreSQL’s MVCC/concurrency documentation, and explicitly cite them.\"\n}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 388,
+              "prompt_tokens": 356,
+              "total_tokens": 744,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 277,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-ebb98690-4b6d-4e8a-9bfc-dd0485681fc6",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a1-168b-78f1-9120-1582d343fb4a-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 356,
+            "output_tokens": 388,
+            "total_tokens": 744,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 277
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 356,
+        "output_tokens": 388,
+        "total_tokens": 744
+      },
+      "latency_ms": 617.0
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "PostgreSQL concurrent writers MVCC architecture multiple writers performance"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md]\\nPostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never block writers, and writers never block readers. A SELECT never waits for an UPDATE on the same row, and vice versa. Only two concurrent writers targeting the same row will conflict.\\n- No read locks are needed. Traditional lock-based systems require shared locks on every row read, which creates significant contention under read-heavy workloads. MVCC eliminates this overhead entirely.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://chirantan.tech/writings/postgresql-mvcc-explained]\\n# PostgreSQL MVCC Explained: How Concurrent Reads and Writes Work Without Locks\\n## The Problem MVCC Solves\\nNeither option is great.\\n\\nBlocking reduces concurrency and hurts performance. Reading uncommitted data can return values that might later be rolled back.\\n\\nMVCC solves this by allowing readers to continue accessing an older version of the row while writers create a newer version.\\n\\n> Readers don’t block writers, and writers don’t block readers.\\n\\nThat single design decision is responsible for \\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.techinterview.org/post/3233474200/system-design-postgresql-internals-mvcc-vacuum-wal-toast-connection-handling-performance-tuning-explain-analyze]\\n# MVCC: Multi-Version Concurrency Control\\nPostgreSQL uses MVCC to allow concurrent readers and writers without blocking each other. Instead of locking rows for reads, each transaction sees a snapshot of the database at the time it started. Writers create new row versions; readers see the version visible to their snapshot. [...] A reader with a snapshot older than the update sees the old version (xmax is invisible to it). A reader with a newer snapshot sees the new version. This means: readers ne\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md\", \"excerpt\": \"PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never block writers, and writers never block readers. A SELECT never waits for an UPDATE on the same row, and vice versa. Only two concurrent writers targeting the same row will conflict.\\n- No read locks are needed. Traditional lock-based systems require shared locks on every row read, which creates significant contention under read-heavy workloads. MVCC eliminates this overhead entirely.\", \"score\": null, \"title\": \"create_pg_super_document/topic_specific_generated_docs/about_mvcc/01_executive_summary.md at master · ryogrid/create_pg_super_document · GitHub\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://chirantan.tech/writings/postgresql-mvcc-explained\", \"excerpt\": \"# PostgreSQL MVCC Explained: How Concurrent Reads and Writes Work Without Locks\\n## The Problem MVCC Solves\\nNeither option is great.\\n\\nBlocking reduces concurrency and hurts performance. Reading uncommitted data can return values that might later be rolled back.\\n\\nMVCC solves this by allowing readers to continue accessing an older version of the row while writers create a newer version.\\n\\n> Readers don’t block writers, and writers don’t block readers.\\n\\nThat single design decision is responsible for a huge portion of PostgreSQL’s concurrency performance.\", \"score\": null, \"title\": \"PostgreSQL MVCC Explained: How Concurrent Reads and Writes Work Without Locks\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.techinterview.org/post/3233474200/system-design-postgresql-internals-mvcc-vacuum-wal-toast-connection-handling-performance-tuning-explain-analyze\", \"excerpt\": \"# MVCC: Multi-Version Concurrency Control\\nPostgreSQL uses MVCC to allow concurrent readers and writers without blocking each other. Instead of locking rows for reads, each transaction sees a snapshot of the database at the time it started. Writers create new row versions; readers see the version visible to their snapshot. [...] A reader with a snapshot older than the update sees the old version (xmax is invisible to it). A reader with a newer snapshot sees the new version. This means: readers never block writers, writers never block readers, and the only conflict is two writers updating the same row (one waits for the other to commit or abort). The cost: dead rows (old versions) accumulate on disk and must be cleaned up by VACUUM.\", \"score\": null, \"title\": \"System Design: PostgreSQL Internals — MVCC, Vacuum, WAL, TOAST, Connection Handling, Performance Tuning – techinterview\"}]}",
+      "latency_ms": 1730.9
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "SQLite concurrency model WAL mode concurrent writers locking limitations"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.phenomic.io/understanding-database-is-locked-in-sqlite]\\n# SQLite “database is locked” Errors in WAL Mode\\nSQLite’s WAL (write-ahead logging) mode appends changes to a separate file instead of rewriting the database in place, so readers and writers no longer block each other and the most common cause of the error disappears. The one-writer rule remains, though, so two writers can still collide, and you can reproduce that conflict. A busy timeout (a wait-and-retry setting) fixes some cases but not others. [...] \\n## Why WAL mode removes most reader/write\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://sqlite.work/sqlite-concurrency-issues-database-is-locked-in-wal-mode]\\n# SQLite Concurrency Issues: “Database is Locked” in WAL Mode\\n## Understanding Concurrency Challenges in SQLite WAL Mode\\nThis occurs because WAL mode doesn’t eliminate all locking scenarios – it modifies the locking protocol to allow single-writer/multiple-reader concurrency rather than unlimited parallelism. The persistence of these errors often stems from three fundamental areas: (1) improper WAL configuration, (2) transaction management flaws, and (3) connection handling issues. We’ll examine\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.reddit.com/r/learnprogramming/comments/1l82ohn/confused_about_sqlite_and_concurrency]\\n# Comments Section\\n## WAL Mode\\nSince WAL was introduced, if it is activated (by default sqlite uses the older rollback-journal), readers and writers do not block each other any more, and reading doesn't block other readers.\\n\\nSo sqlite, with WAL enabled, supports multiple readers at the same time, and supports reading and writing at the same time. The only thing it doesn't support, is multiple writers at the same time, those are forced into sequential access, because they need to lock the WAL.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.phenomic.io/understanding-database-is-locked-in-sqlite\", \"excerpt\": \"# SQLite “database is locked” Errors in WAL Mode\\nSQLite’s WAL (write-ahead logging) mode appends changes to a separate file instead of rewriting the database in place, so readers and writers no longer block each other and the most common cause of the error disappears. The one-writer rule remains, though, so two writers can still collide, and you can reproduce that conflict. A busy timeout (a wait-and-retry setting) fixes some cases but not others. [...] \\n## Why WAL mode removes most reader/writer blocking\\nIn the default rollback-journal mode, SQLite’s original write strategy, a reader merely holding a read transaction open blocks a writer’s commit; switching to WAL mode fixes that sequence.\\n\\nWAL mode is a persistent property of the database file: set it once and every future connection gets it. But WAL still allows only one writer at a time, so two concurrent writers can still collide. Keep the busy timeout even after enabling WAL. [...] \\n## Key takeaways for SQLite lock errors\\n* WAL m\", \"score\": null, \"title\": \"SQLite “database is locked” Errors in WAL Mode – Phenomic\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://sqlite.work/sqlite-concurrency-issues-database-is-locked-in-wal-mode\", \"excerpt\": \"# SQLite Concurrency Issues: “Database is Locked” in WAL Mode\\n## Understanding Concurrency Challenges in SQLite WAL Mode\\nThis occurs because WAL mode doesn’t eliminate all locking scenarios – it modifies the locking protocol to allow single-writer/multiple-reader concurrency rather than unlimited parallelism. The persistence of these errors often stems from three fundamental areas: (1) improper WAL configuration, (2) transaction management flaws, and (3) connection handling issues. We’ll examine each aspect through real-world operational scenarios and technical implementation details. [...] \\n\\n## Core Mechanics of WAL Mode Implementation\\n### Database File Locking Hierarchy\\nSQLite employs a multi-tiered locking system in WAL mode:\\n1. SHARED LOCK: Allows concurrent read operations\\n2. RESERVED LOCK: Obtained by first writer preparing to commit\\n3. PENDING LOCK: Blocks new readers during commit phase\\n4. EXCLUSIVE LOCK: Final write lock for checkpoint operations [...] \\nThe WAL index (shared m\", \"score\": null, \"title\": \"SQLite Concurrency Issues: \\\"Database is Locked\\\" in WAL Mode - SQLite Help Docs\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.reddit.com/r/learnprogramming/comments/1l82ohn/confused_about_sqlite_and_concurrency\", \"excerpt\": \"# Comments Section\\n## WAL Mode\\nSince WAL was introduced, if it is activated (by default sqlite uses the older rollback-journal), readers and writers do not block each other any more, and reading doesn't block other readers.\\n\\nSo sqlite, with WAL enabled, supports multiple readers at the same time, and supports reading and writing at the same time. The only thing it doesn't support, is multiple writers at the same time, those are forced into sequential access, because they need to lock the WAL.\", \"score\": null, \"title\": \"Confused about SQLite and concurrency : r/learnprogramming\"}]}",
+      "latency_ms": 2155.3
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "SQLite vs PostgreSQL concurrent write performance locking"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.582]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.569]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.563]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.559]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.5819558, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.56914437, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.5632662, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.5593426, \"title\": \"\"}]}",
+      "latency_ms": 4904.8
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "SQLite official documentation \"concurrent access\" database file locking one writer at a time"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.aimadetools.com/blog/sqlite-concurrent-locked-fix]\\n`SQLITE_BUSY: database is locked` means another connection is writing to the database and SQLite can’t acquire a write lock.\\n\\n## Why this happens\\n\\nSQLite uses file-level locking — only one process can write at a time, and writers block readers in the default journal mode. This is by design: SQLite targets embedded and single-writer workloads, not high-concurrency servers. The error surfaces when a second connection attempts to write while the first still holds the lock.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://next.laranevans.com/topics/databases/sqlite]\\n# SQLite\\n## Readers run concurrently, and one writer runs at a time\\nSQLite serializes writers. The concurrency model differs between the default journal mode and WAL mode, but the writer rule holds across both.\\n\\nThe default mode is the rollback journal. Before changing the database, SQLite writes the original content of the pages it is about to alter into a separate rollback journal file, then applies the change in place. A reader and a writer cannot both touch the file during the write. [...] S\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.sqlite.org/lockingv3.html]\\nFrom the point of view of a single process, a database file can be in one of five locking states:\\n|  |  |\\n|---|---|\\n| SHARED | The database may be read but not written. Any number of processes can hold SHARED locks at the same time, hence there can be many simultaneous readers. But no other thread or process is allowed to write to the database file while one or more SHARED locks are active. | [...] \\nTo write to a database, a process must first acquire a SHARED lock as described above (possibly r\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.aimadetools.com/blog/sqlite-concurrent-locked-fix\", \"excerpt\": \"`SQLITE_BUSY: database is locked` means another connection is writing to the database and SQLite can’t acquire a write lock.\\n\\n## Why this happens\\n\\nSQLite uses file-level locking — only one process can write at a time, and writers block readers in the default journal mode. This is by design: SQLite targets embedded and single-writer workloads, not high-concurrency servers. The error surfaces when a second connection attempts to write while the first still holds the lock.\", \"score\": null, \"title\": \"SQLite: Database Is Locked (Concurrent Access) — How to Fix It\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://next.laranevans.com/topics/databases/sqlite\", \"excerpt\": \"# SQLite\\n## Readers run concurrently, and one writer runs at a time\\nSQLite serializes writers. The concurrency model differs between the default journal mode and WAL mode, but the writer rule holds across both.\\n\\nThe default mode is the rollback journal. Before changing the database, SQLite writes the original content of the pages it is about to alter into a separate rollback journal file, then applies the change in place. A reader and a writer cannot both touch the file during the write. [...] SQLite's documentation states the guarantee precisely: writers do nothing that would interfere with the actions of readers, so writers and readers can run at the same time, but because there is only one WAL file, there can only be one writer at a time. [...] State the concurrency rule the way SQLite states it: SQLite supports an unlimited number of simultaneous readers, but it allows only one writer at any instant in time. WAL mode lets the readers proceed alongside that one writer. It does not g\", \"score\": null, \"title\": \"SQLite — laranevans.com\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.sqlite.org/lockingv3.html\", \"excerpt\": \"From the point of view of a single process, a database file can be in one of five locking states:\\n|  |  |\\n|---|---|\\n| SHARED | The database may be read but not written. Any number of processes can hold SHARED locks at the same time, hence there can be many simultaneous readers. But no other thread or process is allowed to write to the database file while one or more SHARED locks are active. | [...] \\nTo write to a database, a process must first acquire a SHARED lock as described above (possibly rolling back incomplete changes if there is a hot journal). After a SHARED lock is obtained, a RESERVED lock must be acquired. The RESERVED lock signals that the process intends to write to the database at some point in the future. Only one process at a time can hold a RESERVED lock. But other processes can continue to read the database while the RESERVED lock is held. [...] \\nThat means that no other processes are able to access the database from the time the memory cache first spills to disk unt\", \"score\": null, \"title\": \"File Locking And Concurrency In SQLite Version 3\"}]}",
+      "latency_ms": 1208.1
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "PostgreSQL documentation concurrency control \"only one transaction at a time can be modifying\" row lock"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.scaler.com/topics/postgresql/concurrency-control-in-postgresql]\\n# Concurrency Control in PostgreSQL\\n## Why Concurrency Control in PostgreSQL?\\n### Ensuring Data Integrity And System Reliability\\nEnsuring data integrity and system reliability is crucial for efficient concurrency control in postgresql.\\n* Locking Mechanisms:   \\n   PostgreSQL uses various locking mechanisms to control access to data. These locks prevent conflicts between transactions by allowing only one transaction to modify a piece of data at a time. [...] \\n## Types of Locks in PostgreSQL\\n### Ro\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.postgresql.org/message-id/B3682B938BDA7E48885383B310C4C509017CD34E%40aragorn.hadassah-col.ac.il]\\nformer is acquired by a select … for update, while the latter is acquired,  \\nfor example, by an UPDATE command; but after a transaction issues select …  \\nfor update it has the opportunity to modify the row, so why do we need two  \\ndifferent lock modes? Or what is the difference between SHARE and ACCESS  \\nSHARE? Which data structures are being locked by each lock? Why is EXCLUSIVE  \\ncongruent with ACCESS SHARE?  \\nQuestion #3  \\n\\\\========= [...] \\nIn some places it is said that a transaction that on\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://dba.stackexchange.com/questions/343343/make-sure-that-only-one-transaction-updates-a-row]\\n# Make sure that only one transaction updates a row\\nMy question: is it enough to filter by `id` and `status` to make sure only single process will perform update, or I need additional actions to exclude unexpected behaviour in general?\\n*   postgresql\\n*   update\\n*   locking\\n*   concurrency [...] \\n## Your Answer\\n### Post as a guest\\n*   postgresql\\n*   update\\n*   locking\\n*   concurrency\\nSee similar questions with these tags.\\n*    The Overflow Blog \\n*    How can you trust your code when you didn’t wr\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.scaler.com/topics/postgresql/concurrency-control-in-postgresql\", \"excerpt\": \"# Concurrency Control in PostgreSQL\\n## Why Concurrency Control in PostgreSQL?\\n### Ensuring Data Integrity And System Reliability\\nEnsuring data integrity and system reliability is crucial for efficient concurrency control in postgresql.\\n* Locking Mechanisms:   \\n   PostgreSQL uses various locking mechanisms to control access to data. These locks prevent conflicts between transactions by allowing only one transaction to modify a piece of data at a time. [...] \\n## Types of Locks in PostgreSQL\\n### Row-level Locks\\n* SELECT FOR UPDATE:   \\n   This lock allows a transaction to read a row and exclusively lock it, preventing other transactions from modifying or acquiring locks on the same row until the lock is released.\\n* SELECT FOR SHARE:   \\n   This lock allows a transaction to read a row and acquire a shared lock on it. Other transactions can also acquire shared locks on the same row, but exclusive locks are prevented. [...] \\n### Table-level Locks\\nTable-level locks are used to control access to\", \"score\": null, \"title\": \"Concurrency Control in PostgreSQL- Scaler Topics\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.postgresql.org/message-id/B3682B938BDA7E48885383B310C4C509017CD34E%40aragorn.hadassah-col.ac.il\", \"excerpt\": \"former is acquired by a select … for update, while the latter is acquired,  \\nfor example, by an UPDATE command; but after a transaction issues select …  \\nfor update it has the opportunity to modify the row, so why do we need two  \\ndifferent lock modes? Or what is the difference between SHARE and ACCESS  \\nSHARE? Which data structures are being locked by each lock? Why is EXCLUSIVE  \\ncongruent with ACCESS SHARE?  \\nQuestion #3  \\n\\\\========= [...] \\nIn some places it is said that a transaction that only reads does not lock  \\nany table or row, and is never blocked. But if a transaction T1 modifies a  \\nrow r, and at the same time transaction T2 selects r, then T2 need to wait  \\nuntil T1 finishes (as T1 might have deleted the row, or modified it in a way  \\nthat would cause T1 not to need it, as the row does not satisfy T2’s WHERE  \\nclause). Am I right? On the other hand in order to read a table T2 gets an\", \"score\": null, \"title\": \"PostgreSQL: Questions concerning concurrency control in PostgreSQL\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://dba.stackexchange.com/questions/343343/make-sure-that-only-one-transaction-updates-a-row\", \"excerpt\": \"# Make sure that only one transaction updates a row\\nMy question: is it enough to filter by `id` and `status` to make sure only single process will perform update, or I need additional actions to exclude unexpected behaviour in general?\\n*   postgresql\\n*   update\\n*   locking\\n*   concurrency [...] \\n## Your Answer\\n### Post as a guest\\n*   postgresql\\n*   update\\n*   locking\\n*   concurrency\\nSee similar questions with these tags.\\n*    The Overflow Blog \\n*    How can you trust your code when you didn’t write it? \\n*    Featured on Meta \\n*     We've made an update to our Privacy Policy to use \\\"display name\\\" terminology \\n*     Developer Story update: more sources and more control \", \"score\": null, \"title\": \"Make sure that only one transaction updates a row\"}]}",
+      "latency_ms": 1467.4
+    }
+  ]
+}

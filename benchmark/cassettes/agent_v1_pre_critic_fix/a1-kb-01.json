@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-kb-01",
+  "question": "According to the knowledge base, on what date did Project Halcyon enter production?",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T14:29:50+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:cd7e82bc9f8ede6f0fd4a8cd7788131f642a087d395b8fd657e89af0c6d5d032",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Search the knowledge base for \"Project Halcyon\" and \"production start date\" or \"entered production\".",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 93,
+              "total_tokens": 118,
+              "completion_time": 0.047658373,
+              "completion_tokens_details": null,
+              "prompt_time": 0.006910706,
+              "prompt_tokens_details": null,
+              "queue_time": 0.143643735,
+              "total_time": 0.054569079
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bc2-e160-7163-9ef6-aaf3fdc2ad91-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 93,
+            "output_tokens": 25,
+            "total_tokens": 118
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 93,
+        "output_tokens": 25,
+        "total_tokens": 118
+      },
+      "latency_ms": 4680.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:60e8c30b86fe35221c51b4be3c85c3a4b6587e63daa0a619768c6a25bd1c0cbe",
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_knight_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_knight_base>\\n<parameter=query>\\nProject Halcyon production start date\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      },
+      "latency_ms": 628.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:b36eef91cd1807544d80e08ba2b4029ef74f3e357984bff5908e1503281b3a3b",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "s6z5dqjby",
+                "function": {
+                  "arguments": "{\"query\":\"Project Halcyon production start date entered production\"}",
+                  "name": "query_knowledge_base"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 35,
+              "prompt_tokens": 636,
+              "total_tokens": 671,
+              "completion_time": 0.10878127,
+              "completion_tokens_details": null,
+              "prompt_time": 0.043802769,
+              "prompt_tokens_details": null,
+              "queue_time": 0.050353811,
+              "total_time": 0.152584039
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_a1293f40b5",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bc2-f61e-76d3-8bc2-c95d6804419a-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon production start date entered production"
+              },
+              "id": "s6z5dqjby",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 636,
+            "output_tokens": 35,
+            "total_tokens": 671
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 636,
+        "output_tokens": 35,
+        "total_tokens": 671
+      },
+      "latency_ms": 43906.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:030cd612a05d0a13b3ba06ab8cea252af58ea2776e881e3df6ff6538ef1401f8",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "# Project Halcyon Production Start Date\n\nAccording to the knowledge base, **Project Halcyon entered production on 14 March 2025**, following an eight-month pilot period. [KB-1]\n\n## Supporting Context\n\nThe primary source is the *Project Halcyon: platform overview* document, which states under its \"Launch\" section:\n\n> \"Halcyon entered production on 14 March 2025, after an eight-month pilot.\" [KB-1]\n\nThis is corroborated by the timeline of related documents:\n- The v1 log retention policy was issued in **February 2025** [KB-3], consistent with a platform ramping up toward its March launch.\n- A June 2025 incident report [KB-4] and a September 2025 policy update [KB-2] both post-date the launch, confirming the platform was operational by then.\n\n## Limitations\n\n- The date comes from a single document (the platform overview); no second source explicitly restates the launch date, though the surrounding documents are temporally consistent with it.\n- Note that the source documents are marked as a *synthetic benchmark fixture* (the Larkfield Institute and Project Halcyon are fictional), so this is a fixture answer rather than a real-world fact.\n\n**Answer: 14 March 2025.** [KB-1]",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 301,
+              "prompt_tokens": 2014,
+              "total_tokens": 2315,
+              "completion_time": 0.607547867,
+              "completion_tokens_details": null,
+              "prompt_time": 0.138537459,
+              "prompt_tokens_details": null,
+              "queue_time": 0.089961959,
+              "total_time": 0.746085326
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bc3-c22b-7403-94a0-f86e9005c83d-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2014,
+            "output_tokens": 301,
+            "total_tokens": 2315
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2014,
+        "output_tokens": 301,
+        "total_tokens": 2315
+      },
+      "latency_ms": 1717.3
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:72c12c03ce8d3bb53b5e3e1897932efa5c5014ffe50e4fbf95f68ad9e5b264f7",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n\"decision\": \"approved\",\n\"feedback\": \"The draft correctly identifies the date (14 March 2025) and provides a direct quote from the cited source [KB-1]. The supporting context logically corroborates the date using other documents, and the limitations section appropriately notes the single-source nature and the fictional/synthetic nature of the data. The answer is complete, accurate based on the provided context, and well-supported.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 437,
+              "total_tokens": 532,
+              "completion_time": 0.193443402,
+              "completion_tokens_details": null,
+              "prompt_time": 0.030773111,
+              "prompt_tokens_details": null,
+              "queue_time": 0.046330484,
+              "total_time": 0.224216513
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bc3-c8e2-7aa2-b6fa-8da7d21f4d2d-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 437,
+            "output_tokens": 95,
+            "total_tokens": 532
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 437,
+        "output_tokens": 95,
+        "total_tokens": 532
+      },
+      "latency_ms": 2554.7
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon production start date entered production"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.693]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.643]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.641]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.636]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6926767, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6430262, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6405943, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.63615566, \"title\": \"\"}]}",
+      "latency_ms": 8324.6
+    }
+  ]
+}

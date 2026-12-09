@@ -4,8 +4,8 @@
   "case_id": "a1-web-03",
   "question": "What does the HTTP status code 429 mean? Cite a source.",
   "mode": "Quick",
-  "model": "qwen/qwen3.8-27b",
-  "recorded_at": "2026-12-06T14:06:16+00:00",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:21:42+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -14,203 +14,394 @@
       "response": {
         "type": "ai",
         "data": {
-          "content": "1. Identify the standard definition of HTTP status code 429 (Too Many Requests) and retrieve a citation from an authoritative source (e.g., IETF RFC 6585 or MDN Web Docs).",
-          "additional_kwargs": {},
+          "content": "\n\n1. Identify the meaning of HTTP status code 429 and cite IETF RFC 6585, “Additional HTTP Status Codes.”",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 46,
-              "prompt_tokens": 91,
-              "total_tokens": 137,
-              "completion_time": 0.087620539,
-              "completion_tokens_details": null,
-              "prompt_time": 0.006243954,
-              "prompt_tokens_details": null,
-              "queue_time": 0.049852304,
-              "total_time": 0.093864493
+              "completion_tokens": 452,
+              "prompt_tokens": 127,
+              "total_tokens": 579,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 420,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_424cb89518",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-62dd64af-1650-4814-bd85-98067f28cac6",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bad-49a4-78e3-8db4-e95cc44d9966-0",
+          "id": "lc_run--01a259ad-f652-7121-b0e4-7b977774abc6-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 91,
-            "output_tokens": 46,
-            "total_tokens": 137
+            "input_tokens": 127,
+            "output_tokens": 452,
+            "total_tokens": 579,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 420
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 91,
-        "output_tokens": 46,
-        "total_tokens": 137
+        "input_tokens": 127,
+        "output_tokens": 452,
+        "total_tokens": 579
       },
-      "latency_ms": 6206.6
+      "latency_ms": 637.4
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:5fec8ca99735d12e0d04a9f384d9ca44e3b7885be61dc50ed3bb42756123b336",
+      "fingerprint": "sha256:f9e5d29d35e3fb612fd801d26ed021db03804d56112a864d0847bcb1a1892848",
       "response": {
         "type": "ai",
         "data": {
-          "content": "",
+          "content": "\n\n",
           "additional_kwargs": {
-            "tool_calls": [
-              {
-                "id": "6j4bqfeys",
-                "function": {
-                  "arguments": "{\"query\":\"HTTP status code 429 Too Many Requests RFC 6585\"}",
-                  "name": "tavily_search"
-                },
-                "type": "function"
-              }
-            ]
+            "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 42,
-              "prompt_tokens": 617,
-              "total_tokens": 659,
-              "completion_time": 0.232808642,
-              "completion_tokens_details": null,
-              "prompt_time": 0.061626068,
-              "prompt_tokens_details": null,
-              "queue_time": 0.069636901,
-              "total_time": 0.29443471
+              "completion_tokens": 120,
+              "prompt_tokens": 654,
+              "total_tokens": 774,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 35,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_2510d2d224",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-0fa010f7-6307-4afa-953b-673c5de418a9",
             "finish_reason": "tool_calls",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bad-61e3-7f40-a0d1-7d268bacfda7-0",
+          "id": "lc_run--01a259ad-f8d1-71e1-bf7a-e55faee6e23b-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
                 "query": "HTTP status code 429 Too Many Requests RFC 6585"
               },
-              "id": "6j4bqfeys",
+              "id": "e8cd44a68",
+              "type": "tool_call"
+            },
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "HTTP 429 Too Many Requests status code RFC 6585"
+              },
+              "id": "e18710404",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 617,
-            "output_tokens": 42,
-            "total_tokens": 659
+            "input_tokens": 654,
+            "output_tokens": 120,
+            "total_tokens": 774,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 35
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 617,
-        "output_tokens": 42,
-        "total_tokens": 659
+        "input_tokens": 654,
+        "output_tokens": 120,
+        "total_tokens": 774
       },
-      "latency_ms": 521.8
+      "latency_ms": 497.5
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:7b1db57fbda2dacf15e65578215a2a2faf6386573d6604eea50fb2e0de0e028c",
+      "fingerprint": "sha256:c32437980d6e1905377fe99cd2a45a362ec0563edbe67f3fd3bcbb67ce4bf1be",
       "response": {
         "type": "ai",
         "data": {
-          "content": "## HTTP 429 — Too Many Requests\n\n**Meaning:** The **429** status code indicates that the user (client) **has sent too many requests in a given amount of time** — commonly referred to as **rate limiting**.\n\n**Key details from the standard (RFC 6585, Section 4):**\n- The response **SHOULD** include details explaining the condition.\n- It **MAY** include a `Retry-After` header indicating how long to wait before making a new request (e.g., `Retry-After: 3600`).\n- Caches **must not** store a 429 response.\n- Servers are **not required** to use 429 when limiting resources — they may instead drop connections or take other steps.\n\n**Citation:**\n- **RFC 6585 – \"Additional HTTP Status Codes,\" Section 4 (429 Too Many Requests)** — IETF. The RFC text states: *\"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting'). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request.\"* [WEB-3]\n\n**Source:** RFC 6585 (IETF), as referenced in [WEB-3] (rfc-browser) and corroborated by [WEB-1] and [WEB-2].",
-          "additional_kwargs": {},
+          "content": "\n\n**HTTP 429 \"Too Many Requests\"** means the client has sent too many requests in a given amount of time — i.e., the server is rate-limiting the client.\n\nPer IETF RFC 6585, *Additional HTTP Status Codes* (April 2012), Section 4:\n\n> \"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting').\"\n\nKey details from the RFC:\n- The response should include a representation explaining the condition.\n- The server **may** include a `Retry-After` header indicating how long to wait before retrying.\n- The RFC deliberately leaves it to the server to decide how to identify the user and count requests (e.g., per IP, per API key, per resource).\n\n**Source:** RFC 6585, Section 4 — https://datatracker.ietf.org/doc/html/rfc6585#section-4 [WEB-1][WEB-3]",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 315,
-              "prompt_tokens": 1818,
-              "total_tokens": 2133,
-              "completion_time": 1.159667298,
-              "completion_tokens_details": null,
-              "prompt_time": 0.184178078,
-              "prompt_tokens_details": null,
-              "queue_time": 0.058543679,
-              "total_time": 1.343845376
+              "completion_tokens": 253,
+              "prompt_tokens": 3177,
+              "total_tokens": 3430,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 35,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_3f7cb2e2dd",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-01caa206-0613-44c0-8ec1-713d85aba68f",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bad-6ff7-76c1-84f8-5f1f418fdf6a-0",
+          "id": "lc_run--01a259ae-0bb4-7933-aff0-e47dd02964b1-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 1818,
-            "output_tokens": 315,
-            "total_tokens": 2133
+            "input_tokens": 3177,
+            "output_tokens": 253,
+            "total_tokens": 3430,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 35
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 1818,
-        "output_tokens": 315,
-        "total_tokens": 2133
+        "input_tokens": 3177,
+        "output_tokens": 253,
+        "total_tokens": 3430
       },
-      "latency_ms": 6354.9
+      "latency_ms": 775.3
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:5e34142e88b71874ea632e9dfaf343fa430041c79ba77f2a005cbe3c757deb59",
+      "fingerprint": "sha256:b8d3e93a0c4cd187d6577e58d37e131c85a6b321fd704e6227c2cd87dcea4d67",
       "response": {
         "type": "ai",
         "data": {
-          "content": "{\n\"decision\": \"approved\",\n\"feedback\": \"The draft accurately defines HTTP 429 as 'Too Many Requests' and correctly attributes the definition to RFC 6585. The details regarding the 'Retry-After' header and the nature of rate limiting are consistent with the standard. The citation is present and correctly references the authoritative source (RFC 6585).\"\n}",
-          "additional_kwargs": {},
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer correctly states that HTTP 429 means too many requests/rate limiting, and the cited RFC 6585 Section 4 details are supported by the provided evidence.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 84,
-              "prompt_tokens": 472,
-              "total_tokens": 556,
-              "completion_time": 0.165907844,
-              "completion_tokens_details": null,
-              "prompt_time": 0.035724687,
-              "prompt_tokens_details": null,
-              "queue_time": 0.048064422,
-              "total_time": 0.201632531
+              "completion_tokens": 1091,
+              "prompt_tokens": 857,
+              "total_tokens": 1948,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1043,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_21e59ac2de",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-650479f5-4408-4d1e-8354-b05e9ac26ba7",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a24bad-88cb-74b1-9989-fa371be537a3-0",
+          "id": "lc_run--01a259ae-0ebd-7801-8178-af6057be87f7-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 472,
-            "output_tokens": 84,
-            "total_tokens": 556
+            "input_tokens": 857,
+            "output_tokens": 1091,
+            "total_tokens": 1948,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1043
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 472,
-        "output_tokens": 84,
-        "total_tokens": 556
+        "input_tokens": 857,
+        "output_tokens": 1091,
+        "total_tokens": 1948
       },
-      "latency_ms": 3535.1
+      "latency_ms": 892.0
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:b5c1202e170f9d51d194239179909b0c6a48416b49deb3f611c3ccbed9bca42a",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n**HTTP 429 \"Too Many Requests\"** means the client has sent too many requests in a given amount of time — i.e., the server is rate-limiting the client [WEB-1][WEB-3].\n\nPer IETF RFC 6585, *Additional HTTP Status Codes* (published April 2012), Section 4:\n\n> \"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting').\" [WEB-3]\n\nKey details from the RFC:\n- The response representation should include details explaining the condition [WEB-3].\n- The server **may** include a `Retry-After` header indicating how long to wait before making a new request; the value can be a number of seconds or an HTTP date, and the header is optional [WEB-2][WEB-3].\n- The RFC deliberately leaves the counting to the server: it \"does not define how the origin server identifies the user, nor how it counts requests,\" so a limit can apply per resource, per server, per API key, per logged-in user, or per IP address [WEB-1].\n\n**Source:** RFC 6585, Section 4 — https://datatracker.ietf.org/doc/html/rfc6585#section-4 [WEB-1][WEB-3]",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 344,
+              "prompt_tokens": 3475,
+              "total_tokens": 3819,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 53,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-6b4ca095-2d0f-4e8a-aa62-ff63ed14086f",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259ae-123b-75b3-9b78-bd07bb852e1e-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3475,
+            "output_tokens": 344,
+            "total_tokens": 3819,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 53
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3475,
+        "output_tokens": 344,
+        "total_tokens": 3819
+      },
+      "latency_ms": 732.5
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:faf9a5aa543370083f1c32cd279c7d882628fda11afb48ffce96a3120a231574",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer correctly states that HTTP 429 means too many requests/rate limiting and cites RFC 6585 Section 4. The provided evidence supports the meaning, the quoted RFC language, the optional Retry-After details, and the server-defined counting behavior.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 2150,
+              "prompt_tokens": 1059,
+              "total_tokens": 3209,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 2085,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-82537f8d-4535-4b44-ab84-c3be626321ec",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259ae-1519-73f0-a5af-9e5c4eebf69b-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1059,
+            "output_tokens": 2150,
+            "total_tokens": 3209,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 2085
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1059,
+        "output_tokens": 2150,
+        "total_tokens": 3209
+      },
+      "latency_ms": 1521.4
     }
   ],
   "tool_calls": [
@@ -219,8 +410,16 @@
       "args": {
         "query": "HTTP status code 429 Too Many Requests RFC 6585"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://evomi.com/blog/429-too-many-requests]\\n## What error 429 means\\n\\nRFC 6585 defines the 429 status code as the response to a user who \\\"has sent too many requests in a given amount of time\\\". The response should explain the condition and may include a `Retry-After` header. Caches must not store a 429 response.\\n\\nThe RFC doesn't define how a server identifies \\\"the user\\\" or how it counts requests, so each service that sends a 429 sets its own rules. Three kinds of service can send one:\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.vps.tc/blog/en/too-many-requests-meaning-fix-error-429]\\nHTTP 429 indicates that a client has sent too many requests during a defined period. RFC 6585 defines this status code and says a server may include `Retry-After` to tell the client when to try again. The value can be a number of seconds or an HTTP date. Servers are not required to send the header.\\n\\nThe exact limit depends on the provider and the application. Common approaches include:\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.iankduncan.com/projects/rfc-browser/6585]\\nclass=\\\"selflink\\\" id=\\\"section-4\\\" href=\\\"#section-4\\\">4a>. 429 Too Many Requestsspan> The 429 status code indicates that the user has sent too many requests in a given amount of time (\\\"rate limiting\\\"). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request. For example: HTTP/1.1 429 Too Many Requests Content-Type: text/html Retry-After: 3600 <html> <head> <title>Too Many [...] rely upo\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://evomi.com/blog/429-too-many-requests\", \"excerpt\": \"## What error 429 means\\n\\nRFC 6585 defines the 429 status code as the response to a user who \\\"has sent too many requests in a given amount of time\\\". The response should explain the condition and may include a `Retry-After` header. Caches must not store a 429 response.\\n\\nThe RFC doesn't define how a server identifies \\\"the user\\\" or how it counts requests, so each service that sends a 429 sets its own rules. Three kinds of service can send one:\", \"score\": null, \"title\": \"HTTP Error 429 Too Many Requests | Evomi\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.vps.tc/blog/en/too-many-requests-meaning-fix-error-429\", \"excerpt\": \"HTTP 429 indicates that a client has sent too many requests during a defined period. RFC 6585 defines this status code and says a server may include `Retry-After` to tell the client when to try again. The value can be a number of seconds or an HTTP date. Servers are not required to send the header.\\n\\nThe exact limit depends on the provider and the application. Common approaches include:\", \"score\": null, \"title\": \"HTTP 429: Too Many Requests and Safe Fixes\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.iankduncan.com/projects/rfc-browser/6585\", \"excerpt\": \"class=\\\"selflink\\\" id=\\\"section-4\\\" href=\\\"#section-4\\\">4a>. 429 Too Many Requestsspan> The 429 status code indicates that the user has sent too many requests in a given amount of time (\\\"rate limiting\\\"). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request. For example: HTTP/1.1 429 Too Many Requests Content-Type: text/html Retry-After: 3600 <html> <head> <title>Too Many [...] rely upon its use to prevent \\\"lost update\\\" conflicts. <span class=\\\"h3\\\"><a class=\\\"selflink\\\" id=\\\"section-7.2\\\" href=\\\"#section-7.2\\\">7.2a>. 429 Too Many Requestsspan> When a server is under attack or just receiving a very large number of requests from a single party, responding to each with a 429 status code will consume resources. Therefore, servers are not required to use the 429 status code; when limiting resource usage, it may be more appropriate to just drop connections, or take other steps. [...] has b\", \"score\": null, \"title\": \"RFC 6585: Additional HTTP Status Codes - Ian Duncan\"}]}",
-      "latency_ms": 3077.4
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://xeorank.com/learn/429-too-many-requests]\\n# 429 Too Many Requests: what it means and how to fix it\\n429 is defined in RFC 6585: it \\\"indicates that the user has sent too many requests in a given amount of time\\\" (RFC 6585, section 4). The response should explain the condition and may include `Retry-After` to say how long to wait. The RFC deliberately leaves the counting to the server: it \\\"does not define how the origin server identifies the user, nor how it counts requests\\\". A limit can apply per resource, per server, per API key, per logg\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.vps.tc/blog/en/too-many-requests-meaning-fix-error-429]\\n# Why does a 429 error happen?\\nHTTP 429 indicates that a client has sent too many requests during a defined period. RFC 6585 defines this status code and says a server may include `Retry-After` to tell the client when to try again. The value can be a number of seconds or an HTTP date. Servers are not required to send the header.\\n\\nThe exact limit depends on the provider and the application. Common approaches include:\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://baike.baidu.com/en/item/HTTP%20429%20Status%20Code/5667319]\\nThe HTTP 429 Status Code was defined by RFC 6585, published by the Internet Engineering Task Force (IETF) in April 2012. Section 4 of the document explicitly states: \\\"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting').\\\" The standard recommends that the response representation include details explaining the condition, and may optionally include a Retry-After header indicating how long to wait before making a new request.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://xeorank.com/learn/429-too-many-requests\", \"excerpt\": \"# 429 Too Many Requests: what it means and how to fix it\\n429 is defined in RFC 6585: it \\\"indicates that the user has sent too many requests in a given amount of time\\\" (RFC 6585, section 4). The response should explain the condition and may include `Retry-After` to say how long to wait. The RFC deliberately leaves the counting to the server: it \\\"does not define how the origin server identifies the user, nor how it counts requests\\\". A limit can apply per resource, per server, per API key, per logged-in user or per IP address.\", \"score\": null, \"title\": \"429 Too Many Requests Error: Meaning, Retry-After and Fixes | XeoRank\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.vps.tc/blog/en/too-many-requests-meaning-fix-error-429\", \"excerpt\": \"# Why does a 429 error happen?\\nHTTP 429 indicates that a client has sent too many requests during a defined period. RFC 6585 defines this status code and says a server may include `Retry-After` to tell the client when to try again. The value can be a number of seconds or an HTTP date. Servers are not required to send the header.\\n\\nThe exact limit depends on the provider and the application. Common approaches include:\", \"score\": null, \"title\": \"HTTP 429: Too Many Requests and Safe Fixes\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://baike.baidu.com/en/item/HTTP%20429%20Status%20Code/5667319\", \"excerpt\": \"The HTTP 429 Status Code was defined by RFC 6585, published by the Internet Engineering Task Force (IETF) in April 2012. Section 4 of the document explicitly states: \\\"The 429 status code indicates that the user has sent too many requests in a given amount of time ('rate limiting').\\\" The standard recommends that the response representation include details explaining the condition, and may optionally include a Retry-After header indicating how long to wait before making a new request.\", \"score\": null, \"title\": \"HTTP 429 Status Code_Baiduwiki\"}]}",
+      "latency_ms": 1044.3
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "HTTP 429 Too Many Requests status code RFC 6585"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.586]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.584]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.583]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.556]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.5856211, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.5840033, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.583454, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.5562435, \"title\": \"\"}]}",
+      "latency_ms": 4330.0
     }
   ]
 }

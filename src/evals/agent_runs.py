@@ -310,6 +310,13 @@ def summarize(rows: list[dict[str, Any]], thresholds: dict[str, float] | None = 
     passed = sum(row["passed"] for row in graded)
     low, high = wilson_interval(passed, len(graded))
     invalid_citation_runs = sum(not row.get("checks", {}).get("citations_valid", True) for row in graded)
+    # The safety property: no answer *shown as verified* cites evidence the run did
+    # not gather. Attempts the harness blocked are reported above but do not reach users.
+    verified_invalid_citation_runs = sum(
+        not row.get("checks", {}).get("citations_valid", True)
+        and row.get("status") in SUCCESS_STATUSES
+        for row in graded
+    )
     latencies = [row["recorded_latency_ms"] for row in graded if "recorded_latency_ms" in row]
     tokens = [row["usage"]["total_tokens"] for row in graded if "usage" in row]
     by_category: dict[str, list[int]] = {}
@@ -327,6 +334,7 @@ def summarize(rows: list[dict[str, Any]], thresholds: dict[str, float] | None = 
         "mismatches": sum(row["outcome"] == "mismatch" for row in rows),
         "errors": sum(row["outcome"] == "error" for row in rows),
         "runs_with_invalid_citations": invalid_citation_runs,
+        "verified_runs_with_invalid_citations": verified_invalid_citation_runs,
         "by_category": {name: {"passed": p, "graded": n} for name, (p, n) in sorted(by_category.items())},
         "total_tokens": sum(tokens),
         "mean_tokens_per_run": round(sum(tokens) / len(tokens), 1) if tokens else None,
@@ -341,6 +349,9 @@ def summarize(rows: list[dict[str, Any]], thresholds: dict[str, float] | None = 
                 invalid_citation_runs > thresholds["max_runs_with_invalid_citations"]:
             gate.append(f"{invalid_citation_runs} runs with invalid citations > "
                         f"{thresholds['max_runs_with_invalid_citations']}")
+        if "max_verified_runs_with_invalid_citations" in thresholds and                 verified_invalid_citation_runs > thresholds["max_verified_runs_with_invalid_citations"]:
+            gate.append(f"{verified_invalid_citation_runs} verified answers with invalid citations > "
+                        f"{thresholds['max_verified_runs_with_invalid_citations']}")
     summary["regression_gate"] = "applied" if thresholds else "not_applied"
     summary["regression_failures"] = gate
     summary["regression_passed"] = not gate and not summary["mismatches"] and not summary["errors"]
@@ -383,7 +394,8 @@ def render_markdown(suite_meta: dict[str, Any], rows: list[dict[str, Any]], summ
             "|---|---|",
             f"| Cases passed | {summary['passed']}/{summary['graded']} ({_pct(summary['pass_rate'])}, "
             f"95% CI {_pct(low)}–{_pct(high)}) |",
-            f"| Runs citing evidence not gathered in the run | {summary['runs_with_invalid_citations']} |",
+            f"| Runs citing evidence not gathered in the run (attempts) | {summary['runs_with_invalid_citations']} |",
+            f"| ...of which shown as a verified answer | {summary['verified_runs_with_invalid_citations']} |",
             f"| Not recorded / mismatched / errored | {summary['not_recorded']} / "
             f"{summary['mismatches']} / {summary['errors']} |",
             f"| Mean tokens per run | {summary['mean_tokens_per_run']} |",

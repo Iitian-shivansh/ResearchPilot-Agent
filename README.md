@@ -246,7 +246,7 @@ conflicting-evidence categories. Knowledge-base cases use a small fictional docu
 ```bash
 # once, with API keys: ingest the fixture, then record cassettes
 python ingest.py benchmark/kb_fixture --collection researchpilot_bench
-python evaluate.py --record                     # or --record --category web-search --limit 2
+python evaluate.py --record --provider cerebras   # or --provider groq; --category web-search --limit 2
 # any time, offline: replay through the real graph
 python evaluate.py --replay
 ```
@@ -260,18 +260,25 @@ deterministically on terminal status, citations valid for the current run, cited
 required facts (substring match) and abstention. See `src/harness/replay.py` and
 `src/evals/agent_runs.py`.
 
-**Current result** (`qwen/qwen3.8-27b` on Groq, recorded 2026-12-06/07): **13/20 passed (65%,
-95% CI 43%–82%)**, 0 runs citing evidence the run did not gather. CI fails if the replayed pass
-rate drops below `benchmark/thresholds_agent_v1.json`. Full table: `results/agent_v1_replay.md`.
-The failures are informative rather than noise:
+**Current result** (`qwen-3.8-27b` on Cerebras, recorded 2026-12-09): **17/20 passed (85%,
+95% CI 64%–95%)**. One run tried to cite a source it never retrieved; the citation check blocked
+it, so **0 answers shown as verified cite evidence the run did not gather**. CI fails if the
+replayed pass rate drops below `benchmark/thresholds_agent_v1.json` or a verified answer carries
+an invalid citation. Full table: `results/agent_v1_replay.md`.
 
-- **Malformed tool calls (3).** The model invented tool names on its first call (for example
-  `query_kpective_base`), so no evidence existed and the run failed closed.
-- **Critic without evidence (3).** The critic prompt contains the draft but not the tool
-  outputs, so it judges plausibility, not support: it rejected two correct, well-cited answers
-  as "unverifiable" and approved an off-by-one calculation (calc-01). Fixing this is next.
-- **Free-tier input limit (1).** One request exceeded Groq's 7,000 input-tokens-per-minute cap
-  (HTTP 413).
+The benchmark measured the critic, not just the agent. Three recordings, all frozen in `results/`:
+
+| Critic | Recording | Passed | What changed |
+|---|---|---|---|
+| Sees only the draft | Groq, 12-06/07 | 13/20 | Judged plausibility: rejected 2 correct cited answers, approved an off-by-one calculation |
+| Sees the cited evidence | Cerebras, 12-09 | 11/20 | Calculation, insufficient- and conflicting-evidence cases all pass; but over-strict, demanding revisions over the agent narrating its own searches |
+| Evidence + answer-focused policy | Cerebras, 12-09 | **17/20** | Policy written down before this recording and not tuned afterwards (`docs/PLAN.md`) |
+
+Before and after use the same open model weights (Qwen3.8 27B) on different providers; recording
+moved to Cerebras for its larger free allowance. Cerebras also exposed a harness bug Groq
+tolerated: after a tool-budget stop, the model-facing history held a tool call with no result.
+Remaining failures: one fabricated citation (blocked), one critic revision limit on a
+multi-source answer, one comparison the critic rejected as unsupported.
 
 ### Grader self-test (milestone2_v1)
 
@@ -384,8 +391,8 @@ Gemini, and Qdrant.
 The core agent, UI, integrations, sandbox, documentation, ingestion pipeline, structured evidence contracts, and mocked agent test suite are implemented. The most useful next improvements are:
 
 1. Improve citation extraction and evaluation beyond heuristics.
-2. Give the critic the evidence it is asked to verify (the agent_v1 replay shows it currently
-   judges drafts without seeing tool outputs), then re-record `agent_v1`.
+2. Measure the critic directly (false-approval and false-rejection rates on seeded faulty
+   drafts) instead of only through end-to-end pass rates.
 3. Consider container-based execution for stronger isolation in production.
 
 ## License

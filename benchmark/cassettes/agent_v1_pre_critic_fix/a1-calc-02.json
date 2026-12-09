@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-calc-02",
+  "question": "Use the Python tool to compute the value of 10,000 invested at 5% interest compounded annually for 10 years. Give the result to two decimal places.",
+  "mode": "Deep",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T14:15:23+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c00573ab72de203aeae069b05b3b3acc4281a830042d8edcda43f1f75baa4db7",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Compute the future value using the compound interest formula `FV = P * (1 + r)^t` with `P=10000`, `r=0.05`, and `t=10` via Python, then format the result to two decimal places.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 114,
+              "total_tokens": 176,
+              "completion_time": 0.117748792,
+              "completion_tokens_details": null,
+              "prompt_time": 0.007576952,
+              "prompt_tokens_details": null,
+              "queue_time": 0.050969556,
+              "total_time": 0.125325744
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb5-a55d-7aa0-b409-2a0a76300f1c-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 114,
+            "output_tokens": 62,
+            "total_tokens": 176
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 114,
+        "output_tokens": 62,
+        "total_tokens": 176
+      },
+      "latency_ms": 2615.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:360aac68179de2b525819871a97258eed67b62f0913b2fe89b994444fffeeeb1",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "hxfqe2p6y",
+                "function": {
+                  "arguments": "{\"code\":\"P = 10000\\nr = 0.05\\nt = 10\\nFV = P * (1 + r) ** t\\nprint(f\\\"{FV:.2f}\\\")\"}",
+                  "name": "execute_python"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 71,
+              "prompt_tokens": 656,
+              "total_tokens": 727,
+              "completion_time": 0.267853408,
+              "completion_tokens_details": null,
+              "prompt_time": 0.046405939,
+              "prompt_tokens_details": null,
+              "queue_time": 0.04857415,
+              "total_time": 0.314259347
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb5-af96-7a13-93b6-6b3675f74b70-0",
+          "tool_calls": [
+            {
+              "name": "execute_python",
+              "args": {
+                "code": "P = 10000\nr = 0.05\nt = 10\nFV = P * (1 + r) ** t\nprint(f\"{FV:.2f}\")"
+              },
+              "id": "hxfqe2p6y",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 656,
+            "output_tokens": 71,
+            "total_tokens": 727
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 656,
+        "output_tokens": 71,
+        "total_tokens": 727
+      },
+      "latency_ms": 492.4
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:fced11db459a3fc55215452ad018232b370dbe86ebc51deb4801b37b6d929501",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "## Result\n\nInvesting **$10,000** at **5% annual interest**, compounded annually for **10 years**, grows to:\n\n### **$16,288.95**\n\n**Calculation** [CALC-1]:\n- Formula: `FV = P × (1 + r)^t`\n- `FV = 10,000 × (1.05)^10 = 10,000 × 1.628894627 = 16,288.95`\n\n**Breakdown:**\n- Principal: $10,000.00\n- Total interest earned: $6,288.95\n- Growth factor: ~1.629× (a 62.89% increase over 10 years)\n\nThis assumes the interest is compounded once per year and the rate remains constant at 5% throughout the period.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 215,
+              "prompt_tokens": 847,
+              "total_tokens": 1062,
+              "completion_time": 0.408093452,
+              "completion_tokens_details": null,
+              "prompt_time": 0.058035907,
+              "prompt_tokens_details": null,
+              "queue_time": 0.049644917,
+              "total_time": 0.466129359
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb5-b217-7261-8dd6-cc38b2122af4-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 847,
+            "output_tokens": 215,
+            "total_tokens": 1062
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 847,
+        "output_tokens": 215,
+        "total_tokens": 1062
+      },
+      "latency_ms": 694.2
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:fe00902a61c927b1ff5fd2c083f5ed0ed8d9bdb42b410d665d2a1ac19aabcb88",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n  \"decision\": \"approved\",\n  \"feedback\": \"The calculation is correct. 10000 * (1.05)^10 equals approximately 16288.94626777442, which rounds to 16288.95. The breakdown and assumptions are accurate and clearly stated.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 82,
+              "prompt_tokens": 409,
+              "total_tokens": 491,
+              "completion_time": 0.155691099,
+              "completion_tokens_details": null,
+              "prompt_time": 0.027881738,
+              "prompt_tokens_details": null,
+              "queue_time": 0.048582286,
+              "total_time": 0.183572837
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb5-b4cf-7251-aa52-db32ab0808f3-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 409,
+            "output_tokens": 82,
+            "total_tokens": 491
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 409,
+        "output_tokens": 82,
+        "total_tokens": 491
+      },
+      "latency_ms": 347.8
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "execute_python",
+      "args": {
+        "code": "P = 10000\nr = 0.05\nt = 10\nFV = P * (1 + r) ** t\nprint(f\"{FV:.2f}\")"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"execute_python\", \"data\": {\"stdout\": \"16288.95\\n\", \"printed\": true}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"CALC-1\", \"source_type\": \"calculation\", \"source_id\": \"execute_python\", \"excerpt\": \"16288.95\\n\", \"score\": null, \"title\": \"\"}]}",
+      "latency_ms": 144.1
+    }
+  ]
+}

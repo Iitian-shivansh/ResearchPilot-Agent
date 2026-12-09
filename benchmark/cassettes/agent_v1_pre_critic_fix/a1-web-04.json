@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-web-04",
+  "question": "Which company maintains the open-source LangGraph library? Cite a source.",
+  "mode": "Quick",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T14:06:37+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c7349e2a24b265b4d3049304201e254e2d8a94db6d0395dec8f3c213abccbce9",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Identify the primary organization or company listed as the maintainer of the LangGraph repository on its official GitHub page.",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 89,
+              "total_tokens": 114,
+              "completion_time": 0.047528231,
+              "completion_tokens_details": null,
+              "prompt_time": 0.006380316,
+              "prompt_tokens_details": null,
+              "queue_time": 0.071443008,
+              "total_time": 0.053908547
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bad-9b7a-7d61-9176-dd54d0c9edb3-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 89,
+            "output_tokens": 25,
+            "total_tokens": 114
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 89,
+        "output_tokens": 25,
+        "total_tokens": 114
+      },
+      "latency_ms": 739.2
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:71b91a6f217b87478e7cc40200e870fef6169646d14ae9e12325d0a27b61811a",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "hf5zztmgv",
+                "function": {
+                  "arguments": "{\"query\":\"LangGraph GitHub repository maintainer company\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 33,
+              "prompt_tokens": 594,
+              "total_tokens": 627,
+              "completion_time": 0.103093518,
+              "completion_tokens_details": null,
+              "prompt_time": 0.042118638,
+              "prompt_tokens_details": null,
+              "queue_time": 0.053477511,
+              "total_time": 0.145212156
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bad-9e5e-76e1-81a0-6876c7083302-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "LangGraph GitHub repository maintainer company"
+              },
+              "id": "hf5zztmgv",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 594,
+            "output_tokens": 33,
+            "total_tokens": 627
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 594,
+        "output_tokens": 33,
+        "total_tokens": 627
+      },
+      "latency_ms": 3370.5
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:792c5c0a404c62d2af85e68750b45f75ea41b2738ffb020e46a7a8148d968437",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "The open-source **LangGraph** library is maintained by **LangChain Inc.** (the GitHub organization is `langchain-ai`).\n\nThe official GitHub repository states: *\"LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain.\"* [WEB-3]\n\n**Source:** [github.com/langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 90,
+              "prompt_tokens": 2168,
+              "total_tokens": 2258,
+              "completion_time": 0.171606816,
+              "completion_tokens_details": null,
+              "prompt_time": 0.161888322,
+              "prompt_tokens_details": null,
+              "queue_time": 0.144215341,
+              "total_time": 0.333495138
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_a1293f40b5",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bad-b79b-77d2-868e-1a366290c8ea-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2168,
+            "output_tokens": 90,
+            "total_tokens": 2258
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2168,
+        "output_tokens": 90,
+        "total_tokens": 2258
+      },
+      "latency_ms": 15326.2
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:9fd03d9ca4004b86878bed0803b3f63134435bcfd863c6774cde5c327dc55685",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n\"decision\": \"approved\",\n\"feedback\": \"The draft correctly identifies LangChain Inc. as the maintainer of LangGraph and provides a direct citation from the official GitHub repository. The claim is accurate and well-supported.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 224,
+              "total_tokens": 274,
+              "completion_time": 0.095704703,
+              "completion_tokens_details": null,
+              "prompt_time": 0.016289455,
+              "prompt_tokens_details": null,
+              "queue_time": 0.046191734,
+              "total_time": 0.111994158
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bad-f37b-7ed3-945d-6a5d2417314a-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 224,
+            "output_tokens": 50,
+            "total_tokens": 274
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 224,
+        "output_tokens": 50,
+        "total_tokens": 274
+      },
+      "latency_ms": 1445.2
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "LangGraph GitHub repository maintainer company"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.openagent.bot/agents/langgraph]\\n## Overview\\n\\nLangGraph is an open-source framework for building stateful, durable agent workflows where developers need explicit control over graphs, state, checkpoints, and human-in-the-loop behavior.\\n\\nMaintainer\\n:   langchain-ai\\n\\nRepository since\\n:   Aug 09, 2023\\n\\nOpen passport\\n\\n## Openness\\n\\nLicenseMIT\\n\\ncore repositoryLICENSE · Evidence ↗MIT\\n\\nCodeMIT · Source ↗Open\\n\\nWeightsUnknown\\n\\nDataUnknown\\n\\nDocumentationUnknown\\n\\nGovernanceUnknown\\n\\nCommercial\\\\_useUnknown\\n\\nRepository\\n\\n## Activity [...] Langu\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://git-homed.org/repo/langchain-ai__langgraph]\\n## Acknowledgements\\n\\nLangGraph is inspired by Pregel and Apache Beam. The public interface draws inspiration from NetworkX. LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain.\\n\\n## GitHub Stars & Activity\\n\\n44,503\\n\\nStars\\n\\n7,658\\n\\nForks\\n\\n462\\n\\nOpen issues\\n\\nPython\\n\\nLanguage\\n\\n## GitHub Popularity\\n\\n44,503\\n\\n7,658\\n\\n462\\n\\nPython\\n\\nMIT\\n\\n0\\n\\n2023-08-09\\n\\n2026-11-05\\n\\n## Trending History\\n\\nnot on today's boards\\n\\n## Related GitHub Projects\\n\\n → → → → → → → → [...] →\\n\\n# l\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://github.com/langchain-ai/langgraph]\\nLangGraph is inspired by Pregel and Apache Beam. The public interface draws inspiration from NetworkX. LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain. [...] Trusted by companies shaping the future of agents – including Klarna, Replit, Elastic, and more – LangGraph is a low-level orchestration framework for building, managing, and deploying long-running, stateful agents.\\n\\n`pip install -U langgraph`\\n\\nTip\\n\\nIf you're looking to quickly build agents,\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.openagent.bot/agents/langgraph\", \"excerpt\": \"## Overview\\n\\nLangGraph is an open-source framework for building stateful, durable agent workflows where developers need explicit control over graphs, state, checkpoints, and human-in-the-loop behavior.\\n\\nMaintainer\\n:   langchain-ai\\n\\nRepository since\\n:   Aug 09, 2023\\n\\nOpen passport\\n\\n## Openness\\n\\nLicenseMIT\\n\\ncore repositoryLICENSE · Evidence ↗MIT\\n\\nCodeMIT · Source ↗Open\\n\\nWeightsUnknown\\n\\nDataUnknown\\n\\nDocumentationUnknown\\n\\nGovernanceUnknown\\n\\nCommercial\\\\_useUnknown\\n\\nRepository\\n\\n## Activity [...] LanguagePythonGitHub repositories ↗\\n\\nLicense SpdxMITGitHub repositories ↗\\n\\nNamelanggraphGitHub repositories ↗\\n\\nOwner{\\\"login\\\":\\\"langchain-ai\\\",\\\"type\\\":\\\"Organization\\\",\\\"url\\\":\\\" repositories ↗\\n\\nRepository Created At2023-08-09T18:33:12ZGitHub repositories ↗\\n\\nRepository Pushed At2026-08-30T00:53:55ZGitHub repositories ↗\\n\\nRepository Size Kb525412GitHub repositories ↗\\n\\nRepository Updated At2026-09-01T00:54:59ZGitHub repositories ↗ [...] Open status & licenseRepository license + official model/hardware termsprese\", \"score\": null, \"title\": \"LangGraph — Open Source Status, License &… | OpenAgent.bot\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://git-homed.org/repo/langchain-ai__langgraph\", \"excerpt\": \"## Acknowledgements\\n\\nLangGraph is inspired by Pregel and Apache Beam. The public interface draws inspiration from NetworkX. LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain.\\n\\n## GitHub Stars & Activity\\n\\n44,503\\n\\nStars\\n\\n7,658\\n\\nForks\\n\\n462\\n\\nOpen issues\\n\\nPython\\n\\nLanguage\\n\\n## GitHub Popularity\\n\\n44,503\\n\\n7,658\\n\\n462\\n\\nPython\\n\\nMIT\\n\\n0\\n\\n2023-08-09\\n\\n2026-11-05\\n\\n## Trending History\\n\\nnot on today's boards\\n\\n## Related GitHub Projects\\n\\n → → → → → → → → [...] →\\n\\n# langchain-ai/langgraph\\n\\nBuild resilient agents.\\n\\n## About langchain-ai/langgraph\\n\\nlangchain-ai/langgraph is an open-source project on GitHub, mainly written in Python. Build resilient agents. It currently holds 44,503 stars and 7,658 forks with 462 open issues, and was last pushed on 2026-11-05 (repository created 2023-08-09).\\n\\n## Project Overview\\n\\nGit Homed tracks it on the AI Agent Skills Trending board and on the AI AI Agent Skills Trending list.\\n\\n## GitHub Repository Details\\n\\n## README [...] \", \"score\": null, \"title\": \"langchain-ai/langgraph — GitHub Repository | Git Homed\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://github.com/langchain-ai/langgraph\", \"excerpt\": \"LangGraph is inspired by Pregel and Apache Beam. The public interface draws inspiration from NetworkX. LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain. [...] Trusted by companies shaping the future of agents – including Klarna, Replit, Elastic, and more – LangGraph is a low-level orchestration framework for building, managing, and deploying long-running, stateful agents.\\n\\n`pip install -U langgraph`\\n\\nTip\\n\\nIf you're looking to quickly build agents, check out Deep Agents — a higher-level package built on LangGraph for agents that can plan, use subagents, and leverage file systems for complex tasks.\", \"score\": null, \"title\": \"GitHub - langchain-ai/langgraph: Build resilient agents. · GitHub\"}]}",
+      "latency_ms": 3086.1
+    }
+  ]
+}

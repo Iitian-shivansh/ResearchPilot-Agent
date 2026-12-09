@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-compare-01",
+  "question": "Compare TCP and UDP on reliability, ordering guarantees and typical use cases. Cite your sources.",
+  "mode": "Compare",
+  "model": "qwen/qwen3.8-27b",
+  "recorded_at": "2026-12-06T14:16:06+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:4284a010d371b4fac3030459140d6292c4a0b02ca9bcb2f1278ec8c4bce46aeb",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "1. Analyze the reliability mechanisms (acknowledgments, retransmissions) and ordering guarantees (sequence numbers, reassembly) for both TCP and UDP.\n2. Identify and categorize typical use cases for each protocol based on their performance characteristics (e.g., web traffic vs. real-time streaming).",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 97,
+              "total_tokens": 160,
+              "completion_time": 0.119834182,
+              "completion_tokens_details": null,
+              "prompt_time": 0.0068374,
+              "prompt_tokens_details": null,
+              "queue_time": 0.047689899,
+              "total_time": 0.126671582
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_424cb89518",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb6-48ee-7e02-a0cb-adc28219795c-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 97,
+            "output_tokens": 63,
+            "total_tokens": 160
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 97,
+        "output_tokens": 63,
+        "total_tokens": 160
+      },
+      "latency_ms": 921.0
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:7628a3e5ec998e81ea0abba0a65ffd0d68b239b068c45d0f2c1619e57577e21a",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "",
+          "additional_kwargs": {
+            "tool_calls": [
+              {
+                "id": "b253dv7hh",
+                "function": {
+                  "arguments": "{\"query\":\"TCP reliability mechanisms acknowledgments retransmission sequence numbers ordering guarantees\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              },
+              {
+                "id": "xrhyj296q",
+                "function": {
+                  "arguments": "{\"query\":\"UDP datagram protocol no reliability no ordering connectionless characteristics\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              },
+              {
+                "id": "twaky6ygw",
+                "function": {
+                  "arguments": "{\"query\":\"TCP vs UDP use cases web traffic HTTP video streaming DNS VoIP\"}",
+                  "name": "tavily_search"
+                },
+                "type": "function"
+              }
+            ]
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 114,
+              "prompt_tokens": 640,
+              "total_tokens": 754,
+              "completion_time": 0.553610472,
+              "completion_tokens_details": null,
+              "prompt_time": 0.056481901,
+              "prompt_tokens_details": null,
+              "queue_time": 0.057158096,
+              "total_time": 0.610092373
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_3f7cb2e2dd",
+            "service_tier": "on_demand",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb6-4c87-7710-9104-583a6dea320e-0",
+          "tool_calls": [
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "TCP reliability mechanisms acknowledgments retransmission sequence numbers ordering guarantees"
+              },
+              "id": "b253dv7hh",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "UDP datagram protocol no reliability no ordering connectionless characteristics"
+              },
+              "id": "xrhyj296q",
+              "type": "tool_call"
+            },
+            {
+              "name": "tavily_search",
+              "args": {
+                "query": "TCP vs UDP use cases web traffic HTTP video streaming DNS VoIP"
+              },
+              "id": "twaky6ygw",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 640,
+            "output_tokens": 114,
+            "total_tokens": 754
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 640,
+        "output_tokens": 114,
+        "total_tokens": 754
+      },
+      "latency_ms": 27187.2
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:382618943ae3f5022b344d0c0e916756530d4916d3480d6e21afc8447712be97",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "I have strong evidence across all three dimensions. Let me synthesize the comparison.\n\n# TCP vs. UDP: Reliability, Ordering, and Use Cases\n\n## 1. Reliability Mechanisms\n\n**TCP** is a connection-oriented, reliable protocol. It establishes a session via a three-way handshake before transferring data, then guarantees delivery through several cooperating mechanisms [WEB-3]:\n\n- **Sequence numbers:** Every byte is numbered, and each segment carries the sequence number of its first byte. This lets the receiver detect missing data and reassemble segments in the correct order [WEB-1].\n- **Acknowledgments (ACKs):** The receiver sends ACKs indicating the next expected sequence number. Cumulative ACKs confirm all prior data with a single number, reducing overhead; optional Selective Acknowledgment (SACK) reports out-of-order blocks so the sender can retransmit only what's missing [WEB-1][WEB-2].\n- **Retransmission:** If the sender doesn't receive an ACK within a timeout period, it retransmits the data. Fast retransmit (triggered by three duplicate ACKs) and exponential backoff on the Retransmission Timeout (RTO) handle loss without waiting for a full timeout [WEB-2][WEB-3].\n- **Error detection:** A checksum validates segment integrity [WEB-2].\n\n**UDP** is connectionless and provides **no reliability guarantees**. It sends datagrams without a handshake and keeps no state about what it has sent [WEB-6]. It offers only best-effort delivery: no acknowledgments, no retransmission, no flow control, and no duplicate protection [WEB-5][WEB-6]. It does include a checksum for data integrity and port numbers for addressing, but if a packet is lost, corrupted, or duplicated, the protocol does nothing to recover it — the application must build any required reliability itself [WEB-4][WEB-6].\n\n## 2. Ordering Guarantees\n\n| | TCP | UDP |\n|---|---|---|\n| Ordering | **In-order delivery** guaranteed | **No ordering** guarantee |\n| Mechanism | Sequence numbers let the receiver reorder out-of-order segments and reassemble the byte stream [WEB-1][WEB-3] | Each datagram is independent; packets can arrive out of order, duplicated, or lost with no protocol-level recovery [WEB-5] |\n| Data model | Continuous byte stream | Independent messages |\n\nBecause packets may take different routes across a network, segments can arrive in a different order than sent; TCP's sequence numbers \"fix that\" by reordering before handing data to the application [WEB-2]. UDP has no such mechanism — the application receives datagrams in whatever order they arrive [WEB-5][WEB-6].\n\n## 3. Performance Trade-offs\n\nThe reliability and ordering features come at a cost:\n\n- **Header size:** TCP uses a variable 20–60 byte header; UDP uses a fixed 8-byte header, keeping overhead low [WEB-7][WEB-8].\n- **Speed/latency:** TCP is slower due to handshake, ACKs, retransmissions, and flow/congestion control; UDP is faster with minimal overhead [WEB-7][WEB-8].\n- **Flow/congestion control:** TCP provides both; UDP provides neither [WEB-8].\n- **Broadcast/multicast:** UDP supports it; TCP does not [WEB-8].\n\n## 4. Typical Use Cases\n\nThe choice reduces to a single trade-off: **if you need ordered, reliable delivery, use TCP; if you need speed and can tolerate loss, use UDP** [WEB-4].\n\n**TCP** (reliability-critical, where completeness matters more than latency):\n- Web browsing (HTTP/HTTPS)\n- Email (SMTP, IMAP)\n- File transfer (FTP)\n- Secure shell (SSH)\n- Database communication [WEB-7][WEB-8]\n\n**UDP** (real-time / speed-sensitive, where a late packet is worse than a lost one):\n- Video streaming and live broadcasts (YouTube, Netflix, Twitch)\n- VoIP / video calls (Skype, Zoom)\n- Online gaming (Fortnite, Call of Duty)\n- DNS queries\n- DHCP\n- IoT sensors (where speed > reliability) [WEB-7][WEB-8][WEB-9]\n\nThe rationale for UDP in real-time apps is consistent: prioritizing low latency over accuracy, where dropping a stale frame is preferable to buffering it [WEB-9].\n\n## Summary Table\n\n| Criterion | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (3-way handshake) | Connectionless (no handshake) |\n| Reliability | Reliable (ACKs, retransmits, checksum) | Unreliable (best-effort, checksum only) |\n| Ordering | In-order delivery via sequence numbers | No ordering guarantee |\n| Flow/congestion control | Yes | No |\n| Header size | 20–60 bytes (variable) | 8 bytes (fixed) |\n| Speed | Slower (higher overhead) | Faster (minimal overhead) |\n| Broadcast/multicast | No | Yes |\n| Typical uses | Web, email, file transfer, SSH, databases | Streaming, VoIP, gaming, DNS, DHCP, IoT |\n\n**Bottom line:** TCP buys reliability and ordering with overhead and latency; UDP sacrifices both for speed and simplicity. The right protocol depends on whether your application can tolerate loss and reordering (UDP) or requires every byte delivered in sequence (TCP).\n\n### Sources\n- [WEB-1] How does TCP achieve reliability in data transmission? — quora.com\n- [WEB-2] How TCP Guarantees Reliable Delivery (ACKs, Retransmissions & Error Detection) — youtube.com\n- [WEB-3] The Reliability Provided by TCP — tcp-udp-ports.website.yandexcloud.net\n- [WEB-4] What Is a Characteristic of UDP? Speed Over Reliability — upistudy.com\n- [WEB-5] Why is the User Datagram Protocol called connectionless? — quora.com\n- [WEB-6] User Datagram Protocol — en.wikipedia.org\n- [WEB-7] TCP vs UDP — networkinterview.com\n- [WEB-8] TCP vs. UDP — geeksforgeeks.org\n- [WEB-9] TCP Vs. UDP: Key Differences & When to Use — brightdata.com",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1369,
+              "prompt_tokens": 4582,
+              "total_tokens": 5951,
+              "completion_time": 2.700421372,
+              "completion_tokens_details": null,
+              "prompt_time": 0.333094703,
+              "prompt_tokens_details": null,
+              "queue_time": 0.071439503,
+              "total_time": 3.033516075
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_21e59ac2de",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb6-d0c6-7193-97c9-0370e3a73b61-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 4582,
+            "output_tokens": 1369,
+            "total_tokens": 5951
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 4582,
+        "output_tokens": 1369,
+        "total_tokens": 5951
+      },
+      "latency_ms": 3631.9
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:1f8ce37cd4d1b1e1a18a1084327baa7d7b16db006befc587210acaa8df05e282",
+      "error": {
+        "type": "RateLimitError",
+        "status_code": 429,
+        "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_<redacted>` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 365, Requested 789. Please try again in 9.24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      "latency_ms": 38245.4
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:1f8ce37cd4d1b1e1a18a1084327baa7d7b16db006befc587210acaa8df05e282",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "{\n\"decision\": \"approved\",\n\"feedback\": \"The draft is accurate, well-structured, and directly addresses the user's request to compare TCP and UDP on reliability, ordering, and use cases. The technical details (e.g., 3-way handshake, sequence numbers, header sizes, specific use cases) are correct and standard knowledge in computer networking. The sources provided are relevant and support the claims made. The distinction between the protocols is clear, and the summary table effectively synthesizes the information.\"\n}",
+          "additional_kwargs": {},
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 106,
+              "prompt_tokens": 1545,
+              "total_tokens": 1651,
+              "completion_time": 0.203623924,
+              "completion_tokens_details": null,
+              "prompt_time": 0.118995039,
+              "prompt_tokens_details": null,
+              "queue_time": 0.049638624,
+              "total_time": 0.322618963
+            },
+            "model_name": "qwen/qwen3.8-27b",
+            "system_fingerprint": "fp_a1293f40b5",
+            "service_tier": "on_demand",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "model_provider": "groq"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a24bb7-87e6-7322-abd4-623b5f3969f6-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1545,
+            "output_tokens": 106,
+            "total_tokens": 1651
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1545,
+        "output_tokens": 106,
+        "total_tokens": 1651
+      },
+      "latency_ms": 600.9
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "TCP vs UDP use cases web traffic HTTP video streaming DNS VoIP"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://networkinterview.com/tcp-vs-udp]\\n### 7. Use Cases\\n\\n- TCP:\\n  \\n  - Web browsing (HTTP/HTTPS)\\n  - Email (SMTP, IMAP)\\n  - File transfer (FTP)\\n  - Secure shell (SSH)\\n  - Database communication\\n  - Any application needing reliability.\\n- UDP:\\n  \\n  - Video streaming (e.g., YouTube, Netflix)\\n  - VoIP (e.g., Skype, Zoom)\\n  - Online gaming (e.g., Fortnite, Call of Duty)\\n  - DNS queries\\n  - Live broadcasts (e.g., Twitch)\\n  - IoT sensors (where speed &gt; reliability).\\n\\n### 8. Error Checking [...] |  |  |  |\\n---\\n| Feature | TCP | UDP |\\n| Co\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp]\\n| Provides flow control and congestion control | No flow or congestion control |\\n| Slower due to higher overhead | Faster with minimal overhead |\\n| Variable header size (20–60 bytes) | Fixed header size (8 bytes) |\\n| Treats data as a continuous byte stream | Treats data as independent messages |\\n| Does not support broadcasting or multicasting | Supports broadcasting and multicasting |\\n| Used by HTTP, HTTPS, FTP, SMTP | Used by DNS, DHCP, VoIP, Streaming |\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://brightdata.com/blog/proxy-101/tcp-vs-udp]\\n| Video Calls / VoIP | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Prioritizes real-time communication over accuracy |\\n| Online Gaming | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Quick response time is more important than missing a frame |\\n| Live Streaming | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Buffering is avoided by dropping missing packets |\\n| DNS Queries | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Lightweight requests don’t need full connection handling | [...] - Live Streaming: When you watch a YouTube livestream, the app \", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://networkinterview.com/tcp-vs-udp\", \"excerpt\": \"### 7. Use Cases\\n\\n- TCP:\\n  \\n  - Web browsing (HTTP/HTTPS)\\n  - Email (SMTP, IMAP)\\n  - File transfer (FTP)\\n  - Secure shell (SSH)\\n  - Database communication\\n  - Any application needing reliability.\\n- UDP:\\n  \\n  - Video streaming (e.g., YouTube, Netflix)\\n  - VoIP (e.g., Skype, Zoom)\\n  - Online gaming (e.g., Fortnite, Call of Duty)\\n  - DNS queries\\n  - Live broadcasts (e.g., Twitch)\\n  - IoT sensors (where speed &gt; reliability).\\n\\n### 8. Error Checking [...] |  |  |  |\\n---\\n| Feature | TCP | UDP |\\n| Connection | Connection-oriented | Connectionless |\\n| Reliability | Reliable (ACKs, retransmits) | Unreliable (no guarantees) |\\n| Ordering | In-order delivery | No ordering |\\n| Speed | Slower (overhead) | Faster (minimal overhead) |\\n| Flow Control | Yes (adjusts rate) | No |\\n| Header Size | 20-60 bytes | 8 bytes |\\n| Use Cases | Web, Email, File Transfer | Streaming, Gaming, VoIP |\\n\\n### When to Use Which?\", \"score\": null, \"title\": \"TCP vs UDP » Network Interview\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp\", \"excerpt\": \"| Provides flow control and congestion control | No flow or congestion control |\\n| Slower due to higher overhead | Faster with minimal overhead |\\n| Variable header size (20–60 bytes) | Fixed header size (8 bytes) |\\n| Treats data as a continuous byte stream | Treats data as independent messages |\\n| Does not support broadcasting or multicasting | Supports broadcasting and multicasting |\\n| Used by HTTP, HTTPS, FTP, SMTP | Used by DNS, DHCP, VoIP, Streaming |\", \"score\": null, \"title\": \"TCP vs. UDP - GeeksforGeeks\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://brightdata.com/blog/proxy-101/tcp-vs-udp\", \"excerpt\": \"| Video Calls / VoIP | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Prioritizes real-time communication over accuracy |\\n| Online Gaming | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Quick response time is more important than missing a frame |\\n| Live Streaming | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Buffering is avoided by dropping missing packets |\\n| DNS Queries | UDP | ❌ | ✔️ Fast | ❌ | ❌ | ✔️ | Lightweight requests don’t need full connection handling | [...] - Live Streaming: When you watch a YouTube livestream, the app on your phone or TV sends the requests and opens up the stream. Then the data starts flying!\\n- Online Games: With modern online games, we deal with KB (kilobytes) and sometimes even MB (megabytes) in just a few seconds. UDP gets the game rendered on your screen with minimal latency.\\n- DNS (Domain Name System) Lookups: When you came here to the Bright Data Blog, a DNS server used UDP shoot the IP address right into your browser.\", \"score\": null, \"title\": \"TCP vs. UDP: Key Differences & When to Use\"}]}",
+      "latency_ms": 3797.1
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "UDP datagram protocol no reliability no ordering connectionless characteristics"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.upistudy.com/blog/introduction-to-networking/what-are-udp-characteristics-in-networking]\\nA key characteristic of UDP is that it is connectionless: it sends datagrams without setting up a session first, so there is no handshake. It uses an 8-byte header, which keeps overhead low. UDP does not promise delivery, ordering, or retransmission, so an app that needs reliability has to build it itself. [...] Unraveling the UDP characteristics and the TCP differences helps you match the protocol to the job. If you need speed and can tolerate loss, choose UDP; if you need ordered delivery and \\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.quora.com/Why-is-the-User-Datagram-Protocol-called-connectionless]\\nIndependent datagrams: Each UDP packet contains all information needed for delivery (source port, destination port, length, checksum). Packets can arrive out of order, duplicated, or be lost without protocol-level recovery.\\n   No reliability guarantees: UDP provides best-effort delivery only. It does not provide acknowledgments, retransmission, ordering, or flow control. Applications must implement any required reliability mechanisms themselves. [...] To distinguish UDP from the connection orien\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://en.wikipedia.org/wiki/User_Datagram_Protocol]\\nUDP is a connectionless protocol, meaning that messages are sent without negotiating a connection and that UDP does not keep track of what it has sent. UDP provides checksums for data integrity, and port numbers for addressing different functions at the source and destination of the datagram. It has no handshaking dialogues and thus exposes the user's program to any unreliability of the underlying network; there is no guarantee of delivery, ordering, or duplicate protection. If error-correction\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.upistudy.com/blog/introduction-to-networking/what-are-udp-characteristics-in-networking\", \"excerpt\": \"A key characteristic of UDP is that it is connectionless: it sends datagrams without setting up a session first, so there is no handshake. It uses an 8-byte header, which keeps overhead low. UDP does not promise delivery, ordering, or retransmission, so an app that needs reliability has to build it itself. [...] Unraveling the UDP characteristics and the TCP differences helps you match the protocol to the job. If you need speed and can tolerate loss, choose UDP; if you need ordered delivery and recovery, choose TCP.\\n\\nRemember this: UDP is a connectionless transport protocol with an 8-byte header, no delivery guarantee, no ordering guarantee, and no retransmission. That design makes it useful for DNS, voice calls, live streaming, and other speed-sensitive work.\\n\\n## Final Thoughts on UDP Characteristics [...] An introduction to networking course usually starts UDP with 4 facts: connectionless design, low overhead, no guaranteed delivery, and no ordering. That framework helps you compare \", \"score\": null, \"title\": \"What Is a Characteristic of UDP? Speed Over Reliability\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.quora.com/Why-is-the-User-Datagram-Protocol-called-connectionless\", \"excerpt\": \"Independent datagrams: Each UDP packet contains all information needed for delivery (source port, destination port, length, checksum). Packets can arrive out of order, duplicated, or be lost without protocol-level recovery.\\n   No reliability guarantees: UDP provides best-effort delivery only. It does not provide acknowledgments, retransmission, ordering, or flow control. Applications must implement any required reliability mechanisms themselves. [...] To distinguish UDP from the connection oriented protocol TCP.\\n\\nUDP doesn’t require a connection BEFORE sending a request.\\n\\nTCP first goes through a series of messages (3-way handshake) before any actual request or data is transmited.\\n\\nUDP is analogous to a “postcard” — limited data in each message, no guaranteed delivery, no ordering of packets out of order, etc.\\n\\nUDP is simple, cheap (in resources and time), and offers few extra features. [...] UDP is analogous to a “postcard” — limited data in each message, no guaranteed delivery, no or\", \"score\": null, \"title\": \"Why is the User Datagram Protocol called connectionless?\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://en.wikipedia.org/wiki/User_Datagram_Protocol\", \"excerpt\": \"UDP is a connectionless protocol, meaning that messages are sent without negotiating a connection and that UDP does not keep track of what it has sent. UDP provides checksums for data integrity, and port numbers for addressing different functions at the source and destination of the datagram. It has no handshaking dialogues and thus exposes the user's program to any unreliability of the underlying network; there is no guarantee of delivery, ordering, or duplicate protection. If error-correction\", \"score\": null, \"title\": \"User Datagram Protocol\"}]}",
+      "latency_ms": 4300.7
+    },
+    {
+      "name": "tavily_search",
+      "args": {
+        "query": "TCP reliability mechanisms acknowledgments retransmission sequence numbers ordering guarantees"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.quora.com/How-does-TCP-achieve-reliability-in-data-transmission]\\nEach byte of data is numbered; each segment carries a sequence number for its first byte.\\n       Sequence numbers let receiver reorder segments and detect missing data.\\n\\n   Acknowledgments (ACKs)\\n\\n       Receiver sends ACKs indicating next expected sequence number (cumulative ACK).\\n       Optional Selective Acknowledgment (SACK) allows the receiver to inform the sender about out-of-order blocks that arrived, enabling selective retransmissi\\n\\nContinue Reading [...] Continue Reading\\n\\nTCP implements\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.youtube.com/watch?v=NMN40W2kX94]\\nthe client could have easily sent a single acknowledgement of 11 921 after receiving both A and B. Because acknowledgements are cumulative, that one single number confirms both segments perfectly. Fewer acknowledgements means less traffic on the network with absolutely no loss of information. Since packets can take different routes across a network, segments can arrive in a completely different order than they were sent. The sequence numbers fix that. Suppose the client receives A first, then [.\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://tcp-udp-ports.website.yandexcloud.net/guides/a-comprehensive-guide-to-understanding-the-reliability-provided-by-tcp]\\n- Sequence numbers: TCP assigns a unique sequence number to each segment of data that is sent. This allows the receiver to reassemble the segments in the correct order.\\n- Acknowledgments: TCP requires the receiver to send an acknowledgment (ACK) for each segment of data that is received. If the sender does not receive an ACK within a certain timeout period, it will retransmit the data. [...] Once the connection is established, TCP provides a reliable and ordered delivery of data. It achieves thi\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.quora.com/How-does-TCP-achieve-reliability-in-data-transmission\", \"excerpt\": \"Each byte of data is numbered; each segment carries a sequence number for its first byte.\\n       Sequence numbers let receiver reorder segments and detect missing data.\\n\\n   Acknowledgments (ACKs)\\n\\n       Receiver sends ACKs indicating next expected sequence number (cumulative ACK).\\n       Optional Selective Acknowledgment (SACK) allows the receiver to inform the sender about out-of-order blocks that arrived, enabling selective retransmissi\\n\\nContinue Reading [...] Continue Reading\\n\\nTCP implements reliability through a combination of acknowledgments, retransmission logic, ordering, flow control, and congestion control. Key mechanisms:\\n\\n   Segmentation and sequence numbers\\n\\n       Each byte of data is numbered; each segment carries a sequence number for its first byte.\\n       Sequence numbers let receiver reorder segments and detect missing data.\\n\\n   Acknowledgments (ACKs) [...] Receiver sends ACKs indicating next expected sequence number (cumulative ACK).\\n       Optional Selective Acknow\", \"score\": null, \"title\": \"How does TCP achieve reliability in data transmission?\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.youtube.com/watch?v=NMN40W2kX94\", \"excerpt\": \"the client could have easily sent a single acknowledgement of 11 921 after receiving both A and B. Because acknowledgements are cumulative, that one single number confirms both segments perfectly. Fewer acknowledgements means less traffic on the network with absolutely no loss of information. Since packets can take different routes across a network, segments can arrive in a completely different order than they were sent. The sequence numbers fix that. Suppose the client receives A first, then [...] WHAT YOU'LL LEARN:\\nTCP sequence numbers and byte numbering\\nHow acknowledgement numbers identify the next expected byte\\nA complete TCP client-server data exchange\\nRetransmission Timeout (RTO) and exponential backoff\\nHow TCP detects lost segments\\nFast retransmit using three duplicate acknowledgements\\nSelective Acknowledgement (SACK) and reporting missing data\\nTCP checksums vs. Layer 2 Frame Check Sequence (FCS)\\nTCP sequence number wraparound\\nAnalyzing packet captures and TCP retransmissions [.\", \"score\": null, \"title\": \"How TCP Guarantees Reliable Delivery (ACKs, Retransmissions & Error Detection) [CCNA]\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://tcp-udp-ports.website.yandexcloud.net/guides/a-comprehensive-guide-to-understanding-the-reliability-provided-by-tcp\", \"excerpt\": \"- Sequence numbers: TCP assigns a unique sequence number to each segment of data that is sent. This allows the receiver to reassemble the segments in the correct order.\\n- Acknowledgments: TCP requires the receiver to send an acknowledgment (ACK) for each segment of data that is received. If the sender does not receive an ACK within a certain timeout period, it will retransmit the data. [...] Once the connection is established, TCP provides a reliable and ordered delivery of data. It achieves this by using sequence numbers to track the order of the data packets and acknowledgments to ensure that all packets are received successfully. If a packet is lost or damaged during transmission, TCP will retransmit it until it is successfully received. [...] TCP provides reliability through various mechanisms. It uses sequence numbers to ensure that data is delivered in the correct order. It also uses acknowledgments and timeouts to ensure that data is successfully delivered and retransmitted if n\", \"score\": null, \"title\": \"The Reliability Provided by TCP - TCP UDP Ports\"}]}",
+      "latency_ms": 6661.6
+    }
+  ]
+}

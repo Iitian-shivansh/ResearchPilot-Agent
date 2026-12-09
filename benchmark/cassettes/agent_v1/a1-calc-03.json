@@ -4,8 +4,8 @@
   "case_id": "a1-calc-03",
   "question": "Find Project Halcyon's quarterly operating budget in the knowledge base, then use the Python tool to compute the annual budget.",
   "mode": "Deep",
-  "model": "qwen/qwen3.8-27b",
-  "recorded_at": "2026-12-07T14:17:49+00:00",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:23:28+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -14,66 +14,430 @@
       "response": {
         "type": "ai",
         "data": {
-          "content": "1. Search the knowledge base for Project Halcyon's quarterly operating budget figures.\n2. Use the Python tool to multiply the identified quarterly budget by 4 to compute the annual budget.",
-          "additional_kwargs": {},
+          "content": "\n\n1. Search the knowledge base for Project Halcyon’s quarterly operating budget and verify the source and time period.\n2. Use the Python tool to multiply the confirmed quarterly budget by 4 and report the annual budget.",
+          "additional_kwargs": {
+            "refusal": null
+          },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 40,
-              "prompt_tokens": 101,
-              "total_tokens": 141,
-              "completion_time": 0.078091249,
-              "completion_tokens_details": null,
-              "prompt_time": 0.006953251,
-              "prompt_tokens_details": null,
-              "queue_time": 0.053349668,
-              "total_time": 0.0850445
+              "completion_tokens": 123,
+              "prompt_tokens": 137,
+              "total_tokens": 260,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 76,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
             },
-            "model_name": "qwen/qwen3.8-27b",
-            "system_fingerprint": "fp_21e59ac2de",
-            "service_tier": "on_demand",
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-ba73da13-8ed0-432b-ab5f-34a6ec8035a6",
             "finish_reason": "stop",
             "logprobs": null,
-            "model_provider": "groq"
+            "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a250de-3977-7c73-b078-902c13cbba48-0",
+          "id": "lc_run--01a259af-92c2-7973-a9b6-06584c234b0a-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 101,
-            "output_tokens": 40,
-            "total_tokens": 141
+            "input_tokens": 137,
+            "output_tokens": 123,
+            "total_tokens": 260,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 76
+            }
           }
         }
       },
       "usage": {
-        "input_tokens": 101,
-        "output_tokens": 40,
-        "total_tokens": 141
+        "input_tokens": 137,
+        "output_tokens": 123,
+        "total_tokens": 260
       },
-      "latency_ms": 4481.7
+      "latency_ms": 475.2
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:47f0d5178d11f4405762e8ad40dbec4b41149b975c950126bad101bc277a8f13",
-      "error": {
-        "type": "BadRequestError",
-        "status_code": 400,
-        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_kpective_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_kpective_base>\\n<parameter=query>\\nProject Halcyon quarterly operating budget\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      "fingerprint": "sha256:98af7ba11d7bc52ffc31e8b066347d5c1d3069381fbb8002033284ad9309ae58",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 75,
+              "prompt_tokens": 679,
+              "total_tokens": 754,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 41,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-3041f7a8-0d3b-4680-a88d-d1cb9a9cffae",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259af-949e-7c83-963c-2a4bff3e5935-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon quarterly operating budget"
+              },
+              "id": "347ffc6d1",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 679,
+            "output_tokens": 75,
+            "total_tokens": 754,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 41
+            }
+          }
+        }
       },
-      "latency_ms": 259.1
+      "usage": {
+        "input_tokens": 679,
+        "output_tokens": 75,
+        "total_tokens": 754
+      },
+      "latency_ms": 561.7
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:50799cde9a240c9ccb81f8037968356b5436f39488c816ac8075b29d00a11c97",
-      "error": {
-        "type": "BadRequestError",
-        "status_code": 400,
-        "message": "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to call tool 'query_k knowledge_base' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=query_k knowledge_base>\\n<parameter=query>\\nProject Halcyon quarterly operating budget\\n</parameter>\\n</function>\\n</tool_call>'}}"
+      "fingerprint": "sha256:fb9ff0af89902e6bde24dcfc3d59b37279a82b0e7b059f3fc39e127926177570",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 122,
+              "prompt_tokens": 2093,
+              "total_tokens": 2215,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 87,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-087fdf83-40c2-4f1b-9ee3-4f53d014f57f",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259af-a705-7c10-b584-260947a0d46f-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon budget annual fiscal year funding"
+              },
+              "id": "c579e7b5e",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2093,
+            "output_tokens": 122,
+            "total_tokens": 2215,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 87
+            }
+          }
+        }
       },
-      "latency_ms": 380.4
+      "usage": {
+        "input_tokens": 2093,
+        "output_tokens": 122,
+        "total_tokens": 2215
+      },
+      "latency_ms": 654.2
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:50dc975e9d21be6b513d3a19ca47a361fdad157ca6f406d2d842f13b403486c5",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 193,
+              "prompt_tokens": 3509,
+              "total_tokens": 3702,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 113,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2048,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-f0baac32-a900-4a05-85a9-6a0cc0294569",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259af-b997-7e52-ad31-484453acd0d5-0",
+          "tool_calls": [
+            {
+              "name": "execute_python",
+              "args": {
+                "code": "quarterly_budget = 182500\nannual_budget = quarterly_budget * 4\nprint(f\"Quarterly budget: {quarterly_budget:,} USD\")\nprint(f\"Annual budget (x4): {annual_budget:,} USD\")"
+              },
+              "id": "8edb4b8ce",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3509,
+            "output_tokens": 193,
+            "total_tokens": 3702,
+            "input_token_details": {
+              "cache_read": 2048
+            },
+            "output_token_details": {
+              "reasoning": 113
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3509,
+        "output_tokens": 193,
+        "total_tokens": 3702
+      },
+      "latency_ms": 724.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:aa50a3b937310f50f4ae5201665127a2bbc5c8d11c2fc0e9e281958aec8651a3",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n## Project Halcyon Budget\n\n**Quarterly operating budget:** 182,500 USD per quarter [KB-1]\n\n**Annual budget (computed):** 730,000 USD [CALC-1]\n\n### Source and time period\n- The figure comes from the knowledge base document `halcyon_overview.md` (Project Halcyon platform overview), which states: \"The approved operating budget for Halcyon is 182,500 USD per quarter.\" [KB-1]\n- The document does not carry an explicit issue date, but it describes the platform as having entered production on 14 March 2025, so the budget reflects the approved operating budget for the production era (2025 onward). A second, independent query for budget/funding information returned the same document as the only budget source, with no conflicting figures in the retention policies or incident reports.\n\n### Calculation\n- 182,500 USD/quarter × 4 quarters = **730,000 USD/year** [CALC-1]\n\n### Limitations\n- The overview document is the sole source for the budget figure; no other KB document confirms or contradicts it, so it could not be cross-verified against a second document.\n- The document does not specify a fiscal year or a revision date for the budget, so the figure is best understood as the currently approved rate rather than a budget for a named fiscal period.\n- The knowledge base itself is flagged as a synthetic benchmark fixture (Larkfield Institute and Project Halcyon are fictional), so the numbers are illustrative rather than real-world financial data.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 607,
+              "prompt_tokens": 3750,
+              "total_tokens": 4357,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 252,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-c000faad-ec4c-490e-a4ad-3ae90948be63",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259af-bced-7892-9ae0-846442d30b49-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3750,
+            "output_tokens": 607,
+            "total_tokens": 4357,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 252
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3750,
+        "output_tokens": 607,
+        "total_tokens": 4357
+      },
+      "latency_ms": 1166.1
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:73a53e083d3064e3237033c120e372e4356b6fa35b7d95f54af13590e1441bbe",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The core answer is supported: KB-1 states the quarterly operating budget is 182,500 USD, and CALC-1 correctly multiplies that amount by 4 to compute 730,000 USD annually. The additional source, process, and time-period context does not change the answer-relevant claims.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1959,
+              "prompt_tokens": 1017,
+              "total_tokens": 2976,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1880,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-96afd0b8-f7de-4759-9020-5a3204f2dafa",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259af-c17d-74b1-b601-ff978dd1ad47-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1017,
+            "output_tokens": 1959,
+            "total_tokens": 2976,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1880
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1017,
+        "output_tokens": 1959,
+        "total_tokens": 2976
+      },
+      "latency_ms": 1384.5
     }
   ],
-  "tool_calls": []
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon quarterly operating budget"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.749]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.676]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.674]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.662]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.74875796, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6759576, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6741443, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.6617131, \"title\": \"\"}]}",
+      "latency_ms": 4144.9
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon budget annual fiscal year funding"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.721]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.662]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.658]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.645]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.7206863, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.66179156, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.6581997, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.64488137, \"title\": \"\"}]}",
+      "latency_ms": 4094.9
+    },
+    {
+      "name": "execute_python",
+      "args": {
+        "code": "quarterly_budget = 182500\nannual_budget = quarterly_budget * 4\nprint(f\"Quarterly budget: {quarterly_budget:,} USD\")\nprint(f\"Annual budget (x4): {annual_budget:,} USD\")"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"execute_python\", \"data\": {\"stdout\": \"Quarterly budget: 182,500 USD\\nAnnual budget (x4): 730,000 USD\\n\", \"printed\": true}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"CALC-1\", \"source_type\": \"calculation\", \"source_id\": \"execute_python\", \"excerpt\": \"Quarterly budget: 182,500 USD\\nAnnual budget (x4): 730,000 USD\\n\", \"score\": null, \"title\": \"\"}]}",
+      "latency_ms": 125.1
+    }
+  ]
 }

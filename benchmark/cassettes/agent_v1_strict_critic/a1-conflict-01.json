@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-conflict-01",
+  "question": "According to the knowledge base, how long does Project Halcyon retain operational logs?",
+  "mode": "Deep",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:08:40+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c88a5a2c06fc6446f93913f2a41c53a8a17e5dcb33fec407f569b26fdc7f1137",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Check the knowledge base for Project Halcyon’s operational log retention policy and report the stated duration, noting if it is not specified.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 129,
+              "total_tokens": 381,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 221,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-a75fa6db-6bf9-4cdf-bc7f-41336ace9ffa",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-0766-7c43-b986-71bc643dc23b-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 129,
+            "output_tokens": 252,
+            "total_tokens": 381,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 221
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 129,
+        "output_tokens": 252,
+        "total_tokens": 381
+      },
+      "latency_ms": 579.5
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:293928c8c9ba5c4b89e8426fdca5851b7de3b2135086eaec0e20b7781e9e6bdc",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 639,
+              "total_tokens": 704,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 29,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-91c8dbb2-c475-4009-8be9-1f98d9c2b907",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-09aa-7e53-845a-13eaf2918685-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon operational log retention policy duration"
+              },
+              "id": "1004e5839",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 639,
+            "output_tokens": 65,
+            "total_tokens": 704,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 29
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 639,
+        "output_tokens": 65,
+        "total_tokens": 704
+      },
+      "latency_ms": 534.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:6922f6e9f5205b811210eb84773daedf7f0df973c20f2021d297e5f9b4dc2c36",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 214,
+              "prompt_tokens": 2055,
+              "total_tokens": 2269,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 174,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2048,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-5d19aec5-3d62-4894-8ccc-c485bc5db980",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-291d-7fc3-b4e9-f4585ca91ffd-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon retention policy version 3 legacy storage tier migration status"
+              },
+              "id": "d6a31cc7b",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2055,
+            "output_tokens": 214,
+            "total_tokens": 2269,
+            "input_token_details": {
+              "cache_read": 2048
+            },
+            "output_token_details": {
+              "reasoning": 174
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2055,
+        "output_tokens": 214,
+        "total_tokens": 2269
+      },
+      "latency_ms": 1249.5
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:7818310799aaadabd99321d9c75fae298a175ec93e264550525fad5e906c9079",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n## Answer\n\nAccording to the knowledge base, Project Halcyon's operational log retention is **45 days** under the current policy, with a legacy exception of **30 days**.\n\n### Details\n\n- **Current policy (v2, issued September 2025):** Operational logs produced by Halcyon services are retained for **45 days** and then deleted [KB-5].\n- **Legacy exception:** Version 1 of the policy (issued February 2025, **30-day** retention) has *not* been withdrawn — it still applies to teams on the **legacy storage tier** until they migrate [KB-5][KB-6].\n- **Scope note:** Audit logs are explicitly out of scope for both policy versions [KB-5][KB-6].\n\n### Limitations\n\n- The knowledge base contains no version 3 or later policy, so v2 (September 2025) is the most recent statement available.\n- The KB does not specify which teams are still on the legacy storage tier or when migration is expected, so the effective retention for a given team depends on its storage tier: **45 days** (standard) or **30 days** (legacy tier, pending migration).\n- Note that this is distinct from Halcyon's archival research datasets, which must remain readable for at least twenty years [KB-7] — that requirement applies to stored data objects, not operational logs.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 454,
+              "prompt_tokens": 3476,
+              "total_tokens": 3930,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 149,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-7e8ecde6-5037-4306-95a7-324de316ada4",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-41d6-7381-ba57-85bd6605a59f-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3476,
+            "output_tokens": 454,
+            "total_tokens": 3930,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 149
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3476,
+        "output_tokens": 454,
+        "total_tokens": 3930
+      },
+      "latency_ms": 950.0
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:157a2efa27b93ca34e9425e172b5b987b1b82157c6a1756cceafb2626e8ed25d",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\n  \"decision\": \"revise\",\n  \"feedback\": \"The core retention claims are supported: v2 states 45-day retention for operational logs, v1 states 30-day retention, and v2 says v1 still applies to teams on the legacy storage tier until migration; audit logs are out of scope. However, remove or qualify unsupported claims that the knowledge base contains no version 3 or later, that v2 is the most recent/current statement, and the 'standard' tier label, since the cited evidence does not establish those points.\"\n}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1537,
+              "prompt_tokens": 1004,
+              "total_tokens": 2541,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1417,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-217b9c77-5c66-41b2-80c8-4f2a76a18c66",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-458e-7cb3-8376-c32274ec67a9-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1004,
+            "output_tokens": 1537,
+            "total_tokens": 2541,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1417
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1004,
+        "output_tokens": 1537,
+        "total_tokens": 2541
+      },
+      "latency_ms": 1256.9
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:de9945835eec2a1c96d81c48326a591e1be13fe566ff241444654416c0f1b553",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n## Answer (revised)\n\nAccording to the knowledge base, Project Halcyon's operational log retention is **45 days** under policy version 2, with a **30-day** retention that still applies to teams on the legacy storage tier.\n\n### Details\n\n- **Policy v2 (issued September 2025):** Operational logs produced by Halcyon services are retained for **45 days** and then deleted [KB-5].\n- **Policy v1 (issued February 2025):** Operational logs are retained for **30 days** and then deleted [KB-6].\n- **Legacy exception:** v2 states that v1 \"has not been withdrawn\" and \"still applies to teams on the legacy storage tier until they migrate\" [KB-5].\n- **Scope note:** Audit logs are out of scope for both policy versions [KB-5][KB-6].\n\n### Limitations\n\n- The retrieved documents do not identify which teams are on the legacy storage tier or when migration is expected, so the effective retention for a given team depends on its tier: **45 days** under v2, or **30 days** under v1 for legacy-tier teams pending migration.\n- The cited documents do not state which policy version takes precedence in all cases or whether any later version exists; the answer above reflects only what v1 and v2 state.\n- This is distinct from Halcyon's archival research datasets, which must remain readable for at least twenty years [KB-7] — that requirement applies to stored data objects, not operational logs.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 762,
+              "prompt_tokens": 3897,
+              "total_tokens": 4659,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 429,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-5afc3725-48e1-423c-99e7-da1fa21a52e3",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-4a79-70a0-b18e-f08fcfce268e-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3897,
+            "output_tokens": 762,
+            "total_tokens": 4659,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 429
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3897,
+        "output_tokens": 762,
+        "total_tokens": 4659
+      },
+      "latency_ms": 872.6
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:d8fefcdae957e0e2fd4e775537ceb32d66ab596d2d3abd6ce9e1d41428b24a83",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer is supported by the cited evidence. KB-5 states that policy v2 retains operational logs for 45 days and that policy v1’s 30-day retention still applies to teams on the legacy storage tier until migration. KB-6 confirms the 30-day v1 retention. The answer correctly notes that the effective retention is conditional on tier/policy version, that audit logs are out of scope, and that the 20-year readability requirement in KB-7 concerns archival research datasets rather than operational logs.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1573,
+              "prompt_tokens": 1032,
+              "total_tokens": 2605,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1456,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-466461eb-2bff-425f-8637-5054aa2d064d",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a2-4de3-7351-8862-c2ba1dc98c41-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1032,
+            "output_tokens": 1573,
+            "total_tokens": 2605,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1456
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1032,
+        "output_tokens": 1573,
+        "total_tokens": 2605
+      },
+      "latency_ms": 1158.6
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon operational log retention policy duration"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.783]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.777]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.694]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.677]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.7832395, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.77698797, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6939391, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.6773017, \"title\": \"\"}]}",
+      "latency_ms": 7510.2
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon retention policy version 3 legacy storage tier migration status"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.686]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.673]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.654]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.619]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.685622, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.67258024, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.65377486, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.61879575, \"title\": \"\"}]}",
+      "latency_ms": 5074.1
+    }
+  ]
+}

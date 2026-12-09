@@ -18,11 +18,13 @@ ResearchPilot answers a question by planning, calling tools (Tavily web search, 
   time and output limits, and CPU/memory limits on Linux. Two security audits are logged in
   [`docs/SECURITY.md`](docs/SECURITY.md) with each finding, its fix, and a regression test that
   fails on the pre-fix code (for example, a `str.format` attribute-traversal bypass).
-- **Reproducible evaluation.** A versioned 50-case benchmark ([`benchmark/`](benchmark/)) runs
-  offline and deterministically. CI regenerates [`EVALUATION.md`](EVALUATION.md) and fails if it
-  differs from the committed copy. An opt-in live mode runs the same cases against the real agent.
-  The offline fixtures check graph and evidence contracts, not model quality, and the report says so.
-- **Tested without API keys.** 190+ offline tests use injected fake LLMs, tools, embeddings, and
+- **Reproducible evaluation of the real agent.** Agent runs are recorded once against live
+  providers and replayed through the real graph in CI, offline and deterministically
+  ([`src/harness/replay.py`](src/harness/replay.py)). Replay fails closed: any change in prompts,
+  tool definitions or graph behaviour is a cassette mismatch until the case is re-recorded.
+  A separate 50-case grader self-test ([`EVALUATION.md`](EVALUATION.md)) checks the grader itself.
+  CI fails if either committed report differs from a fresh run.
+- **Tested without API keys.** 220+ offline tests use injected fake LLMs, tools, embeddings, and
   Qdrant clients, including Streamlit `AppTest` smoke tests. CI runs them on Python 3.11 and 3.12,
   alongside ruff.
 - **Untrusted input handling.** Attachments and tool outputs are passed to the model as clearly
@@ -68,7 +70,7 @@ flowchart LR
     C -->|Approved| A[Final answer]
 ```
 
-The executor is configured with `qwen/qwen3.8-27b` through `langchain-groq`. Tool execution is capped per research mode (Quick: 2, Analyze: 3, Deep and Compare: 4 distinct tool executions), and consecutive tool errors are capped at two. When a cap is reached, a dedicated synthesis step writes the answer from the evidence gathered so far. The critic can send the draft back to the executor for one revision.
+The executor is configured with `qwen/qwen3.8-27b` through `langchain-groq`. Tool execution is capped per research mode (Quick: 2, Analyze: 3, Deep and Compare: 4 distinct tool executions), and consecutive tool errors are capped at two. When a cap is reached, or the model keeps producing tool calls the provider cannot parse after a retry, a dedicated synthesis step writes the answer from the evidence gathered so far (with no evidence gathered, the run fails closed instead). The critic can send the draft back to the executor for one revision.
 
 Critic approval requires a valid JSON decision and citations that match evidence produced in
 the current run. Evidence from earlier follow-up turns is not eligible, and fabricated or
@@ -223,12 +225,61 @@ If no question is provided, the CLI prompts interactively. The CLI prints the tr
 
 ## Tests and evaluation
 
-### Milestone 2 benchmark
+There are two offline evaluations, and they answer different questions:
+
+| | Grader self-test (`milestone2_v1`) | Replayed agent runs (`agent_v1`) |
+|---|---|---|
+| Runs the agent graph? | No: final states are built from each case's expected values | Yes, end to end |
+| Model and tool responses | None | Recorded once from live providers, replayed from cassettes |
+| What it tests | The grader and metrics code | The agent's behaviour on 20 real questions |
+| Report | `EVALUATION.md` | `results/agent_v1_replay.md` |
+
+Both run in CI with no network or API keys, and CI fails if either committed report changes.
+
+### Replayed agent runs (agent_v1)
+
+`benchmark/agent_v1.json` holds 20 real questions across web search, knowledge-base
+retrieval, multi-source, calculation, comparison, insufficient-evidence and
+conflicting-evidence categories. Knowledge-base cases use a small fictional document set
+(`benchmark/kb_fixture/`), so they can only be answered by retrieval.
+
+```bash
+# once, with API keys: ingest the fixture, then record cassettes
+python ingest.py benchmark/kb_fixture --collection researchpilot_bench
+python evaluate.py --record                     # or --record --category web-search --limit 2
+# any time, offline: replay through the real graph
+python evaluate.py --replay
+```
+
+Recording wraps the live model and tools and saves every interaction to
+`benchmark/cassettes/agent_v1/<case>.json`, with configured secret values scrubbed. Replay runs
+the real `create_agent_graph` with those responses. It fails closed: a changed prompt, tool
+definition, question or graph path raises a cassette mismatch instead of returning an answer,
+and so does a run that ends before using every recorded interaction. Each case is graded
+deterministically on terminal status, citations valid for the current run, cited source types,
+required facts (substring match) and abstention. See `src/harness/replay.py` and
+`src/evals/agent_runs.py`.
+
+**Current result** (`qwen/qwen3.8-27b` on Groq, recorded 2026-12-06/07): **13/20 passed (65%,
+95% CI 43%–82%)**, 0 runs citing evidence the run did not gather. CI fails if the replayed pass
+rate drops below `benchmark/thresholds_agent_v1.json`. Full table: `results/agent_v1_replay.md`.
+The failures are informative rather than noise:
+
+- **Malformed tool calls (3).** The model invented tool names on its first call (for example
+  `query_kpective_base`), so no evidence existed and the run failed closed.
+- **Critic without evidence (3).** The critic prompt contains the draft but not the tool
+  outputs, so it judges plausibility, not support: it rejected two correct, well-cited answers
+  as "unverifiable" and approved an off-by-one calculation (calc-01). Fixing this is next.
+- **Free-tier input limit (1).** One request exceeded Groq's 7,000 input-tokens-per-minute cap
+  (HTTP 413).
+
+### Grader self-test (milestone2_v1)
 
 `benchmark/milestone2_v1.json` is a versioned 50-case contract benchmark. The
-reproducible evaluator is offline by default: it uses deterministic fixtures,
+evaluator is offline by default: it uses deterministic fixtures,
 makes no model, vector database, or web calls, and writes both
-`evaluation-results.json` and `EVALUATION.md`.
+`evaluation-results.json` and `EVALUATION.md`. The fixtures never run the agent, so this checks
+the grader, not agent quality.
 
 ```bash
 python evaluate.py
@@ -269,6 +320,10 @@ Run the live evaluation only after configuring all services:
 python evaluate.py --live --limit 3
 python evaluate.py --live --limit 10 --thresholds benchmark/thresholds.json
 ```
+
+Note that the `milestone2_v1` questions are synthetic placeholders, so `--live` checks that
+the pipeline runs rather than answer quality. For real questions, use `--record` with
+`agent_v1` (above).
 
 The live evaluation makes multiple real LLM/tool calls and writes
 `evaluation-results-live.json` (gitignored). It exits non-zero if any case errors, and, when
@@ -317,7 +372,7 @@ Gemini, and Qdrant.
 ## Known limitations
 
 - Groq free-tier rate limits can make requests slow or fail temporarily.
-- Tool-call formatting errors from the LLM are retried once with simplified instructions.
+- Tool-call formatting errors from the LLM are retried once with simplified instructions; if the retry also fails and evidence exists, the run answers through the synthesis step. The agent_v1 recording showed `qwen/qwen3.8-27b` on Groq often emits malformed tool calls on its second executor turn.
 - Knowledge-base retrieval depends on Qdrant and Gemini credentials.
 - PDF ingestion extracts text but does not perform OCR; image-only PDFs are unsupported.
 - Streamlit coverage uses `streamlit.testing` AppTest smoke tests with a fake agent graph (`tests/test_app.py`); real-browser end-to-end tests are not yet included.
@@ -329,7 +384,8 @@ Gemini, and Qdrant.
 The core agent, UI, integrations, sandbox, documentation, ingestion pipeline, structured evidence contracts, and mocked agent test suite are implemented. The most useful next improvements are:
 
 1. Improve citation extraction and evaluation beyond heuristics.
-2. Run the offline benchmark through the real graph with recorded model responses.
+2. Give the critic the evidence it is asked to verify (the agent_v1 replay shows it currently
+   judges drafts without seeing tool outputs), then re-record `agent_v1`.
 3. Consider container-based execution for stronger isolation in production.
 
 ## License

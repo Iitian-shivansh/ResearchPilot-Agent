@@ -36,11 +36,14 @@ jobs:
       - name: Unit tests (offline, no API keys)
         run: python -m unittest discover -s tests -t . -v
 
-      - name: Offline benchmark (deterministic, no network)
+      - name: Grader self-test (milestone2 fixtures, no network)
         run: python evaluate.py
 
+      - name: Replayed agent runs (real graph on recorded model and tool I/O, no network)
+        run: python evaluate.py --replay
+
       - name: Committed evaluation reports are reproducible
-        run: git diff --exit-code -- EVALUATION.md evaluation-results.json
+        run: git diff --exit-code -- EVALUATION.md evaluation-results.json results/
 
   lint:
     name: Lint (ruff)

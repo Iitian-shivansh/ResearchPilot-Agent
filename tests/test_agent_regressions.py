@@ -138,3 +138,53 @@ class TestProviderErrorHandling(TestCase):
         )
         self.assertEqual(llm.critic_attempts, 2)
         self.assertEqual(state["critic_status"], "approved")
+
+
+class MalformedSecondToolCallLLM:
+    """Gathers evidence once, then every further tool call is rejected by the provider.
+
+    Mirrors the 2026-12-06 agent_v1 recording, where the model's second-turn tool
+    calls were unparseable (broken XML tags, a missing argument, an invented tool).
+    """
+
+    def __init__(self, gather_first=True):
+        self.gather_first = gather_first
+        self.executor_calls = 0
+
+    def bind_tools(self, tools):
+        return self
+
+    def invoke(self, messages):
+        system = str(messages[0].content)
+        if "planning assistant" in system:
+            return AIMessage(content="1. Research")
+        if "strict research reviewer" in system:
+            return AIMessage(content='{"decision":"approved","feedback":""}')
+        if "forced synthesis" in system:
+            return AIMessage(content="Answer from gathered evidence [WEB-1].")
+        self.executor_calls += 1
+        if self.executor_calls == 1 and self.gather_first:
+            return AIMessage(content="", tool_calls=[
+                {"name": "colliding_research", "args": {"query": "x"}, "id": "call-1"}])
+        raise _status_error(groq.BadRequestError, 400)
+
+
+class TestMalformedToolCallDegradation(TestCase):
+    def run_graph(self, llm):
+        return create_agent_graph(llm=llm, tools=[colliding_research], rate_limit_delay=0).invoke(
+            {"messages": [{"role": "user", "content": "Research x"}], "mode": "Deep"})
+
+    def test_malformed_call_after_evidence_answers_through_synthesis(self):
+        state = self.run_graph(MalformedSecondToolCallLLM())
+        self.assertEqual(state["run_status"], "completed")
+        self.assertEqual(state["critic_status"], "approved")
+        self.assertEqual(state["citation_status"], "present")
+        nodes = [(t["node"], t["status"]) for t in state["trace"]]
+        self.assertIn(("executor", "malformed_tool_call"), nodes)
+        self.assertIn(("synthesis", "completed_with_limit"), nodes)
+        self.assertEqual(state["messages"][-1].content, "Answer from gathered evidence [WEB-1].")
+
+    def test_malformed_call_without_evidence_still_fails_closed(self):
+        state = self.run_graph(MalformedSecondToolCallLLM(gather_first=False))
+        self.assertEqual(state["run_status"], "executor_failed")
+        self.assertNotIn("synthesis", [t["node"] for t in state["trace"]])

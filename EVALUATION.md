@@ -1,5 +1,10 @@
 # Offline evaluation results
 
+> **Grader self-test.** These fixture states are built from each case's expected values and
+> never run the agent, so they test the grader and metrics code, not agent quality.
+> Real agent runs (recorded, then replayed in CI) are in
+> [`results/agent_v1_replay.md`](results/agent_v1_replay.md).
+
 **Passed:** 50/50
 
 | Case | Mode | Status | Evidence | Result |

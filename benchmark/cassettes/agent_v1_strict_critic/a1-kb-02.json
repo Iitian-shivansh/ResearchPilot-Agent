@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-kb-02",
+  "question": "According to the knowledge base, what erasure-coding scheme does Project Halcyon use, and how many data and parity shards are in each stripe?",
+  "mode": "Deep",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:05:21+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c039e84b0eaf295d7459e6f4d96feffeff3384d32d3c88493bc97e5f2a680821",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Locate the Project Halcyon storage documentation and extract the erasure-coding scheme plus the number of data and parity shards per stripe.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 143,
+              "total_tokens": 395,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 221,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-7956eab5-2aef-4eaa-af68-796fc41ef4d8",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599e-feda-7b93-998e-a38e70941326-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 143,
+            "output_tokens": 252,
+            "total_tokens": 395,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 221
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 143,
+        "output_tokens": 252,
+        "total_tokens": 395
+      },
+      "latency_ms": 683.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:835167f1ceb583405ced5e85af518d476c62085d2f318bd7d292e80d0e5d4473",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 73,
+              "prompt_tokens": 653,
+              "total_tokens": 726,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 30,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-e02c1d92-02c7-4d8e-85a9-21efb0310b5d",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-0187-78a0-a00b-fa067e8369f1-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Project Halcyon storage documentation erasure-coding scheme data parity shards per stripe"
+              },
+              "id": "8895324c3",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 653,
+            "output_tokens": 73,
+            "total_tokens": 726,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 30
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 653,
+        "output_tokens": 73,
+        "total_tokens": 726
+      },
+      "latency_ms": 715.4
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:e1ae3d0c11bc453a28316e96e2dd296fc513b69a3734cdf54f247342277c74dd",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 140,
+              "prompt_tokens": 2076,
+              "total_tokens": 2216,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 104,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 2048,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-3802771e-a298-4b99-b064-57b8ef7d5616",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-1658-7a12-a617-2ece32e34682-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon storage design stripe shards redundancy replication"
+              },
+              "id": "6f360f010",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 2076,
+            "output_tokens": 140,
+            "total_tokens": 2216,
+            "input_token_details": {
+              "cache_read": 2048
+            },
+            "output_token_details": {
+              "reasoning": 104
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 2076,
+        "output_tokens": 140,
+        "total_tokens": 2216
+      },
+      "latency_ms": 562.1
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:0dfeeec803017d758238613d375a0fe0b52f968ebbe3fb8a2bb7003479236efb",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nAccording to the knowledge base, Project Halcyon uses **Reed-Solomon erasure coding** for all stored objects, with **10 data shards and 4 parity shards per stripe** (14 shards total).\n\nKey details from the storage design documentation [KB-1]:\n\n- **Scheme:** Reed-Solomon erasure coding (a 10+4 configuration, i.e., k=10 data, m=4 parity)\n- **Shards per stripe:** 10 data + 4 parity = 14 shards\n- **Fault tolerance:** Any 10 of the 14 shards are sufficient to rebuild an object, so a stripe survives the loss of up to 4 shards\n\nI cross-checked with a second query against the knowledge base, and the same document (`halcyon_overview.md`) was the only source describing the storage design — no other documents (retention policies, incident reports) contradict or modify these figures. One caveat: the overview document is the sole source for this information, so there's no independent second document to corroborate the 10+4 configuration, though the internal math is consistent (14 − 10 = 4, matching the stated tolerance of 4 shard losses).",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 337,
+              "prompt_tokens": 3494,
+              "total_tokens": 3831,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 75,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-97edd744-5784-4f7c-bfad-faee24efb784",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-2ae0-77d1-bf7a-018ccd1b9520-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3494,
+            "output_tokens": 337,
+            "total_tokens": 3831,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 75
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3494,
+        "output_tokens": 337,
+        "total_tokens": 3831
+      },
+      "latency_ms": 635.4
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:e5cf2e2ceebe09b9722e9c146e798d8a19be385d0265819270d89a1537c0b618",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\n  \"decision\": \"revise\",\n  \"feedback\": \"The core answer is supported by the cited evidence: Project Halcyon uses Reed-Solomon erasure coding with 10 data shards and 4 parity shards per stripe, for 14 shards total, and a stripe can survive loss of up to 4 shards. However, the draft also claims that a second query was run and that no other documents contradict or modify these figures. That process/coverage claim is not supported by the provided cited evidence. Remove or qualify that claim, or provide evidence for it.\"\n}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 899,
+              "prompt_tokens": 771,
+              "total_tokens": 1670,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 774,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-1da574a9-93f4-466b-92e2-5b8140f47bba",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-2d5e-7162-b0f0-66ac0a984006-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 771,
+            "output_tokens": 899,
+            "total_tokens": 1670,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 774
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 771,
+        "output_tokens": 899,
+        "total_tokens": 1670
+      },
+      "latency_ms": 852.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:685f23eb7d4d1738bee60bd703ae409be05bcaed305f1ce00b3d2759ed0f3092",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 545,
+              "prompt_tokens": 3877,
+              "total_tokens": 4422,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 504,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-b23450f9-bb7b-4ca5-98d9-362ef035b4b8",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-30b4-7cb0-997d-7edd1a3a7e76-0",
+          "tool_calls": [
+            {
+              "name": "query_knowledge_base",
+              "args": {
+                "query": "Halcyon erasure coding configuration different number of shards stripe parity data"
+              },
+              "id": "9ce030fb4",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 3877,
+            "output_tokens": 545,
+            "total_tokens": 4422,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 504
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 3877,
+        "output_tokens": 545,
+        "total_tokens": 4422
+      },
+      "latency_ms": 828.8
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:44af4e0b5d36f5aa552f2c4f452171cc8c16f5319e84ea97e34de883afc31db2",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\nRevised answer, with the coverage claim properly qualified:\n\n**Core answer (supported by cited evidence):** According to the knowledge base, Project Halcyon stores every object with **Reed-Solomon erasure coding**, using **10 data shards and 4 parity shards per stripe** (14 shards total). Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards [KB-1].\n\n**On the cross-check claim (corrected per feedback):** My earlier statement that \"no other documents contradict or modify these figures\" overreached what the evidence supports. To address this, I ran an additional query specifically targeting alternative or conflicting erasure-coding configurations. The search returned the same four documents — `halcyon_overview.md` [KB-9], the two log retention policies [KB-10, KB-11], and the June 2025 incident report [KB-12] — and none of them mention a different shard configuration.\n\n**Limitation:** This is a vector search over the knowledge base, not an exhaustive enumeration of every document in it. So the accurate statement is: *across three separate queries, including one explicitly targeting conflicting configurations, no retrieved document contradicts the 10+4 scheme* — but I cannot guarantee that no unretrieved document in the knowledge base specifies a different configuration. The 10+4 figures rest on a single source document (`halcyon_overview.md`), whose internal math is consistent (14 − 10 = 4, matching the stated tolerance of 4 shard losses).",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 533,
+              "prompt_tokens": 5302,
+              "total_tokens": 5835,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 187,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 3072,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-42be7fa7-1eae-4310-a5a0-36c57929a80e",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-4762-7dc2-8947-b3d3f1f49840-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 5302,
+            "output_tokens": 533,
+            "total_tokens": 5835,
+            "input_token_details": {
+              "cache_read": 3072
+            },
+            "output_token_details": {
+              "reasoning": 187
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 5302,
+        "output_tokens": 533,
+        "total_tokens": 5835
+      },
+      "latency_ms": 794.7
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:b674bad0938b00ee001ec5f6dc8012fb7342b0668cb9417ef58fe4ddb7659f4e",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\n  \"decision\": \"revise\",\n  \"feedback\": \"The core answer is correct and supported by KB-1/KB-9: Project Halcyon uses Reed-Solomon erasure coding with 10 data shards and 4 parity shards per stripe. However, the answer also claims that an additional query returned KB-10 and KB-11 and that those documents contain no conflicting configuration, and that three separate queries were run. Those process and cross-check claims are not supported by the cited evidence provided, which only includes KB-1, KB-9, and KB-12. Revise by removing or explicitly marking those claims as unverified, and base the answer only on the supported KB-1/KB-9 evidence.\"\n}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 1247,
+              "prompt_tokens": 1203,
+              "total_tokens": 2450,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 1086,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-7eac6e5f-a958-4a82-bca5-fb557e541522",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a2599f-4a7e-7ab2-ba6d-ab8b304c2a44-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1203,
+            "output_tokens": 1247,
+            "total_tokens": 2450,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 1086
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1203,
+        "output_tokens": 1247,
+        "total_tokens": 2450
+      },
+      "latency_ms": 1153.0
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Project Halcyon storage documentation erasure-coding scheme data parity shards per stripe"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.760]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.657]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.651]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.614]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.7597864, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.6569821, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.65128183, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.6137001, \"title\": \"\"}]}",
+      "latency_ms": 4609.2
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon storage design stripe shards redundancy replication"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.753]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.656]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.651]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.620]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.75330496, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.65581596, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.65083206, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.6202514, \"title\": \"\"}]}",
+      "latency_ms": 4690.1
+    },
+    {
+      "name": "query_knowledge_base",
+      "args": {
+        "query": "Halcyon erasure coding configuration different number of shards stripe parity data"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.730]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.639]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.635]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.607]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.7300194, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.63948286, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.63486284, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.6069808, \"title\": \"\"}]}",
+      "latency_ms": 4972.0
+    }
+  ]
+}

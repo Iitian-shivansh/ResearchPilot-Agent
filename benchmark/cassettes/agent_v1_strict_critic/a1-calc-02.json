@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "suite": "agent_v1",
+  "case_id": "a1-calc-02",
+  "question": "Use the Python tool to compute the value of 10,000 invested at 5% interest compounded annually for 10 years. Give the result to two decimal places.",
+  "mode": "Deep",
+  "model": "cerebras:qwen-3.8-27b",
+  "recorded_at": "2026-12-09T07:06:47+00:00",
+  "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
+  "llm_calls": [
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:c00573ab72de203aeae069b05b3b3acc4281a830042d8edcda43f1f75baa4db7",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n1. Compute `round(10000 * (1 + 0.05) ** 10, 2)` in Python and return the value.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 721,
+              "prompt_tokens": 150,
+              "total_tokens": 871,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 683,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-64108e0d-9801-48d6-bb55-cb596127abd1",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-4e81-73d1-9ad5-4da37ced60bf-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 150,
+            "output_tokens": 721,
+            "total_tokens": 871,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 683
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 150,
+        "output_tokens": 721,
+        "total_tokens": 871
+      },
+      "latency_ms": 733.0
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:aa274cdf282ee3b71cd2861b659404272900e5f29e886fc7a3f7d80b45abb3eb",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 137,
+              "prompt_tokens": 667,
+              "total_tokens": 804,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 79,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-cf95cd14-1595-4575-894e-96925c2a00a9",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-515f-74b3-b02f-21bdba1c63a6-0",
+          "tool_calls": [
+            {
+              "name": "execute_python",
+              "args": {
+                "code": "result = round(10000 * (1 + 0.05) ** 10, 2)\nprint(result)"
+              },
+              "id": "fc6bc953b",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 667,
+            "output_tokens": 137,
+            "total_tokens": 804,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 79
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 667,
+        "output_tokens": 137,
+        "total_tokens": 804
+      },
+      "latency_ms": 472.5
+    },
+    {
+      "channel": "tools",
+      "fingerprint": "sha256:65a32a68c8ad10fc978e15d411f135d39e8182320bbf3ca0aa427c5e4886f71b",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n**Result: $16,288.95** [CALC-1]\n\nUsing the compound interest formula A = P(1 + r)ᵗ:\n- Principal (P): $10,000\n- Annual rate (r): 5% (0.05)\n- Time (t): 10 years\n\n$10,000 × (1.05)¹⁰ = $10,000 × 1.628894627 ≈ **$16,288.95**\n\nThis means the investment grows by $6,288.95 in interest over the 10-year period.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 170,
+              "prompt_tokens": 844,
+              "total_tokens": 1014,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 13,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-9c943d09-1e9c-4f51-bede-9573639accef",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-53be-7313-8afe-d1970a627d89-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 844,
+            "output_tokens": 170,
+            "total_tokens": 1014,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 13
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 844,
+        "output_tokens": 170,
+        "total_tokens": 1014
+      },
+      "latency_ms": 618.0
+    },
+    {
+      "channel": "plain",
+      "fingerprint": "sha256:f4265f141eaa441c3bd0f2b9c8c29c461e1ec3c55ab61b0a7c300c6594e9d779",
+      "response": {
+        "type": "ai",
+        "data": {
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The cited Python calculation matches the requested computation: 10,000 invested at 5% compounded annually for 10 years, rounded to two decimal places. The tool output is 16288.95, which supports the draft's final result and the stated interest gain of 6,288.95.\"}",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 829,
+              "prompt_tokens": 528,
+              "total_tokens": 1357,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 747,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": 0,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "qwen-3.8-27b",
+            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
+            "id": "chatcmpl-caa7dab8-e5c7-438c-be58-8daae90ef242",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a259a0-5629-79e3-821a-7810f07bc250-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 528,
+            "output_tokens": 829,
+            "total_tokens": 1357,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "reasoning": 747
+            }
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 528,
+        "output_tokens": 829,
+        "total_tokens": 1357
+      },
+      "latency_ms": 1197.3
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "execute_python",
+      "args": {
+        "code": "result = round(10000 * (1 + 0.05) ** 10, 2)\nprint(result)"
+      },
+      "output": "{\"ok\": true, \"tool_name\": \"execute_python\", \"data\": {\"stdout\": \"16288.95\\n\", \"printed\": true}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"CALC-1\", \"source_type\": \"calculation\", \"source_id\": \"execute_python\", \"excerpt\": \"16288.95\\n\", \"score\": null, \"title\": \"\"}]}",
+      "latency_ms": 129.7
+    }
+  ]
+}

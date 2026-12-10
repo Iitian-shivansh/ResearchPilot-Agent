@@ -175,6 +175,22 @@ Adversarial security review of the sandbox implementation.
 | No resource limits on Windows | Python `resource` module not available |
 | No multi-tenant isolation | Single-user application by design |
 
+## MCP server and client
+
+- **Trust domain.** `python -m src.mcp_server` serves the tools over stdio and loads `.env` itself.
+  Over stdio the client spawns the server, so both run in the same trust domain. Serving over HTTP
+  would need authentication, which is not implemented.
+- **Pinning tool definitions.** `src/harness/mcp_client.py` loads a tool only if its definition
+  (name, description, input schema) matches the SHA-256 recorded in `mcp.lock.json`. It refuses:
+  - unpinned tools;
+  - changed definitions;
+  - two servers offering the same tool name (shadowing);
+  - a definition that changes after loading (rug pull). It re-checks before every call, and stops
+    calling that server for the rest of the run.
+- **What pinning does not cover.** It does not check tool *output*: a pinned tool can still return
+  a prompt injection. The injection defenses in `src/harness/defenses.py` cover that. It also does
+  not detect a server that changes its behaviour while keeping its definition.
+
 ## Recommended Future Improvements
 
 For production deployments handling untrusted input:

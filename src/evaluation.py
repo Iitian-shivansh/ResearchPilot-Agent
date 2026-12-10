@@ -11,7 +11,13 @@ from typing import Any, Iterable
 
 from src.contracts import parse_tool_result
 
-EVIDENCE_ID_PATTERN = re.compile(r"(?<!\w)\[[A-Z][A-Z0-9_-]*-\d+\](?!\w)")
+# Evidence IDs are cited in square brackets, [KB-1]. Some models (gpt-oss) write the
+# full-width lenticular brackets they were trained with, 【KB-1】; both are accepted
+# and returned in the canonical [KB-1] form.
+EVIDENCE_ID_PATTERN = re.compile(
+    r"(?<!\w)\[([A-Z][A-Z0-9_-]*-\d+)\](?!\w)"  # [KB-1], not inside a word
+    r"|【([A-Z][A-Z0-9_-]*-\d+)】"  # 【KB-1】, usually written straight after a word
+)
 MARKDOWN_URL_PATTERN = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
 BARE_URL_PATTERN = re.compile(r"(?<![\w\"'=])(https?://[^\s<>\"]+)")
 
@@ -110,7 +116,10 @@ def _has_abstention(answer: str) -> bool:
 def extract_evidence_ids(answer: str) -> tuple[str, ...]:
     """Return unique structured evidence IDs in first-seen order."""
 
-    return tuple(dict.fromkeys(EVIDENCE_ID_PATTERN.findall(answer or "")))
+    return tuple(dict.fromkeys(
+        f"[{ascii_id or lenticular_id}]"
+        for ascii_id, lenticular_id in EVIDENCE_ID_PATTERN.findall(answer or "")
+    ))
 
 
 def available_evidence_ids(messages: Iterable[Any], current_run_only: bool = True) -> tuple[str, ...]:

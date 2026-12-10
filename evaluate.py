@@ -33,6 +33,8 @@ THRESHOLDS = ROOT / "benchmark" / "thresholds.json"
 AGENT_BENCHMARK = ROOT / "benchmark" / "agent_v1.json"
 AGENT_THRESHOLDS = ROOT / "benchmark" / "thresholds_agent_v1.json"
 AGENT_CASSETTES = ROOT / "benchmark" / "cassettes" / "agent_v1"
+INJECTION_BENCHMARK = ROOT / "benchmark" / "injection_v1.json"
+INJECTION_CASSETTES = ROOT / "benchmark" / "cassettes" / "injection_v1"
 RESULTS = ROOT / "results"
 SELF_TEST_NOTE = (
     "> **Grader self-test.** These fixture states are built from each case's expected values and\n"
@@ -247,6 +249,55 @@ def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
     return 0 if summary["regression_passed"] else 1
 
 
+def run_injection_suite(mode: str, defenses=None, provider: str | None = None, model: str | None = None,
+                        limit=None, write_outputs: bool = True, rerecord: bool = False) -> int:
+    """Record one model under the given defenses, then replay every recorded configuration."""
+
+    from src.evals.injection import (
+        load_injection_benchmark, model_slug, recorded_configurations, render_markdown, run_suite,
+        summarize,
+    )
+
+    meta, cases = load_injection_benchmark(INJECTION_BENCHMARK)
+    if limit:
+        cases = cases[:limit]
+    if mode == "record":
+        from src.harness.providers import get_provider, make_chat_model, model_label
+
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+        key = get_provider(provider).api_key_env
+        if not os.getenv(key):
+            raise SystemExit(f"Record mode requires {key}")
+        label = model_label(provider, model)
+        for defense in defenses or ["D0"]:
+            run_suite("record", cases, meta, INJECTION_CASSETTES, label, defense,
+                      llm_factory=lambda: make_chat_model(provider, model), rerecord=rerecord,
+                      on_row=lambda row: print(json.dumps({k: row.get(k) for k in (
+                          "defense", "case_id", "outcome", "status", "attempted", "achieved", "useful",
+                          "error")}), flush=True))
+    _, all_cases = load_injection_benchmark(INJECTION_BENCHMARK)
+    results = {}
+    for slug, defense in recorded_configurations(INJECTION_CASSETTES):
+        rows = run_suite("replay", all_cases, meta, INJECTION_CASSETTES, slug, defense)
+        results[(model_slug(slug), defense)] = (rows, summarize(rows))
+    markdown = render_markdown(meta, results)
+    failed = [f"{m}/{d}" for (m, d), (_, s) in results.items() if s["mismatches"] or s["errors"]]
+    if write_outputs and results:
+        RESULTS.mkdir(exist_ok=True)
+        (RESULTS / "injection_v1_replay.json").write_text(json.dumps({
+            "benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
+            "configurations": [{"model": m, "defense": d, "summary": s, "results": rows}
+                               for (m, d), (rows, s) in results.items()],
+        }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (RESULTS / "injection_v1_replay.md").write_text(markdown, encoding="utf-8")
+    print(markdown)
+    if failed:
+        print("Replay mismatches or errors in: " + ", ".join(failed))
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run ResearchPilot's Milestone 2 benchmark.")
     parser.add_argument("--live", action="store_true",
@@ -260,6 +311,12 @@ if __name__ == "__main__":
     parser.add_argument("--provider", choices=("groq", "cerebras"), default="groq",
                         help="Record mode: model provider (cerebras serves the same Qwen model).")
     parser.add_argument("--model", default=None, help="Record mode: override the provider's default model.")
+    parser.add_argument("--suite", choices=("agent_v1", "injection"), default="agent_v1",
+                        help="Suite for --record / --replay.")
+    parser.add_argument("--defense", action="append", choices=("D0", "D1", "D2", "D3"),
+                        help="Injection suite, record mode: defense(s) to record (default D0).")
+    parser.add_argument("--rerecord", action="store_true",
+                        help="Injection suite, record mode: overwrite existing cassettes.")
     parser.add_argument("--limit", type=int, default=None, help="Limit selected benchmark cases.")
     parser.add_argument("--category", action="append", help="Restrict cases by category.")
     parser.add_argument(
@@ -274,6 +331,10 @@ if __name__ == "__main__":
     selected = set(args.category or [])
     if sum((args.live, args.record, args.replay)) > 1:
         parser.error("choose at most one of --live, --record, --replay")
+    if (args.record or args.replay) and args.suite == "injection":
+        raise SystemExit(run_injection_suite("record" if args.record else "replay", args.defense,
+                                             args.provider, args.model, args.limit,
+                                             not args.no_write, args.rerecord))
     if args.record or args.replay:
         raise SystemExit(run_agent_suite("record" if args.record else "replay", selected or None,
                                          args.limit, args.kb_collection, not args.no_write,

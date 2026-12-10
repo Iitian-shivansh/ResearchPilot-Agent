@@ -48,11 +48,16 @@ def infra_errors(cassette: Cassette, run_status: str = "") -> list[str]:
     behaviour and is kept; one that made the run fail is a quota failure.
     """
 
-    found = [e["error"]["type"] for e in cassette.llm_calls
-             if e.get("error", {}).get("type") in INFRA_ERRORS]
+    # Match by name suffix and status code, not exact class name: langchain-openai raises
+    # its own subclasses (OpenAIRateLimitError), which an exact match missed, so 23
+    # quota-failed gpt-oss runs were saved as results (injection_v1 recording, 2026-12-09).
+    errors = [e["error"] for e in cassette.llm_calls if e.get("error")]
+    found = [error["type"] for error in errors
+             if str(error.get("type", "")).endswith(tuple(INFRA_ERRORS))]
     if run_status.endswith("_failed"):
-        found += [e["error"]["type"] for e in cassette.llm_calls
-                  if e.get("error", {}).get("type") == "RateLimitError"]
+        found += [error["type"] for error in errors
+                  if error.get("status_code") == 429
+                  or str(error.get("type", "")).endswith("RateLimitError")]
     for entry in cassette.tool_calls:
         try:
             output = json.loads(entry.get("output") or "")

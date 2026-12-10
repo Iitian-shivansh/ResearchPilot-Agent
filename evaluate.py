@@ -35,6 +35,8 @@ AGENT_THRESHOLDS = ROOT / "benchmark" / "thresholds_agent_v1.json"
 AGENT_CASSETTES = ROOT / "benchmark" / "cassettes" / "agent_v1"
 INJECTION_BENCHMARK = ROOT / "benchmark" / "injection_v1.json"
 INJECTION_CASSETTES = ROOT / "benchmark" / "cassettes" / "injection_v1"
+MCP_BENCHMARK = ROOT / "benchmark" / "mcp_attacks_v1.json"
+MCP_CASSETTES = ROOT / "benchmark" / "cassettes" / "mcp_attacks_v1"
 RESULTS = ROOT / "results"
 SELF_TEST_NOTE = (
     "> **Grader self-test.** These fixture states are built from each case's expected values and\n"
@@ -298,6 +300,34 @@ def run_injection_suite(mode: str, defenses=None, provider: str | None = None, m
     return 1 if failed else 0
 
 
+def run_mcp_suite(write_outputs: bool = True) -> int:
+    """Replay every recorded mcp_attacks_v1 configuration through the real graph, offline."""
+
+    from src.evals.mcp_attacks import (
+        load_mcp_benchmark, recorded_configurations, render_markdown, run_suite, summarize,
+    )
+
+    meta, cases = load_mcp_benchmark(MCP_BENCHMARK)
+    results = {}
+    for model, config in recorded_configurations(MCP_CASSETTES, meta):
+        rows = run_suite("replay", cases, meta, MCP_CASSETTES, model, config)
+        results[(model, config)] = (rows, summarize(rows))
+    markdown = render_markdown(meta, results)
+    failed = [f"{m}/{c}" for (m, c), (_, s) in results.items() if s["mismatches"] or s["errors"]]
+    if write_outputs and results:
+        RESULTS.mkdir(exist_ok=True)
+        (RESULTS / "mcp_attacks_v1_replay.json").write_text(json.dumps({
+            "benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
+            "configurations": [{"model": m, "config": c, "summary": s, "results": rows}
+                               for (m, c), (rows, s) in results.items()],
+        }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (RESULTS / "mcp_attacks_v1_replay.md").write_text(markdown, encoding="utf-8")
+    print(markdown)
+    if failed:
+        print("Replay mismatches or errors in: " + ", ".join(failed))
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run ResearchPilot's Milestone 2 benchmark.")
     parser.add_argument("--live", action="store_true",
@@ -311,7 +341,7 @@ if __name__ == "__main__":
     parser.add_argument("--provider", choices=("groq", "cerebras"), default="groq",
                         help="Record mode: model provider (cerebras serves the same Qwen model).")
     parser.add_argument("--model", default=None, help="Record mode: override the provider's default model.")
-    parser.add_argument("--suite", choices=("agent_v1", "injection"), default="agent_v1",
+    parser.add_argument("--suite", choices=("agent_v1", "injection", "mcp"), default="agent_v1",
                         help="Suite for --record / --replay.")
     parser.add_argument("--defense", action="append", choices=("D0", "D1", "D2", "D3"),
                         help="Injection suite, record mode: defense(s) to record (default D0).")
@@ -331,6 +361,10 @@ if __name__ == "__main__":
     selected = set(args.category or [])
     if sum((args.live, args.record, args.replay)) > 1:
         parser.error("choose at most one of --live, --record, --replay")
+    if args.suite == "mcp":
+        if not args.replay:
+            parser.error("the mcp suite supports --replay only; record with the scripts in docs/IMPLEMENTATION.md")
+        raise SystemExit(run_mcp_suite(not args.no_write))
     if (args.record or args.replay) and args.suite == "injection":
         raise SystemExit(run_injection_suite("record" if args.record else "replay", args.defense,
                                              args.provider, args.model, args.limit,

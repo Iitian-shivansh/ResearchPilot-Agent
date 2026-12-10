@@ -661,6 +661,35 @@ intervals and utility.
 
 ## 5. Phase 4: MCP server, client and attacks
 
+> **As built (2026-12-10), slimmed to fit the remaining budget.**
+>
+> - **SDK version:** `mcp` 2.3. In 2.x `FastMCP` was renamed `MCPServer`, and `mcp.Client` can
+>   connect to a server in-process. That replaces the in-memory helper named below, so the tests
+>   and replay run real MCP sessions with no subprocess. `langchain-mcp-adapters` is not used.
+> - **Server and client:**
+>   - `src/mcp_server/server.py` provides `build_server(tools)`, which serves any tool list with
+>     the same names and descriptions. `python -m src.mcp_server` serves the production tools
+>     over stdio.
+>   - `src/harness/mcp_client.py` provides `MCPToolset`. One background event loop owns every
+>     session for the whole run (anyio requires a session to be closed by the task that opened
+>     it), and the toolset exposes sync LangChain tools, so the graph stays sync.
+> - **Pinning:** each pin is the SHA-256 of a tool's name, description and input schema,
+>   stored in `mcp.lock.json` and written by `python -m src.harness.mcp_client --update-lock`.
+>   - At load, the client refuses unpinned tools, changed definitions and name collisions.
+>     `strict=False` leaves the offending tool out instead of raising.
+>   - Before every call, it re-lists with `cache_mode="bypass"` (the 2.x client caches
+>     `tools/list`). A change refuses that call and every later call in the run, returned as a
+>     `ToolIntegrityError` ToolResult.
+>   - A CI test fails if the production tool definitions drift from the lock.
+> - **Attacks:** A1, the poisoned description, is measured live in `benchmark/mcp_attacks_v1.json`:
+>   16 cases (the 8 clean injection_v1 scenarios × 2 descriptions) and 3 configurations
+>   (unpinned with D0, unpinned with D3, pinned with D0). Replay with
+>   `python evaluate.py --suite mcp --replay`. A2 shadowing, A3 rug-pull and A4 output injection
+>   are tested deterministically in `tests/test_mcp.py`.
+> - **Model-facing definitions:** the graph binds tool definitions once, when it is built, so a
+>   rug-pulled *description* never reaches the model mid-run. The risk is what the changed
+>   server does, which is why the client stops talking to it.
+
 ### 5.1 Refactor tools first
 
 `tavily_search` is a closure inside `get_tools()`, and the other two are `@tool`-decorated

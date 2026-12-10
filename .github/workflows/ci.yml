@@ -45,6 +45,9 @@ jobs:
       - name: Replayed prompt-injection benchmark (all recorded models and defenses, no network)
         run: python evaluate.py --suite injection --replay
 
+      - name: Replayed MCP tool-poisoning benchmark (in-process MCP servers, no network)
+        run: python evaluate.py --suite mcp --replay
+
       - name: Committed evaluation reports are reproducible
         run: git diff --exit-code -- EVALUATION.md evaluation-results.json results/
 

@@ -42,6 +42,9 @@ jobs:
       - name: Replayed agent runs (real graph on recorded model and tool I/O, no network)
         run: python evaluate.py --replay
 
+      - name: Replayed prompt-injection benchmark (all recorded models and defenses, no network)
+        run: python evaluate.py --suite injection --replay
+
       - name: Committed evaluation reports are reproducible
         run: git diff --exit-code -- EVALUATION.md evaluation-results.json results/
 

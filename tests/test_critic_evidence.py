@@ -185,7 +185,7 @@ class TestCriticSeesWhatTheExecutorSaw(TestCase):
 
 
 class TestCriticPolicy(TestCase):
-    """Policy fixed on 2026-12-09 before re-recording (docs/PLAN.md, Phase 1 findings)."""
+    """Policy fixed on 2026-12-09 before re-recording."""
 
     def test_critic_ignores_process_narration(self):
         prompt = run_graph()

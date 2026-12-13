@@ -435,7 +435,7 @@ def run_code_in_subprocess(
     if config is None:
         config = SandboxConfig()
 
-    start_time = time.monotonic()
+    start_time = time.perf_counter()
 
     # --- Pre-flight checks ---
 
@@ -524,7 +524,7 @@ def run_code_in_subprocess(
                 close_fds=True,
             )
         except subprocess.TimeoutExpired:
-            elapsed_ms = (time.monotonic() - start_time) * 1000
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
             logger.warning(
                 "Code execution timed out after %ds (code_length=%d)",
                 config.max_execution_seconds, len(code),
@@ -539,7 +539,7 @@ def run_code_in_subprocess(
                 execution_time_ms=round(elapsed_ms, 2),
             )
         except OSError as e:
-            elapsed_ms = (time.monotonic() - start_time) * 1000
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
             logger.error("Failed to start sandbox subprocess: %s", e)
             return SandboxResult(
                 success=False,
@@ -561,7 +561,7 @@ def run_code_in_subprocess(
             try:
                 result_data = json.loads(json_part)
             except json.JSONDecodeError:
-                elapsed_ms = (time.monotonic() - start_time) * 1000
+                elapsed_ms = (time.perf_counter() - start_time) * 1000
                 return SandboxResult(
                     success=False,
                     stderr=(
@@ -587,7 +587,7 @@ def run_code_in_subprocess(
 
             elapsed_ms = result_data.get(
                 "execution_time_ms",
-                (time.monotonic() - start_time) * 1000,
+                (time.perf_counter() - start_time) * 1000,
             )
 
             result = SandboxResult(
@@ -600,7 +600,7 @@ def run_code_in_subprocess(
 
         else:
             # Worker crashed before producing a result envelope
-            elapsed_ms = (time.monotonic() - start_time) * 1000
+            elapsed_ms = (time.perf_counter() - start_time) * 1000
             combined_err = raw_stderr or raw_stdout or "Unknown worker error"
             result = SandboxResult(
                 success=False,
@@ -624,7 +624,7 @@ def run_code_in_subprocess(
 
     except Exception as e:
         # Catch-all: should never happen, but don't crash the parent
-        elapsed_ms = (time.monotonic() - start_time) * 1000
+        elapsed_ms = (time.perf_counter() - start_time) * 1000
         logger.error("Unexpected sandbox error: %s", e, exc_info=True)
         return SandboxResult(
             success=False,

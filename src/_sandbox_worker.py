@@ -257,7 +257,7 @@ def main():
     sys.stdout = captured_stdout
     sys.stderr = captured_stderr
 
-    start_time = time.monotonic()
+    start_time = time.perf_counter()
     success = True
     error_type = None
 
@@ -285,7 +285,7 @@ def main():
         error_type = type(e).__name__
         captured_stderr.write(f"{type(e).__name__}: {e}\n")
 
-    elapsed_ms = (time.monotonic() - start_time) * 1000
+    elapsed_ms = (time.perf_counter() - start_time) * 1000
 
     # Restore stdout/stderr for result output
     sys.stdout = old_stdout

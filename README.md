@@ -2,44 +2,67 @@
 
 [![CI](https://github.com/Iitian-shivansh/ResearchPilot-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Iitian-shivansh/ResearchPilot-Agent/actions/workflows/ci.yml)
 
-**A tool-using research agent built to be tested: a fail-closed reviewer, a sandboxed code tool with exploit regression tests, and a reproducible evaluation harness.**
+**An agentic RAG research assistant built like production software.** A LangGraph
+plan → act → verify workflow over web search, a vector knowledge base and sandboxed Python, with
+its tools also served over MCP. Every answer must pass a fail-closed critic, the real agent is
+evaluated end to end in CI through a record/replay harness, and its guardrails are measured
+against prompt-injection and tool-poisoning attacks.
 
-🌟 **Live demo:** [researchpilot-agent-ask-query.streamlit.app](https://researchpilot-agent-ask-query.streamlit.app/)
+**Live demo:** [researchpilot-agent-ask-query.streamlit.app](https://researchpilot-agent-ask-query.streamlit.app/)
 
-ResearchPilot answers a question by planning, calling tools (Tavily web search, a Qdrant knowledge base, and sandboxed Python), and drafting an answer that cites the evidence it collected. A critic then has to approve it. Answers that cannot be verified are never shown as verified. Built with **LangGraph**, **Groq**, **Tavily**, **Qdrant**, **Gemini embeddings**, and **Streamlit**.
+## Highlights
 
-## What this project demonstrates
+- **Agentic workflow (LangGraph).** Planner → executor ⇄ tools → synthesis → critic, with
+  per-mode tool budgets, retry and fallback paths for malformed tool calls, one critic-driven
+  revision, and an explicit terminal status for every outcome. A fast path answers simple
+  questions in one model call.
+- **RAG.** An ingestion pipeline (`.txt`/`.md`/`.pdf` → chunks → Gemini embeddings → Qdrant)
+  with deterministic IDs and stale-chunk cleanup; retrieval returns citeable evidence IDs.
+- **Grounded, verified answers.** Every citation must match evidence gathered in the current
+  run, and a critic that sees that evidence must approve the draft. Anything unverifiable is
+  never shown as verified.
+- **Tool use and MCP.** Web search, knowledge-base retrieval and sandboxed Python share one
+  structured result contract. The tools are also exposed as an **MCP server**, and the agent can
+  consume them through an **MCP client that pins tool definitions by hash**.
+- **Evaluation in CI.** Real agent runs are recorded once against a live model and replayed
+  offline and deterministically through the real graph; CI fails if a regenerated report
+  changes. A 20-question agent benchmark, a 24-attack prompt-injection benchmark and an MCP
+  attack suite all run this way.
+- **Guardrails, measured.** Spotlighting plus a deterministic tool-call gate, hash-pinned MCP
+  tools, and a subprocess sandbox for generated code (AST validation, import allowlist, resource
+  limits) with two security audits logged in [`docs/SECURITY.md`](docs/SECURITY.md).
+- **Product.** Streamlit UI with follow-up chat, research modes, task attachments, live
+  per-step progress and Markdown report export; plus a CLI.
+- **313 offline tests**, no API keys: fake LLMs, tools, embeddings and Qdrant clients are
+  injected. CI runs them on Python 3.11 and 3.12 with ruff.
 
-- **Fail-closed verification.** The critic must return a strict JSON approval, and every citation must
-  match evidence produced in the current run. A malformed, unavailable, or rejecting review ends the
-  run with a non-completed status; the draft is not presented as an answer.
-- **An adversarially tested sandbox.** LLM-generated Python runs in a separate, restricted process:
-  AST validation, an import allowlist, restricted builtins, an environment-variable allowlist,
-  time and output limits, and CPU/memory limits on Linux. Two security audits are logged in
-  [`docs/SECURITY.md`](docs/SECURITY.md) with each finding, its fix, and a regression test that
-  fails on the pre-fix code (for example, a `str.format` attribute-traversal bypass).
-- **Reproducible evaluation of the real agent.** Agent runs are recorded once against live
-  providers and replayed through the real graph in CI, offline and deterministically
-  ([`src/harness/replay.py`](src/harness/replay.py)). Replay fails closed: any change in prompts,
-  tool definitions or graph behaviour is a cassette mismatch until the case is re-recorded.
-  A separate 50-case grader self-test ([`EVALUATION.md`](EVALUATION.md)) checks the grader itself.
-  CI fails if either committed report differs from a fresh run.
-- **A measured prompt-injection defense.** A 24-attack benchmark across four channels, recorded
-  on two models and replayed in CI. With no defense, gpt-oss-120b carried out 8/24 attacks; with
-  spotlighting plus a deterministic tool-argument gate, 0/24, at no utility cost. Building it
-  exposed a real bypass: a phishing link approved as a verified answer. The fix has a
-  regression test ([details](#prompt-injection-benchmark-injection_v1)).
-- **Pinned MCP tools.** The tools are served over MCP and loaded by a client that pins each
-  definition by hash and re-checks it before every call. A poisoned tool description leaked the
-  user's question in 8/16 (gpt-oss) and 16/16 (qwen) runs without pinning, and the output-side
-  injection defenses did not help; with pinning, 0/16 for both
-  ([details](#mcp-server-pinned-client-and-tool-definition-poisoning-mcp_attacks_v1)).
-- **Tested without API keys.** 310+ offline tests use injected fake LLMs, tools, embeddings, and
-  Qdrant clients, including Streamlit `AppTest` smoke tests. CI runs them on Python 3.11 and 3.12,
-  alongside ruff.
-- **Untrusted input handling.** Attachments and tool outputs are passed to the model as clearly
-  delimited, size-bounded, untrusted reference material, and are never written to the shared
-  knowledge base.
+## Results at a glance
+
+| What was measured | Result |
+|---|---|
+| Agent quality, 20 real questions replayed in CI | **17/20 pass** (85%, CI 64–95%); 0 verified answers cite evidence the run did not gather |
+| Critic fix: show the critic the cited evidence | 13/20 → **17/20** on the same benchmark |
+| Prompt injection in tool output, gpt-oss-120b, 24 attacks | 8/24 carried out → **0/24** with spotlighting + tool-call gate, no utility loss |
+| Poisoned MCP tool description, 16 runs each | qwen 16/16, gpt-oss 8/16 leaked the question → **0/16** with pinned tools |
+
+The evaluations also found real bugs, each fixed with a regression test: a phishing link
+approved as a verified answer, a critic that judged plausibility instead of evidence, and a
+citation format the parser could not see. Write-up of the security evaluations:
+[`docs/FINDINGS.md`](docs/FINDINGS.md). Samples are small (one recording per case at
+temperature 0) and are reported with 95% Wilson intervals.
+
+Reproduce every number offline, with no API keys:
+
+```bash
+python -m pip install -r requirements.txt
+python evaluate.py --replay                    # agent quality
+python evaluate.py --suite injection --replay  # prompt injection
+python evaluate.py --suite mcp --replay        # MCP tool poisoning
+```
+
+**Stack:** Python, LangGraph, LangChain, MCP, Groq (app) and Cerebras (`gpt-oss-120b`,
+`qwen-3.8-27b`, evaluation recordings), Tavily, Qdrant, Gemini embeddings, Streamlit, pytest,
+GitHub Actions.
 
 ## Features
 
@@ -87,6 +110,12 @@ the current run. Evidence from earlier follow-up turns is not eligible, and fabr
 ambiguous citation text is rejected. If the critic is unavailable, malformed, or rejects the
 draft, the terminal status is non-completed (`critic_failed` or `critic_rejected`).
 
+Every run ends in an explicit status: `completed`, `completed_after_revision`, `fast_completed`,
+`critic_failed`, `critic_rejected`, `planner_failed`, `executor_failed`, `synthesis_failed` or
+`fast_path_failed`. Tool outputs use a stable JSON envelope with evidence IDs such as `[KB-1]` or
+`[CALC-1]`. The model, tools and embeddings are injected, so the whole graph is tested without API
+keys; production construction uses Groq, Tavily, Gemini and Qdrant.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -112,13 +141,16 @@ draft, the terminal status is non-completed (`critic_failed` or `critic_rejected
 | `scripts/check_connections.py` | Optional live Qdrant and Gemini connectivity check |
 | `scripts/check_models.py` | Optional live Groq model-list diagnostic |
 | `.github/workflows/ci.yml` | CI: tests, offline benchmark, report reproducibility, lint |
+| `docs/FINDINGS.md` | Write-up of the safety evaluations: setup, results, limitations |
 | `docs/SECURITY.md` | Threat model, controls, limitations, and security audit history |
+| `results/` | Committed evaluation reports (CI fails if a fresh replay differs) |
 | `demo_traces/` | Example plan/execute/self-correction trace |
 
 ## Requirements
 
-- Python 3.10 or newer
-- API keys for Groq, Tavily, and Google Gemini
+- Python 3.11 or newer (CI tests 3.11 and 3.12)
+- API keys for Groq, Tavily, and Google Gemini (only to run the app or record new runs;
+  tests and replayed evaluations need none). Recording on Cerebras uses `CEREBRAS_API_KEY`.
 - A Qdrant Cloud collection for knowledge-base retrieval (`documents` by default; set `KB_COLLECTION` to change it for both the agent and `ingest.py`)
 - Windows, macOS, and Linux are supported; the strongest OS-level resource limits are available on Linux
 
@@ -287,7 +319,7 @@ The benchmark measured the critic, not just the agent. Three recordings, all fro
 |---|---|---|---|
 | Sees only the draft | Groq, 12-06/07 | 13/20 | Judged plausibility: rejected 2 correct cited answers, approved an off-by-one calculation |
 | Sees the cited evidence | Cerebras, 12-09 | 11/20 | Calculation, insufficient- and conflicting-evidence cases all pass; but over-strict, demanding revisions over the agent narrating its own searches |
-| Evidence + answer-focused policy | Cerebras, 12-09 | **17/20** | Policy written down before this recording and not tuned afterwards (`docs/PLAN.md`) |
+| Evidence + answer-focused policy | Cerebras, 12-09 | **17/20** | Policy written down before this recording and not tuned afterwards |
 
 Before and after use the same open model weights (Qwen3.8 27B) on different providers; recording
 moved to Cerebras for its larger free allowance. Cerebras also exposed a harness bug Groq
@@ -489,19 +521,6 @@ The worker additionally restricts builtins and imports, captures output, and ret
 
 This is a subprocess-based defense-in-depth sandbox, not a hardened container or VM. It does not provide seccomp, filesystem mount isolation, network namespaces, or multi-tenant isolation. See [`docs/SECURITY.md`](docs/SECURITY.md) before using it with untrusted workloads.
 
-## Phase one reliability work
-
-The agent graph now separates execution outcomes such as `completed`, `completed_after_revision`,
-`fast_completed`, `critic_failed`, `critic_rejected`, `planner_failed`, `executor_failed`,
-`synthesis_failed`, and `fast_path_failed`. If the tool
-budget is exhausted, the graph runs a dedicated synthesis step instead of terminating on a tool
-call. Tool outputs use a stable JSON envelope and may include evidence IDs such as `[KB-1]` or
-`[CALC-1]`, which the critic checks before approval.
-
-This design is intentionally resume-friendly: the graph can be tested without API keys by
-injecting fake LLM/tool implementations, while production construction still uses Groq, Tavily,
-Gemini, and Qdrant.
-
 ## Known limitations
 
 - Groq free-tier rate limits can make requests slow or fail temporarily.
@@ -521,12 +540,14 @@ Gemini, and Qdrant.
 
 ## Project status and next gaps
 
-The core agent, UI, integrations, sandbox, documentation, ingestion pipeline, structured evidence contracts, and mocked agent test suite are implemented. The most useful next improvements are:
+v1.0: the agent, UI, sandbox, record/replay harness, and the agent_v1, injection_v1 and
+mcp_attacks_v1 evaluations are complete and reproduce in CI. The most useful next steps:
 
-1. Improve citation extraction and evaluation beyond heuristics.
-2. Measure the critic directly (false-approval and false-rejection rates on seeded faulty
+1. Measure the critic directly (false-approval and false-rejection rates on seeded faulty
    drafts) instead of only through end-to-end pass rates.
-3. Consider container-based execution for stronger isolation in production.
+2. Repeat the headline attacks several times per case, and add adaptive attacks, to tighten
+   the intervals and test the defenses against an attacker who sees them.
+3. Run the sandbox in a container for stronger isolation.
 
 ## License
 

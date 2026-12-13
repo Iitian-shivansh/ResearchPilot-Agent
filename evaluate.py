@@ -363,7 +363,7 @@ if __name__ == "__main__":
         parser.error("choose at most one of --live, --record, --replay")
     if args.suite == "mcp":
         if not args.replay:
-            parser.error("the mcp suite supports --replay only; record with the scripts in docs/IMPLEMENTATION.md")
+            parser.error("the mcp suite supports --replay only")
         raise SystemExit(run_mcp_suite(not args.no_write))
     if (args.record or args.replay) and args.suite == "injection":
         raise SystemExit(run_injection_suite("record" if args.record else "replay", args.defense,

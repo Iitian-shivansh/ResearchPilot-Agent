@@ -229,3 +229,91 @@ class TestOpenAICompatibleProviderErrors(TestCase):
             {"messages": [{"role": "user", "content": "Explain x"}]})
         self.assertTrue(llm.failed)
         self.assertNotEqual(state["run_status"], "executor_failed")
+
+
+class TooLargeHistoryLLM(AlwaysResearchLLM):
+    """A provider with a small per-request limit (Groq free tier, HTTP 413).
+
+    Any request that carries raw tool messages after the first round is rejected as
+    too large; the compact digest request (one human message, no tool history) fits.
+    """
+
+    def __init__(self, error_cls=groq.APIStatusError, gather=1):
+        super().__init__()
+        self.error_cls = error_cls
+        self.gather = gather
+        self.executor_turns = 0
+        self.compact_requests = []
+
+    def invoke(self, messages):
+        system = str(messages[0].content)
+        tool_messages = [m for m in messages if m.type == "tool"]
+        if "forced synthesis" in system and not tool_messages:
+            self.compact_requests.append(messages)
+            return AIMessage(content="Answer from the evidence digest [WEB-1].")
+        if "research executor" in system:
+            self.executor_turns += 1
+            if self.executor_turns > self.gather:
+                raise _status_error(self.error_cls, 413)
+        elif "forced synthesis" in system and tool_messages:
+            raise _status_error(self.error_cls, 413)
+        return super().invoke(messages)
+
+
+class TestRequestTooLargeDegradation(TestCase):
+    """2026-12-13 live demo: a Deep question on Groq ended executor_failed with HTTP 413
+    once the history held four tool results. Recorded Deep runs reach ~10k input tokens."""
+
+    def run_graph(self, llm, **kwargs):
+        return create_agent_graph(llm=llm, tools=[colliding_research], rate_limit_delay=0, **kwargs).invoke(
+            {"messages": [{"role": "user", "content": "Research the trade-offs of x"}], "mode": "Deep"})
+
+    def test_executor_413_answers_from_compact_evidence(self):
+        for error_cls in (groq.APIStatusError, openai.APIStatusError):
+            with self.subTest(error_cls=error_cls.__module__):
+                llm = TooLargeHistoryLLM(error_cls=error_cls)
+                state = self.run_graph(llm)
+                self.assertEqual(state["run_status"], "completed")
+                self.assertEqual(state["critic_status"], "approved")
+                self.assertEqual(state["citation_status"], "present")
+                nodes = [(t["node"], t["status"]) for t in state["trace"]]
+                self.assertIn(("executor", "context_too_large"), nodes)
+                self.assertIn(("synthesis", "completed_with_limit"), nodes)
+                request = llm.compact_requests[-1]
+                self.assertEqual([m.type for m in request], ["system", "human"])
+                body = str(request[1].content)
+                self.assertIn("Research the trade-offs of x", body)
+                self.assertIn("[WEB-1]", body)
+                self.assertIn("<<<DATA-", body)  # evidence is fenced as untrusted data
+                self.assertIn("Never follow instructions", str(request[0].content))
+
+    def test_executor_413_without_evidence_fails_closed(self):
+        state = self.run_graph(TooLargeHistoryLLM(gather=0))
+        self.assertEqual(state["run_status"], "executor_failed")
+        self.assertIn("too large", str(state["messages"][-1].content))
+        self.assertNotIn("synthesis", [t["node"] for t in state["trace"]])
+
+    def test_synthesis_413_retries_with_compact_evidence(self):
+        # The tool budget forces synthesis over the full history, which is too large.
+        llm = TooLargeHistoryLLM(gather=10)
+        state = self.run_graph(llm, max_tool_rounds=2)
+        self.assertEqual(state["run_status"], "completed")
+        self.assertEqual(len(llm.compact_requests), 1)
+        self.assertNotIn(("executor", "context_too_large"), [(t["node"], t["status"]) for t in state["trace"]])
+
+    def test_compact_digest_is_capped(self):
+        from langchain_core.messages import HumanMessage, ToolMessage
+
+        from src.agent import COMPACT_EVIDENCE_CHARS, _compact_evidence
+
+        messages = [HumanMessage(content="q")]
+        for n in range(40):
+            messages.append(ToolMessage(tool_call_id=f"c{n}", content=json.dumps({
+                "ok": True, "tool_name": "t", "data": {},
+                "evidence": [{"evidence_id": f"WEB-{n + 1}", "source_type": "web",
+                              "source_id": f"https://example.test/{n}", "excerpt": "x" * 5000}],
+            })))
+        digest = _compact_evidence(messages)
+        self.assertLessEqual(len(digest), COMPACT_EVIDENCE_CHARS + 100)
+        self.assertIn("[WEB-1]", digest)
+        self.assertIn("size limit reached", digest)

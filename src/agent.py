@@ -33,6 +33,12 @@ MAX_TOOL_ERRORS = 2
 # the critic call's size.
 CRITIC_EXCERPT_CHARS = 1500
 CRITIC_EVIDENCE_CHARS = 6000
+# Evidence digest used when the full history is too large for the provider (HTTP
+# 413; Groq's free tier caps one request at its per-minute token limit, and a Deep
+# run's history reaches ~10k tokens). The total (~2k tokens) keeps the retry small.
+COMPACT_EXCERPT_CHARS = 700
+COMPACT_EVIDENCE_CHARS = 8000
+COMPACT_CONTEXT_CHARS = 3000
 RATE_LIMIT_RETRY_DELAY = 5
 FAST_QUERY_MAX_CHARS = 120
 FAST_QUERY_MARKERS = (
@@ -172,6 +178,32 @@ def _critic_evidence(messages: list[AnyMessage], draft: str) -> str:
     return "\n\n".join(entries)
 
 
+def _compact_evidence(messages: list[AnyMessage]) -> str:
+    """Every piece of current-run evidence, with capped excerpts, in gathering order.
+
+    Used instead of the full history when the provider rejects a request as too
+    large. Evidence IDs are kept, so the answer stays citeable and the critic and
+    citation checks apply unchanged.
+    """
+
+    entries: list[str] = []
+    used = 0
+    for message in _current_run_messages(messages):
+        if message.type != "tool":
+            continue
+        result = parse_tool_result(str(message.content))
+        if not (result and result.ok):
+            continue
+        for item in result.evidence:
+            entry = f"[{item.evidence_id}] {item.source_type} | {item.source_id}\n{item.excerpt[:COMPACT_EXCERPT_CHARS]}"
+            if used + len(entry) > COMPACT_EVIDENCE_CHARS:
+                entries.append("(further evidence omitted: size limit reached)")
+                return "\n\n".join(entries)
+            entries.append(entry)
+            used += len(entry)
+    return "\n\n".join(entries)
+
+
 def _without_unanswered_tool_calls(messages: list[AnyMessage]) -> list[AnyMessage]:
     """Model-facing history without tool calls that were never executed.
 
@@ -278,6 +310,10 @@ def _is_rate_limit(error: Exception) -> bool:
         return True
     text = str(error).lower()
     return "429" in text or "rate limit" in text or "too many requests" in text
+
+
+def _is_too_large(error: Exception) -> bool:
+    return _status_code(error) == 413
 
 
 def describe_api_error(error: Exception) -> str:
@@ -517,6 +553,17 @@ def create_agent_graph(
         try:
             response = llm_with_tools.invoke([sys_msg] + llm_messages)
         except Exception as error:
+            if _is_too_large(error) and _has_current_run_evidence(state["messages"]):
+                # The history outgrew the provider's per-request limit. Answer from a
+                # compact digest of the evidence through the synthesis step (still
+                # critic- and citation-checked). With no evidence this fails closed below.
+                return {
+                    "run_status": "context_too_large",
+                    "messages": normalized_tools,
+                    "evidence_registry": evidence_registry,
+                    "evidence_bindings": evidence_bindings,
+                    "trace": [_trace("executor", "context_too_large")],
+                }
             if _is_bad_request(error):
                 retry_msg = HumanMessage(
                     content=(
@@ -578,8 +625,28 @@ def create_agent_graph(
                 + (f" {SPOTLIGHT_RULE}" if spotlight else "")
             )
         )
+        def compact_request() -> list[AnyMessage]:
+            # Question plus a capped evidence digest instead of the full history,
+            # always fenced as data: it is the same untrusted tool text.
+            context = (state.get("context") or "")[:COMPACT_CONTEXT_CHARS]
+            parts = [f"Question:\n{_latest_user_query(state['messages'])}"]
+            if context:
+                parts.append(f"Temporary task context (excerpt):\n{_fence_untrusted(context)}")
+            parts.append(f"Evidence gathered (cite these IDs):\n{_fence_untrusted(_compact_evidence(state['messages']))}")
+            return [SystemMessage(content=f"{prompt.content} {SPOTLIGHT_RULE}"), HumanMessage(content="\n\n".join(parts))]
+
         try:
-            response = llm.invoke([prompt] + model_view(_without_unanswered_tool_calls(state["messages"])))
+            if state.get("run_status") == "context_too_large":
+                response = llm.invoke(compact_request())
+            else:
+                try:
+                    response = llm.invoke(
+                        [prompt] + model_view(_without_unanswered_tool_calls(state["messages"]))
+                    )
+                except Exception as error:
+                    if not (_is_too_large(error) and _has_current_run_evidence(state["messages"])):
+                        raise
+                    response = llm.invoke(compact_request())
         except Exception as error:
             return {
                 "run_status": "synthesis_failed",
@@ -599,7 +666,7 @@ def create_agent_graph(
         effective_max_rounds = max_tool_rounds or get_mode(state.get("mode")).max_tool_rounds
         if state.get("run_status") == "executor_failed":
             return END
-        if state.get("run_status") == "tool_call_malformed":
+        if state.get("run_status") in {"tool_call_malformed", "context_too_large"}:
             return "synthesis"
         last_message = state["messages"][-1]
         if not last_message.tool_calls:

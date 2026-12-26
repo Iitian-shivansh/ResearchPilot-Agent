@@ -48,6 +48,12 @@ class TestReport(TestCase):
         self.assertIn("**planner**", report)
         self.assertNotIn(DIRECT_REPLY_NOTE, report)
 
+    def test_report_lists_sources_after_the_answer(self):
+        report = build_markdown_report("Q", "A [WEB-1].", "Deep", sources=["**WEB-1** [T](https://a.example)"])
+        self.assertIn("## Sources\n\n- **WEB-1** [T](https://a.example)\n", report)
+        self.assertLess(report.index("## Answer"), report.index("## Sources"))
+        self.assertNotIn("## Sources", build_markdown_report("Q", "A", "Deep"))
+
     def test_report_marks_a_direct_reply_as_unverified(self):
         report = build_markdown_report("Hi", "Hello!", "Deep", note=DIRECT_REPLY_NOTE)
         self.assertIn(f"> {DIRECT_REPLY_NOTE}", report)

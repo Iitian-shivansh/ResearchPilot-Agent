@@ -9,6 +9,7 @@ from src.harness.defenses import BLOCKED_ERROR_TYPE
 from src.modes import MODES
 from src.production import build_run_graph, load_components
 from src.report import DIRECT_REPLY_NOTE, build_markdown_report
+from src.sources import cited_sources
 
 load_dotenv()
 
@@ -30,6 +31,9 @@ for turn in st.session_state.conversation:
         st.markdown(turn["content"])
         if turn.get("note"):
             st.caption(turn["note"])
+        if turn.get("sources"):
+            with st.expander(f"Sources ({len(turn['sources'])})"):
+                st.markdown("\n".join(f"- {source}" for source in turn["sources"]))
 
 submission = st.chat_input(
     "Ask a research question or follow up...",
@@ -99,6 +103,7 @@ if submission:
     trace = []
     final_answer = ""
     failure_detail = ""
+    evidence_registry = {}
     run_status = "running"
     critic_status = "pending"
     with st.chat_message("assistant"):
@@ -117,6 +122,7 @@ if submission:
                     run_status = update.get("run_status", run_status)
                     critic_status = update.get("critic_status", critic_status)
                     trace.extend(update.get("trace", []))
+                    evidence_registry = update.get("evidence_registry") or evidence_registry
                     status.write(f"{node_name}: {run_status}")
 
                     if str(update.get("run_status", "")).endswith("_failed"):
@@ -150,8 +156,12 @@ if submission:
                 f"{_failure_reason(critic_status, failure_detail)}"
             )
 
+    sources = cited_sources(final_answer, evidence_registry)
     if final_answer:
-        st.session_state.conversation.append({"role": "assistant", "content": final_answer, "note": note})
+        # Sources are kept out of "content", which is sent back to the model on the next turn.
+        st.session_state.conversation.append(
+            {"role": "assistant", "content": final_answer, "note": note, "sources": sources}
+        )
     # Persist the outcome: st.rerun() below discards anything rendered during this run,
     # so the error must be re-rendered from session state or the user never sees it.
     st.session_state.last_result = {
@@ -159,6 +169,7 @@ if submission:
         "answer": final_answer,
         "error": error_message,
         "note": note,
+        "sources": sources,
         "mode": mode,
         "trace": trace,
         "attachments": [item.name for item in attachments],
@@ -176,6 +187,7 @@ if st.session_state.last_result:
         result["trace"],
         result["attachments"],
         note=result.get("note", ""),
+        sources=result.get("sources", ()),
     )
     st.download_button(
         "Download Markdown report",

@@ -23,12 +23,15 @@ These controls prevent dangerous code from reaching the Python interpreter:
 
 | Control | Mechanism | Strength |
 |---------|-----------|----------|
-| **AST validation** | Parse code as AST; reject dunder attributes, dangerous names, non-whitelisted imports | **Strong** — cannot be bypassed by string tricks |
+| **AST validation** | Parse code as AST; reject dunder, private (`_x`) and frame/code attributes, dangerous names, non-whitelisted imports | **Moderate** — sees syntax only, so it misses attributes named by strings inside library code; escapes were found in 2026-09, 2026-11 and 2026-12 |
 | **String blocklist** | Pattern matching against known dangerous strings | **Moderate** — defense-in-depth; evadable by encoding |
 | **Restricted builtins** | Limited `__builtins__` dict (no `getattr`, `setattr`, `hasattr`, `type`) | **Moderate** — enforced at runtime in worker |
-| **Import allowlist** | `_controlled_import` only allows whitelisted modules | **Strong** — runtime enforcement at import machinery level |
+| **Import allowlist** | `_controlled_import` only allows whitelisted modules and three named submodules | **Moderate** — runtime enforcement at import machinery level |
+| **Proxy modules** | User code receives a proxy holding only a module's public, non-module names, never the real module | **Moderate** — hides `random._os`, `statistics.sys`; the exposed functions are still real Python objects |
 
-**AST validation is the primary source-level restriction.** It operates on the parsed syntax tree, not raw text, and cannot be bypassed by string concatenation, encoding tricks, comment injection, or variable naming. The regex blocklist is retained as defense-in-depth only.
+**AST validation is the primary source-level restriction.** It operates on the parsed syntax tree, not raw text, so string concatenation, comments and variable naming do not hide an attribute access from it. It cannot see attribute access performed by library code on the user's behalf (see the 2026-12-26 audit), which is why the proxy modules remove such helpers. The regex blocklist is retained as defense-in-depth only.
+
+**These are language-level filters, not a security boundary.** Python was not designed to confine code in-process, and an undiscovered escape should be assumed possible. An escape runs with the permissions of the user running the app.
 
 ### Tier 2: Process-Level Controls (execution isolation)
 
@@ -78,9 +81,9 @@ The following are **NOT** provided by this implementation:
 
 2. **OS-level system call filtering**: There is no seccomp, AppArmor, or SELinux profile restricting syscalls.
 
-3. **Network namespace isolation**: There is no network namespace or firewall. Network access is blocked by AST validation and import restrictions, not by the OS.
+3. **Network namespace isolation**: There is no network namespace or firewall. Network access is blocked by AST validation, import restrictions and proxy modules, not by the OS.
 
-4. **Filesystem mount isolation**: The subprocess can see the entire filesystem accessible to the running user. Protection relies on AST validation blocking `open()` and filesystem modules.
+4. **Filesystem mount isolation**: The subprocess can see the entire filesystem accessible to the running user. Protection relies on AST validation and proxy modules keeping `open()` and filesystem modules out of reach.
 
 5. **Memory/CPU limits on Windows**: On Windows, there are no resource limits beyond the wall-clock timeout. A subprocess could allocate excessive memory before timeout fires.
 
@@ -135,6 +138,24 @@ Additional OS-level limits (Linux only, set in worker):
 | Core dumps | Disabled | `resource.RLIMIT_CORE` |
 
 ## Security Audit Log
+
+### Audit: 2026-12-26
+
+Every finding below was reproduced with a harmless probe before the fix and is covered by a
+regression test in `tests/test_sandbox_regressions.py`. Findings 1–5 reached the real `os` or `sys`
+module, or a namespace holding them, which allows file, process and network access.
+
+| # | Finding | Severity | Status |
+|---|---------|----------|--------|
+| 1 | Allowlisted modules expose the modules they import: `random._os`, `collections._sys`, `statistics.sys`, `json.codecs`, also through `from statistics import sys` | Critical | **Fixed**: imports return proxy modules without module-valued or private names; the AST check rejects `_`-prefixed attributes (except namedtuple's `_asdict`, `_replace`, `_make`, `_fields`, `_field_defaults`) |
+| 2 | Generator frames: `gi_frame.f_back...f_globals` reached the worker's own globals | Critical | **Fixed**: frame, traceback and code attributes rejected |
+| 3 | `functools.update_wrapper(..., updated=("__globals__",))`, also through `wraps(f).func`, merged a stdlib function's globals into user code; the attribute name is a string, so the AST check did not see it | Critical | **Fixed**: replaced with versions that accept only the wrapper and wrapped function |
+| 4 | `functools.singledispatch(...).register` evaluates string annotations, which the AST check does not parse | Critical | **Fixed**: `singledispatch` and `singledispatchmethod` removed |
+| 5 | Class patterns (`case Iterator(gi_frame=f)`) read attributes without an `ast.Attribute` node | Critical | **Fixed**: the same attribute rules apply to class patterns and to `from x import name` |
+| 6 | `case str(format=f)` captured the format method, bypassing the 2026-11-18 format-string fix | Low-Medium | **Fixed**: format methods may not be captured in a pattern |
+
+Compatibility: `functools.singledispatch`, other submodules (`json.tool`, `json.scanner`) and
+undocumented module names outside `__all__` (such as `random.TWOPI`) are no longer available.
 
 ### Audit: 2026-11-18
 
@@ -205,7 +226,7 @@ For production deployments handling untrusted input:
 
 ```bash
 # Run all security tests
-python -m pytest tests/test_sandbox.py -v
+python -m pytest tests/test_sandbox.py tests/test_sandbox_regressions.py -v
 
 # Run a specific test category
 python -m pytest tests/test_sandbox.py::TestASTValidator -v

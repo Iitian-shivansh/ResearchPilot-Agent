@@ -14,7 +14,7 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from src.agent import create_agent_graph
 from src.modes import MODES
 
-VERIFIED_STATUSES = {"completed", "completed_after_revision", "fast_completed"}
+VERIFIED_STATUSES = {"completed", "completed_after_revision"}
 
 
 def print_message_trace(event) -> None:

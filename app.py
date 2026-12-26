@@ -6,7 +6,7 @@ from src.agent import create_agent_graph
 from src.agent import is_fast_query
 from src.attachments import attachment_context, load_task_attachments
 from src.modes import MODES
-from src.report import build_markdown_report
+from src.report import DIRECT_REPLY_NOTE, build_markdown_report
 
 load_dotenv()
 
@@ -26,6 +26,8 @@ with st.sidebar:
 for turn in st.session_state.conversation:
     with st.chat_message(turn["role"]):
         st.markdown(turn["content"])
+        if turn.get("note"):
+            st.caption(turn["note"])
 
 submission = st.chat_input(
     "Ask a research question or follow up...",
@@ -34,7 +36,9 @@ submission = st.chat_input(
 )
 
 
-VERIFIED_STATUSES = {"completed", "completed_after_revision", "fast_completed"}
+VERIFIED_STATUSES = {"completed", "completed_after_revision"}
+# Small talk answered without research: shown, but labelled as unverified.
+DIRECT_REPLY_STATUS = "fast_completed"
 CRITIC_FAILURE_REASONS = {
     "unavailable": "Automated review was unavailable or returned an invalid decision.",
     "rejected": "The reviewer rejected the draft because it could not be verified.",
@@ -130,7 +134,8 @@ if submission:
             st.stop()
 
         error_message = ""
-        if run_status not in VERIFIED_STATUSES or not final_answer:
+        note = DIRECT_REPLY_NOTE if run_status == DIRECT_REPLY_STATUS else ""
+        if run_status not in VERIFIED_STATUSES | {DIRECT_REPLY_STATUS} or not final_answer:
             final_answer = ""
             error_message = (
                 f"Research ended without a verified answer (`{run_status}`). "
@@ -138,13 +143,14 @@ if submission:
             )
 
     if final_answer:
-        st.session_state.conversation.append({"role": "assistant", "content": final_answer})
+        st.session_state.conversation.append({"role": "assistant", "content": final_answer, "note": note})
     # Persist the outcome: st.rerun() below discards anything rendered during this run,
     # so the error must be re-rendered from session state or the user never sees it.
     st.session_state.last_result = {
         "query": query,
         "answer": final_answer,
         "error": error_message,
+        "note": note,
         "mode": mode,
         "trace": trace,
         "attachments": [item.name for item in attachments],
@@ -161,6 +167,7 @@ if st.session_state.last_result:
         result["mode"],
         result["trace"],
         result["attachments"],
+        note=result.get("note", ""),
     )
     st.download_button(
         "Download Markdown report",

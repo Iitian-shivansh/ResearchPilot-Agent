@@ -241,6 +241,21 @@ _DANGEROUS_NAMES = frozenset([
 _DANGEROUS_ATTRS = frozenset([
     "load_module", "find_module", "find_spec", "module_from_spec",
     "get_data", "vformat", "get_field",
+    # Frame, traceback and code objects lead from a generator or exception to the
+    # worker's own globals (gi_frame.f_back.f_globals) without any underscore.
+    "gi_frame", "gi_code", "gi_yieldfrom",
+    "cr_frame", "cr_code", "cr_await", "cr_origin",
+    "ag_frame", "ag_code", "ag_await",
+    "f_back", "f_builtins", "f_code", "f_generator", "f_globals", "f_locals", "f_trace",
+    "tb_frame", "tb_next", "with_traceback",
+    "co_code", "co_consts", "co_names",
+    "mro",
+])
+
+# Attributes starting with an underscore are rejected, except namedtuple's public API,
+# which is underscored only to avoid clashing with field names.
+_ALLOWED_UNDERSCORE_ATTRS = frozenset([
+    "_asdict", "_replace", "_make", "_fields", "_field_defaults",
 ])
 
 # str.format / str.format_map resolve "{0.attr}" and "{0[key]}" fields with
@@ -248,6 +263,19 @@ _DANGEROUS_ATTRS = frozenset([
 # format string is built at runtime (e.g. "{0._" + "_class_" + "_}").
 _FORMAT_METHODS = frozenset(["format", "format_map"])
 MAX_LITERAL_ALLOCATION = 100_000_000
+
+
+def _attribute_error(attr: str, node: ast.AST) -> Optional[str]:
+    """Return why reading ``attr`` is not allowed, or None. Used for every syntax that reads one."""
+
+    line = getattr(node, "lineno", "?")
+    if attr.startswith("__"):
+        return f"Access to dunder attribute '{attr}' is not allowed in the sandbox (line {line})"
+    if attr.startswith("_") and attr not in _ALLOWED_UNDERSCORE_ATTRS:
+        return f"Access to private attribute '{attr}' is not allowed in the sandbox (line {line})"
+    if attr in _DANGEROUS_ATTRS:
+        return f"Access to '{attr}' is not allowed in the sandbox (line {line})"
+    return None
 
 
 def _numeric_literal(node: ast.AST) -> int | None:
@@ -279,10 +307,12 @@ def _validate_ast(code: str) -> Optional[str]:
     if the code passes validation.
 
     Checks performed:
-        1. Dunder attribute access (e.g., obj.__class__, obj.__globals__)
+        1. Dunder and private attribute access (e.g., obj.__class__, random._os)
         2. Dangerous bare names (e.g., exec, eval, getattr, type)
-        3. Dangerous non-dunder attributes (e.g., load_module)
+        3. Dangerous public attributes (e.g., load_module, gi_frame, f_globals)
         4. Import of non-whitelisted modules
+    Checks 1 and 3 also apply to "from x import name" and to class patterns
+    ("case C(attr=x)"), which read attributes without an ast.Attribute node.
     """
     try:
         tree = ast.parse(code)
@@ -302,18 +332,23 @@ def _validate_ast(code: str) -> Optional[str]:
             if isinstance(literal, ast.Constant) and isinstance(literal.value, (str, bytes, tuple, list)):
                 if multiplier is not None and len(literal.value) * multiplier > MAX_LITERAL_ALLOCATION:
                     return "Literal allocation exceeds the sandbox limit"
-        # 1. Reject dunder attribute access
+        # 1. Reject dunder, private and dangerous attribute access
+        read_attrs: list[str] = []
         if isinstance(node, ast.Attribute):
-            if node.attr.startswith("__"):
-                return (
-                    f"Access to dunder attribute '{node.attr}' is not allowed "
-                    f"in the sandbox (line {getattr(node, 'lineno', '?')})"
-                )
-            if node.attr in _DANGEROUS_ATTRS:
-                return (
-                    f"Access to '{node.attr}' is not allowed "
-                    f"in the sandbox (line {getattr(node, 'lineno', '?')})"
-                )
+            read_attrs = [node.attr]
+        elif isinstance(node, ast.MatchClass):
+            read_attrs = node.kwd_attrs
+            # "case str(format=f)" binds the method itself, out of reach of the check below.
+            if _FORMAT_METHODS.intersection(read_attrs):
+                return f"Format methods may not be captured in a pattern (line {getattr(node, 'lineno', '?')})"
+        elif isinstance(node, ast.ImportFrom):
+            read_attrs = [alias.name for alias in node.names]
+        for attr in read_attrs:
+            attribute_error = _attribute_error(attr, node)
+            if attribute_error:
+                return attribute_error
+
+        if isinstance(node, ast.Attribute):
             if node.attr in _FORMAT_METHODS:
                 receiver = node.value
                 is_literal = isinstance(receiver, ast.Constant) and isinstance(receiver.value, str)

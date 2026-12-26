@@ -10,7 +10,8 @@ namespace, captures stdout/stderr, and outputs a JSON result envelope.
 Security measures applied in this worker process:
     - Environment variables containing secrets are cleared (defense-in-depth)
     - __builtins__ is restricted to a safe subset
-    - Only whitelisted modules can be imported
+    - Only whitelisted modules can be imported, and only as proxies that expose
+      their public names (never the os/sys modules they use internally)
     - OS-level resource limits are applied where supported (Linux)
     - No dangerous builtins (getattr, setattr, hasattr, type) are available
 
@@ -27,6 +28,7 @@ import io
 import json
 import os
 import time
+import types
 
 
 # ---------------------------------------------------------------------------
@@ -69,21 +71,89 @@ _ALLOWED_MODULES = frozenset([
     "decimal", "fractions", "random", "datetime",
 ])
 
+# Submodules user code may import. Anything else (json.tool, json.scanner, ...) is refused.
+_ALLOWED_SUBMODULES = frozenset(["collections.abc", "json.decoder", "json.encoder"])
+
 _real_import = __builtins__.__import__ if hasattr(__builtins__, '__import__') else __import__
+
+
+# ---------------------------------------------------------------------------
+# 2b. Restricted proxy modules
+# ---------------------------------------------------------------------------
+# A real module object leaks whatever it imported for its own use: random._os is
+# os, statistics.sys is sys. User code therefore never receives a real module,
+# only a proxy holding the module's public, non-module names.
+
+def _safe_update_wrapper(wrapper, wrapped):
+    """functools.update_wrapper without the caller-chosen attribute names.
+
+    The real one takes ``updated=("__globals__",)`` and would merge a stdlib
+    function's globals (sys, the real builtins) into a user function.
+    """
+    import functools
+    return functools.update_wrapper(wrapper, wrapped)
+
+
+def _safe_wraps(wrapped):
+    """functools.wraps; the real one returns a partial whose .func is update_wrapper."""
+    def decorator(wrapper):
+        return _safe_update_wrapper(wrapper, wrapped)
+    return decorator
+
+
+# Public names that must not be exposed as they are. None removes the name.
+_PROXY_OVERRIDES = {
+    "functools": {
+        "update_wrapper": _safe_update_wrapper,
+        "wraps": _safe_wraps,
+        # register() evaluates string annotations, which the AST check never sees.
+        "singledispatch": None,
+        "singledispatchmethod": None,
+    },
+}
+_proxy_cache = {}
+
+
+def _proxy_module(name):
+    """Return the restricted stand-in for an allowlisted module or submodule."""
+    if name in _proxy_cache:
+        return _proxy_cache[name]
+    _real_import(name)
+    real = sys.modules[name]
+    overrides = _PROXY_OVERRIDES.get(name, {})
+    # The proxy's name must not be the real one: when "from json import scanner"
+    # misses, Python falls back to sys.modules[module.__name__ + ".scanner"].
+    proxy = types.ModuleType(f"<sandbox {name}>")
+    public = []
+    for attr in getattr(real, "__all__", None) or dir(real):
+        value = overrides.get(attr, getattr(real, attr))
+        if attr.startswith("_") or value is None or isinstance(value, types.ModuleType):
+            continue
+        setattr(proxy, attr, value)
+        public.append(attr)
+    for submodule in _ALLOWED_SUBMODULES:
+        parent, _, child = submodule.rpartition(".")
+        if parent == name:
+            setattr(proxy, child, _proxy_module(submodule))
+    proxy.__all__ = public
+    _proxy_cache[name] = proxy
+    return proxy
+
 
 def _controlled_import(name, globals=None, locals=None, fromlist=(), level=0):
     """
-    A restricted __import__ that only allows whitelisted modules.
-    This prevents user code from importing os, subprocess, socket, etc.
-    even if they bypass the string blocklist.
+    A restricted __import__ that only allows whitelisted modules, and returns
+    proxies of them. This prevents user code from importing os, subprocess,
+    socket, etc. even if they bypass the string blocklist.
     """
     top_level = name.split(".")[0]
-    if top_level not in _ALLOWED_MODULES:
+    if level != 0 or (name not in _ALLOWED_MODULES and name not in _ALLOWED_SUBMODULES):
         raise ImportError(
             f"Import of '{name}' is not allowed in the sandbox. "
             f"Allowed modules: {', '.join(sorted(_ALLOWED_MODULES))}"
         )
-    return _real_import(name, globals, locals, fromlist, level)
+    # Same convention as __import__: "import a.b" binds a, "from a.b import c" needs a.b.
+    return _proxy_module(name if fromlist else top_level)
 
 
 _SAFE_BUILTINS = {
@@ -240,13 +310,10 @@ def main():
     # math and json are pre-loaded for convenience (matches original behavior).
     # User code can also use 'import math' / 'import json' because the
     # controlled __import__ in _SAFE_BUILTINS allows whitelisted modules.
-    import math as _math
-    import json as _json
-
     safe_globals = {
         "__builtins__": _SAFE_BUILTINS,
-        "math": _math,
-        "json": _json,
+        "math": _proxy_module("math"),
+        "json": _proxy_module("json"),
     }
 
     # Redirect stdout/stderr to capture user output

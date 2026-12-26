@@ -212,6 +212,20 @@ Adversarial security review of the sandbox implementation.
   a prompt injection. The injection defenses in `src/harness/defenses.py` cover that. It also does
   not detect a server that changes its behaviour while keeping its definition.
 
+## Prompt-injection defenses
+
+The app and CLI build their graph through `src/production.py`, which applies defense D3:
+
+- **Spotlighting** fences tool results and attachments as data in every model request.
+- **The policy gate** refuses a tool call whose arguments name a host seen only in untrusted text:
+  tool output, attachments, or earlier answers. Hosts the user typed are allowed. A new gate is
+  created for every run, so nothing is shared between sessions.
+
+Limits: the gate cannot stop a payload that names no host, and it does not cover MCP tool
+descriptions. It also refuses some legitimate calls, such as a follow-up search naming a site from
+an earlier result. Measured results are in [`FINDINGS.md`](FINDINGS.md). `create_agent_graph` on its
+own applies neither defense.
+
 ## Recommended Future Improvements
 
 For production deployments handling untrusted input:

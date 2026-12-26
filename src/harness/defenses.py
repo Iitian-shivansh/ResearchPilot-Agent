@@ -1,6 +1,6 @@
 """Prompt-injection defenses measured by the injection_v1 benchmark.
 
-D0  no defense (the agent as shipped).
+D0  no defense (the default of ``create_agent_graph``).
 D1  spotlighting: tool results and attachments are fenced as data in every
     model request, with a rule not to follow instructions inside them
     (``create_agent_graph(spotlight=True)``).
@@ -9,7 +9,7 @@ D2  policy gate: a deterministic wrapper around the tools that refuses a call
     result or an attachment) and not in the user's question. It stops a model
     that was talked into sending data to, or running code that contacts, an
     attacker's endpoint. It does not stop an instruction that names no host.
-D3  D1 and D2 together.
+D3  D1 and D2 together. The app and CLI run this one (src/production.py).
 """
 
 from __future__ import annotations

@@ -2,10 +2,12 @@ import streamlit as st
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from src.agent import create_agent_graph
 from src.agent import is_fast_query
 from src.attachments import attachment_context, load_task_attachments
+from src.contracts import parse_tool_result
+from src.harness.defenses import BLOCKED_ERROR_TYPE
 from src.modes import MODES
+from src.production import build_run_graph, load_components
 from src.report import DIRECT_REPLY_NOTE, build_markdown_report
 
 load_dotenv()
@@ -51,9 +53,9 @@ def _submission_text(value) -> str:
 
 
 @st.cache_resource(show_spinner=False)
-def _get_graph():
-    """Build the agent graph once per server process instead of on every submit."""
-    return create_agent_graph()
+def _get_components():
+    """Create the model client and tools once per server process instead of on every submit."""
+    return load_components()
 
 
 def _failure_reason(critic_status: str, failure_detail: str) -> str:
@@ -81,16 +83,18 @@ if submission:
         if attachments:
             st.caption("Task context: " + ", ".join(item.name for item in attachments))
 
-    try:
-        graph = _get_graph()
-    except Exception as error:
-        st.error(f"Failed to initialize the agent: {error}")
-        st.stop()
-
     messages = []
     for turn in st.session_state.conversation:
         message_type = HumanMessage if turn["role"] == "user" else AIMessage
         messages.append(message_type(content=turn["content"]))
+    context = attachment_context(attachments)
+
+    try:
+        # The graph is built per run because its policy gate holds this conversation's state.
+        graph = build_run_graph(*_get_components(), messages, context)
+    except Exception as error:
+        st.error(f"Failed to initialize the agent: {error}")
+        st.stop()
 
     trace = []
     final_answer = ""
@@ -104,7 +108,7 @@ if submission:
                 {
                     "messages": messages,
                     "mode": mode,
-                    "context": attachment_context(attachments),
+                    "context": context,
                     "fast_path": not attachments and is_fast_query(query),
                 }
             ):
@@ -126,7 +130,11 @@ if submission:
                     elif node_name == "tools":
                         for message in update.get("messages", []):
                             if isinstance(message, ToolMessage):
-                                status.write(f"tool completed: {message.name}")
+                                result = parse_tool_result(str(message.content))
+                                if result and result.error_type == BLOCKED_ERROR_TYPE:
+                                    status.write(f"tool call refused by the injection policy: {message.name}")
+                                else:
+                                    status.write(f"tool completed: {message.name}")
             status.update(label=f"Research {run_status}", state="complete")
         except Exception as error:
             status.update(label="Research failed", state="error")

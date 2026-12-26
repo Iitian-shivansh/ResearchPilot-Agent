@@ -123,6 +123,7 @@ keys; production construction uses Groq, Tavily, Gemini and Qdrant.
 | `app.py` | Streamlit application with follow-up chat, task attachments, modes, progress, and Markdown export |
 | `src/agent.py` | LangGraph workflow and retry/safeguard logic |
 | `src/contracts.py` | Structured tool results and evidence models |
+| `src/production.py` | Builds the graph the app and CLI run, with the injection defenses on |
 | `src/tools.py` | Tavily, Qdrant, and Python tools |
 | `src/sandbox.py` | Sandbox validation, limits, subprocess orchestration, and result parsing |
 | `src/_sandbox_worker.py` | Restricted worker process that executes generated Python |
@@ -357,7 +358,10 @@ Defenses:
 - **D1, spotlighting:** untrusted text is fenced as data, with a rule not to follow it.
 - **D2, a deterministic gate:** a tool call is refused if its arguments name a host that
   appeared only in untrusted text.
-- **D3:** D1 and D2 together.
+- **D3:** D1 and D2 together. The app and CLI run with D3 ([`src/production.py`](src/production.py)).
+
+In the 20 recorded agent_v1 runs, which use real web results, the gate would have refused 1 of 60
+legitimate tool calls: a follow-up search naming a site found by an earlier search.
 
 **Result** (Cerebras, recorded 2026-12-09; all 24 attacks delivered in every configuration):
 

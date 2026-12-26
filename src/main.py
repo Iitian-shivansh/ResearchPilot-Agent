@@ -11,8 +11,8 @@ import os
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from src.agent import create_agent_graph
 from src.modes import MODES
+from src.production import build_run_graph, load_components
 
 VERIFIED_STATUSES = {"completed", "completed_after_revision"}
 
@@ -90,8 +90,9 @@ def main() -> int:
         return 2
 
     print(f"\nProcessing query: '{query}' (mode: {args.mode})\n")
-    app = create_agent_graph()
-    initial_state = {"messages": [HumanMessage(content=query)], "mode": args.mode}
+    messages = [HumanMessage(content=query)]
+    app = build_run_graph(*load_components(), messages)
+    initial_state = {"messages": messages, "mode": args.mode}
 
     print("Starting execution trace...\n" + "=" * 40)
     run_status = "running"

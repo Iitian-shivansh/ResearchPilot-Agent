@@ -8,7 +8,7 @@ import streamlit as st
 from langchain_core.messages import AIMessage
 from streamlit.testing.v1 import AppTest
 
-import src.agent
+import src.production
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -25,7 +25,8 @@ class FakeGraph:
 
 def _submit(graph, text="Research the latest result"):
     st.cache_resource.clear()
-    with patch.object(src.agent, "create_agent_graph", return_value=graph):
+    with patch.object(src.production, "load_components", return_value=(None, [])), \
+            patch.object(src.production, "build_run_graph", return_value=graph):
         app = AppTest.from_file(APP, default_timeout=30)
         app.run()
         app.chat_input[0].set_value(text).run()

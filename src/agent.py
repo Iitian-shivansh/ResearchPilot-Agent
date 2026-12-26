@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import operator
+import re
 import time
 from dataclasses import asdict, replace
 from typing import Annotated, Literal, NotRequired, TypedDict
@@ -41,17 +42,19 @@ COMPACT_EVIDENCE_CHARS = 8000
 COMPACT_CONTEXT_CHARS = 3000
 RATE_LIMIT_RETRY_DELAY = 5
 FAST_QUERY_MAX_CHARS = 120
-FAST_QUERY_MARKERS = (
-    "research",
-    "compare",
-    "analyze",
-    "latest",
-    "according to",
-    "knowledge base",
-    "source",
-    "cite",
-    "attachment",
+# The only messages answered without research. This is an allowlist on purpose: a
+# blocklist of research words let "What is the current price of Bitcoin?" through, and
+# a missed phrase here only costs time, while a missed research word costs a wrong answer.
+_SMALL_TALK = (
+    r"(?:hi|hello|hey)(?: there| again)?",
+    r"good (?:morning|afternoon|evening|night)",
+    r"(?:ok |okay |great )?(?:thanks|thank you)(?: again| so much| very much| a lot)?",
+    r"(?:good ?bye|bye|see you)(?: later| soon)?",
+    r"how are you(?: today)?",
+    r"who are you|what are you|what is your name|whats your name",
+    r"what can you do|what do you do|how do you work|how can you help(?: me)?|help",
 )
+_SMALL_TALK_PATTERN = re.compile("(?:{0})(?: (?:{0}))*".format("|".join(_SMALL_TALK)))
 
 
 class AgentState(TypedDict):
@@ -280,12 +283,16 @@ def _trace(node: str, status: str) -> dict[str, str]:
 
 
 def is_fast_query(query: str) -> bool:
-    """Identify short conversational questions that do not need research tools."""
+    """True only if the whole message is small talk or asks about the assistant itself.
 
-    normalized = " ".join(query.split()).lower()
-    if not normalized or len(normalized) > FAST_QUERY_MAX_CHARS:
+    Anything else, including short factual questions and follow-ups such as "why?",
+    goes through research and verification.
+    """
+
+    if len(query) > FAST_QUERY_MAX_CHARS:
         return False
-    return not any(marker in normalized for marker in FAST_QUERY_MARKERS)
+    words = re.sub(r"[^\w\s]", " ", re.sub("['\u2019]", "", query.lower()))
+    return bool(_SMALL_TALK_PATTERN.fullmatch(" ".join(words.split())))
 
 
 # Provider errors are classified by HTTP status and SDK class name rather than by
@@ -493,15 +500,18 @@ def create_agent_graph(
         }
 
     def fast_answer_node(state: AgentState):
-        """Answer a simple conversational question with one model call."""
+        """Reply to small talk with one model call. The reply is never verified."""
 
         try:
             response = llm.invoke(
                 [
                     SystemMessage(
                         content=(
-                            "Answer the user's simple question directly and concisely. "
-                            "Do not call tools, explain the workflow, or invent sources."
+                            "You are ResearchPilot, a research assistant. You answer questions using "
+                            "web search, an indexed knowledge base, attached .txt or .md files and "
+                            "Python calculations, and you cite your sources. Reply to this greeting "
+                            "or question about yourself briefly. Do not state facts about any other "
+                            "topic or invent sources; invite the user to ask a research question."
                         )
                     ),
                     HumanMessage(content=_latest_user_query(state["messages"])),

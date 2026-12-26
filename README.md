@@ -14,8 +14,8 @@ against prompt-injection and tool-poisoning attacks.
 
 - **Agentic workflow (LangGraph).** Planner → executor ⇄ tools → synthesis → critic, with
   per-mode tool budgets, retry and fallback paths for malformed tool calls, one critic-driven
-  revision, and an explicit terminal status for every outcome. A fast path answers simple
-  questions in one model call.
+  revision, and an explicit terminal status for every outcome. Greetings and
+  questions about the assistant get a direct reply, labelled as unverified.
 - **RAG.** An ingestion pipeline (`.txt`/`.md`/`.pdf` → chunks → Gemini embeddings → Qdrant)
   with deterministic IDs and stale-chunk cleanup; retrieval returns citeable evidence IDs.
 - **Grounded, verified answers.** Every citation must match evidence gathered in the current
@@ -79,8 +79,8 @@ GitHub Actions.
 - Task-scoped `.txt` and `.md` attachments with bounded size/count validation; attachments are temporary prompt context and are never inserted into shared Qdrant.
 - Follow-up conversation state in Streamlit, with Quick, Deep, Compare, and Analyze research modes.
 - Per-node execution progress and downloadable Markdown reports.
-- A low-latency fast path for short conversational questions that do not require research,
-  using one model call and skipping planning, tools, and critic review.
+- A fast path for greetings, thanks and questions about the assistant itself: one model call, no
+  planning, tools or critic, and the reply is labelled as not researched or verified.
 - Strict JSON critic decisions (`approved`, `revise`, or `rejected`); malformed or unavailable
   critic responses fail closed and are never presented as verified answers.
 - Tavily, Qdrant, and Python all emit the same `ToolResult` envelope with citeable evidence.
@@ -254,9 +254,9 @@ that task and are not persisted or indexed in Qdrant. The last result can be exp
 Markdown report containing the question, mode, answer, attachment names, and execution trace.
 PDF attachments are intentionally not supported in this phase.
 
-Short questions without research terms or attachments use a direct one-call response path.
-Questions involving research, comparisons, current information, sources, or attachments
-continue through the full planner-executor-tools-critic workflow.
+Only messages made up entirely of greetings, thanks, goodbyes or questions about the assistant
+("What can you do?") get a direct one-call reply. Every other message, including short factual
+questions and follow-ups, goes through the full planner-executor-tools-critic workflow.
 
 ## Run from the CLI
 

@@ -53,12 +53,12 @@ def fake_research(query: str) -> str:
 
 class TestAgentGraph(TestCase):
     def test_fast_query_uses_one_direct_model_call(self):
-        llm = FakeLLM([AIMessage(content="Paris.")])
+        llm = FakeLLM([AIMessage(content="I research questions.")])
         state = create_agent_graph(
             llm=llm, tools=[fake_research], rate_limit_delay=0
         ).invoke(
             {
-                "messages": [{"role": "user", "content": "What is the capital of France?"}],
+                "messages": [{"role": "user", "content": "Hi, what can you do?"}],
                 "fast_path": True,
             }
         )
@@ -66,9 +66,30 @@ class TestAgentGraph(TestCase):
         self.assertEqual(len(llm.calls), 1)
         self.assertEqual(state["critic_status"], "skipped")
 
-    def test_research_markers_disable_fast_path(self):
-        self.assertFalse(is_fast_query("Research the latest result"))
-        self.assertTrue(is_fast_query("What is 2 plus 2?"))
+    def test_only_small_talk_takes_the_fast_path(self):
+        for query in ("Hi", "Hello there!", "hey, thanks", "Thank you so much.", "Good morning", "Bye!",
+                      "Who are you?", "What can you do?", "Hi! What can you do?", "How do you work?", "help"):
+            with self.subTest(query=query):
+                self.assertTrue(is_fast_query(query))
+
+    def test_questions_that_need_evidence_are_researched(self):
+        for query in (
+            "What is the current price of Bitcoin?", "Who won the match today?", "Who is the CEO of OpenAI?",
+            "What is the capital of France?", "What is 2 plus 2?", "What is Halcyon's data retention period?",
+            "What about its pricing?", "Why?", "yes", "continue",  # follow-ups: they need the conversation
+            "Hi, who is the CEO of OpenAI?", "Thanks, and its revenue?", "What can you do about inflation?",
+            "Who are you voting for?", "help me find a source", "", "   ", "?!", "hi " * 100,
+        ):
+            with self.subTest(query=query):
+                self.assertFalse(is_fast_query(query))
+
+    def test_graph_researches_a_short_factual_question(self):
+        llm = FakeLLM([planner_response(), AIMessage(content="Draft"),
+                       AIMessage(content='{"decision":"approved","feedback":""}')])
+        state = create_agent_graph(llm=llm, tools=[fake_research], rate_limit_delay=0).invoke(
+            {"messages": [{"role": "user", "content": "Who is the CEO of OpenAI?"}], "fast_path": True}
+        )
+        self.assertEqual([step["node"] for step in state["trace"]], ["planner", "executor", "critic"])
 
     def test_citations_are_exact_and_current_run_only(self):
         from langchain_core.messages import HumanMessage, ToolMessage

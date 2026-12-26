@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Iterable
 
+DIRECT_REPLY_NOTE = "Direct reply: not researched or verified."
+
 
 def build_markdown_report(
     query: str,
@@ -12,8 +14,12 @@ def build_markdown_report(
     mode: str,
     trace: Iterable[dict[str, str]] = (),
     attachment_names: Iterable[str] = (),
+    note: str = "",
 ) -> str:
-    """Build a portable report from the verified answer and visible execution trace."""
+    """Build a portable report from the answer and visible execution trace.
+
+    ``note`` qualifies the answer, for example that it was not verified.
+    """
 
     lines = [
         "# Research report",
@@ -30,6 +36,8 @@ def build_markdown_report(
         answer.strip() or "_No answer was produced._",
         "",
     ]
+    if note:
+        lines.extend([f"> {note}", ""])
     names = list(attachment_names)
     if names:
         lines.extend(["## Task-scoped attachments", "", *[f"- `{name}`" for name in names], ""])

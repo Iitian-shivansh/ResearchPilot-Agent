@@ -47,6 +47,27 @@ class TestStreamlitApp(TestCase):
         self.assertEqual(app.session_state.conversation[-1]["content"], "Answer [WEB-1]")
         self.assertEqual(graph.inputs[0]["mode"], "Deep")
 
+    def test_direct_reply_is_labelled_as_unverified(self):
+        graph = FakeGraph([
+            {"fast_answer": {"run_status": "fast_completed", "critic_status": "skipped",
+                             "messages": [AIMessage(content="Hello!")]}},
+        ])
+        app = _submit(graph, "Hi")
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertTrue(graph.inputs[0]["fast_path"])
+        self.assertIn("Hello!", [m.value for m in app.markdown])
+        self.assertTrue([c.value for c in app.caption if "not researched or verified" in c.value])
+
+    def test_verified_answer_and_factual_question_carry_no_direct_reply_label(self):
+        graph = FakeGraph([
+            {"executor": {"run_status": "executing", "messages": [AIMessage(content="Answer [WEB-1]")]}},
+            {"critic": {"run_status": "completed", "critic_status": "approved"}},
+        ])
+        app = _submit(graph, "What is the current price of Bitcoin?")
+        self.assertFalse(graph.inputs[0]["fast_path"])
+        self.assertFalse([c.value for c in app.caption if "not researched or verified" in c.value])
+
     def test_failure_reason_survives_rerun(self):
         graph = FakeGraph([
             {"planner": {"run_status": "planned"}},

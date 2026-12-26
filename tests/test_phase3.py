@@ -6,7 +6,7 @@ from src.attachments import (
     attachment_context,
     load_task_attachments,
 )
-from src.report import build_markdown_report
+from src.report import DIRECT_REPLY_NOTE, build_markdown_report
 
 
 def uploaded(name: str, content: bytes):
@@ -46,3 +46,8 @@ class TestReport(TestCase):
         self.assertIn("**Mode:** Deep", report)
         self.assertIn("`notes.md`", report)
         self.assertIn("**planner**", report)
+        self.assertNotIn(DIRECT_REPLY_NOTE, report)
+
+    def test_report_marks_a_direct_reply_as_unverified(self):
+        report = build_markdown_report("Hi", "Hello!", "Deep", note=DIRECT_REPLY_NOTE)
+        self.assertIn(f"> {DIRECT_REPLY_NOTE}", report)

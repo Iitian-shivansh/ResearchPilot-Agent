@@ -15,10 +15,12 @@ def build_markdown_report(
     trace: Iterable[dict[str, str]] = (),
     attachment_names: Iterable[str] = (),
     note: str = "",
+    sources: Iterable[str] = (),
 ) -> str:
     """Build a portable report from the answer and visible execution trace.
 
-    ``note`` qualifies the answer, for example that it was not verified.
+    ``note`` qualifies the answer, for example that it was not verified. ``sources``
+    are the Markdown lines from ``src.sources.cited_sources``.
     """
 
     lines = [
@@ -38,6 +40,9 @@ def build_markdown_report(
     ]
     if note:
         lines.extend([f"> {note}", ""])
+    source_lines = list(sources)
+    if source_lines:
+        lines.extend(["## Sources", "", *[f"- {source}" for source in source_lines], ""])
     names = list(attachment_names)
     if names:
         lines.extend(["## Task-scoped attachments", "", *[f"- `{name}`" for name in names], ""])

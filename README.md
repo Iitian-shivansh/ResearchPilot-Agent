@@ -79,6 +79,8 @@ GitHub Actions.
 - Task-scoped `.txt` and `.md` attachments with bounded size/count validation; attachments are temporary prompt context and are never inserted into shared Qdrant.
 - Follow-up conversation state in Streamlit, with Quick, Deep, Compare, and Analyze research modes.
 - Per-node execution progress and downloadable Markdown reports.
+- A source list under every cited answer, in the chat and the report: links for web pages, and the
+  retrieved text for knowledge-base documents and calculations.
 - A fast path for greetings, thanks and questions about the assistant itself: one model call, no
   planning, tools or critic, and the reply is labelled as not researched or verified.
 - Strict JSON critic decisions (`approved`, `revise`, or `rejected`); malformed or unavailable
@@ -131,6 +133,7 @@ keys; production construction uses Groq, Tavily, Gemini and Qdrant.
 | `src/attachments.py` | Bounded validation and formatting of temporary task attachments |
 | `src/modes.py` | Research mode instructions and tool-budget defaults |
 | `src/report.py` | Markdown report export |
+| `src/sources.py` | Source list for the evidence an answer cites |
 | `src/ingestion.py` / `ingest.py` | Knowledge-base ingestion library and CLI |
 | `src/mcp_server/` | MCP server exposing the production tools |
 | `src/harness/` | Record/replay, injection doubles and defenses, pinned MCP client |

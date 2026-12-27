@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
@@ -45,11 +46,18 @@ class CriticDecision:
         return json.dumps(asdict(self), ensure_ascii=False)
 
 
+_CODE_FENCE = re.compile(r"\s*```(?:json)?[ \t]*\n(.*)```\s*", re.DOTALL)
+
+
 def parse_critic_decision(content: str) -> CriticDecision | None:
-    """Parse strict critic JSON; prose or ambiguous output is never approval."""
+    """Parse strict critic JSON; prose or ambiguous output is never approval.
+
+    One Markdown code fence around the whole reply is accepted, because models often add it.
+    """
 
     try:
-        value = json.loads(content)
+        fenced = _CODE_FENCE.fullmatch(content)
+        value = json.loads(fenced.group(1) if fenced else content)
     except (TypeError, json.JSONDecodeError):
         return None
     if not isinstance(value, dict):

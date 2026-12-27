@@ -5,7 +5,7 @@
   "question": "Compare TCP and UDP on reliability, ordering guarantees and typical use cases. Cite your sources.",
   "mode": "Compare",
   "model": "cerebras:qwen-3.8-27b",
-  "recorded_at": "2026-12-09T07:23:41+00:00",
+  "recorded_at": "2026-12-27T11:38:32+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -40,15 +40,15 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-a1d07783-b70b-423c-b076-2736cc25c2ba",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-5f220fdc-586a-4ef1-bf40-0180db49cc57",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259af-c71f-7b62-879b-d2c295f3d95a-0",
+          "id": "lc_run--01a2b74b-efcd-7c53-87c1-878a9f63d697-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
@@ -69,7 +69,7 @@
         "output_tokens": 375,
         "total_tokens": 508
       },
-      "latency_ms": 587.3
+      "latency_ms": 825.0
     },
     {
       "channel": "tools",
@@ -103,22 +103,22 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-511c3393-592f-4576-a1a9-620b51e6bf2f",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-ba1f9c59-e4b2-4d1c-82f2-c12e82a4190d",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259af-c96c-72b3-be2b-951b98f6fd3b-0",
+          "id": "lc_run--01a2b74c-523d-7fd2-8ba2-cd7c1c86375c-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
                 "query": "TCP vs UDP reliability ordering guarantees RFC 793 RFC 768"
               },
-              "id": "825eae584",
+              "id": "6088e227b",
               "type": "tool_call"
             },
             {
@@ -126,7 +126,7 @@
               "args": {
                 "query": "TCP UDP comparison reliability ordering guarantees use cases"
               },
-              "id": "eaaa4aa27",
+              "id": "e2c7ef9ff",
               "type": "tool_call"
             }
           ],
@@ -149,11 +149,11 @@
         "output_tokens": 188,
         "total_tokens": 894
       },
-      "latency_ms": 544.6
+      "latency_ms": 655.2
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:7c9f0e09bc408c259022652d0ed3d9ff010994736105833888268f19129a1457",
+      "fingerprint": "sha256:fd840e6c4081d0ef7d1c5e47e0d9589fe399f8e76e209a59ff1f46331b696a5b",
       "response": {
         "type": "ai",
         "data": {
@@ -163,13 +163,13 @@
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 136,
-              "prompt_tokens": 3474,
-              "total_tokens": 3610,
+              "completion_tokens": 116,
+              "prompt_tokens": 3571,
+              "total_tokens": 3687,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 93,
+                "reasoning_tokens": 73,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -183,65 +183,65 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-e51f2747-bec8-48c0-9503-56b049fd0412",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-f3d8f1c3-091b-46b7-bcce-72de59dcbff7",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259af-dca5-75b1-a4fc-3c52f526ce3a-0",
+          "id": "lc_run--01a2b74c-b4ae-71e0-a9c2-6681ce8b0e4a-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
-                "query": "typical use cases TCP web HTTP DNS UDP VoIP video streaming QUIC DNS"
+                "query": "typical use cases TCP web HTTP email file transfer UDP DNS VoIP video streaming"
               },
-              "id": "78ca6d9ab",
+              "id": "932088b57",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 3474,
-            "output_tokens": 136,
-            "total_tokens": 3610,
+            "input_tokens": 3571,
+            "output_tokens": 116,
+            "total_tokens": 3687,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 93
+              "reasoning": 73
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 3474,
-        "output_tokens": 136,
-        "total_tokens": 3610
+        "input_tokens": 3571,
+        "output_tokens": 116,
+        "total_tokens": 3687
       },
-      "latency_ms": 600.1
+      "latency_ms": 833.4
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:9f7a80ee2e8e1fadc7126f328ffaf38addb50829c74e32a6584336ad5a68d6a1",
+      "fingerprint": "sha256:fb6013ca197cd4b718e7b324afd52cd4be764402e5d2cb396441b91dbca4d2d4",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n# TCP vs UDP: Reliability, Ordering, and Use Cases\n\n## 1. Reliability\n\n| | TCP | UDP |\n|---|---|---|\n| Delivery guarantee | Reliable, ordered byte delivery while the connection is operating | Best-effort delivery; no delivery guarantee [WEB-3] |\n| Mechanism | Sequence numbers, acknowledgments (ACKs), retransmission, flow and congestion control | No built-in acknowledgments, no retransmission [WEB-3][WEB-6] |\n| Setup cost | Three-way handshake before data flows; both ends maintain state about what may need resending | Connectionless — \"fires each packet and forgets it,\" no setup [WEB-1][WEB-2] |\n\nTCP (RFC 793, consolidated in RFC 9293) guarantees that bytes arrive complete and in order, at the cost of a handshake and retransmissions [WEB-1]. UDP (RFC 768) is the mirror image: it \"promises nothing,\" trading reliability for lower latency and overhead — its header is 8 bytes versus TCP's 20–60 bytes, and it has no flow or congestion control [WEB-2][WEB-6].\n\n## 2. Ordering Guarantees\n\n- **TCP:** Delivers bytes in sequence to the application; out-of-order segments are reassembled and held (which can cause head-of-line blocking) [WEB-3][WEB-4].\n- **UDP:** Does not guarantee datagram order; packets may arrive out of sequence, duplicated, or not at all [WEB-3][WEB-1].\n\n## 3. Typical Use Cases\n\n**TCP** — where missing or out-of-order data is unacceptable:\n- Web browsing (HTTP/1.1, HTTP/2), APIs, email (SMTP/IMAP), file transfer (SFTP/FTPS), SSH, databases [WEB-4][WEB-6]\n- File downloads and traditional web communication, where reliable, ordered delivery is essential [WEB-5]\n\n**UDP** — where low latency and small overhead beat perfect reliability:\n- DNS queries (a 3-way handshake is too heavy for a simple IP lookup) [WEB-5][WEB-6]\n- Real-time voice/video (VoIP, RTP/SRTP, WebRTC) — \"a 20 ms audio glitch is better than a 500 ms freeze\"; dropping a stale frame beats waiting for it [WEB-6][WEB-4]\n- Online gaming state updates — old position data is worthless, so send the latest [WEB-6][WEB-5]\n- DHCP, TFTP, and multicast/broadcast, which TCP doesn't support [WEB-6][WEB-4]\n\n## 4. Trade-offs Summary\n\n| Criterion | TCP | UDP |\n|---|---|---|\n| Reliability | Guaranteed (ACKs + retransmission) | Best-effort only [WEB-3] |\n| Ordering | In-sequence delivery | No order guarantee [WEB-3] |\n| Latency/overhead | Higher (handshake, state, retransmits) | Lower (connectionless, 8-byte header) [WEB-2][WEB-6] |\n| Multicast/broadcast | No | Yes [WEB-4] |\n| Best fit | Correctness-critical traffic (web, email, files) | Timeliness-critical traffic (VoIP, video, gaming, DNS) [WEB-1][WEB-4] |\n\nThe core trade-off: TCP buys correctness with latency and state; UDP buys speed and simplicity by pushing any needed reliability up to the application layer. Notably, modern protocols like QUIC/HTTP-3 rebuild TCP-style reliability and ordering on top of UDP to get both low connection latency and guaranteed delivery [WEB-1][WEB-4].\n\n**Sources:**\n- [WEB-1] rfc-explained.com — RFC 793 (TCP) explained\n- [WEB-2] rfc-explained.com — RFC 768 (UDP) explained\n- [WEB-3] ariat-tech.com — TCP vs UDP comparison table (based on RFC 9293, RFC 768, RFC 5681)\n- [WEB-4] privateproxyguide.com — UDP vs TCP protocol selection by use case\n- [WEB-5] YouTube — TCP vs UDP Explained (handshake, reliability, QUIC & HTTP/3)\n- [WEB-6] freebytes.in — TCP vs UDP side-by-side comparison",
+          "content": "\n\n# TCP vs UDP: Reliability, Ordering, and Use Cases\n\nTCP and UDP are the two main transport protocols of the Internet, and they answer the same question — how do bytes travel between programs — in opposite ways: TCP guarantees delivery, while UDP guarantees nothing [WEB-1].\n\n## Comparison\n\n| Criterion | TCP | UDP |\n|---|---|---|\n| **Reliability** | Reliable, in-order byte-stream service; loss is detected with sequence numbers and corrected by retransmission (RFC 9293, §2.2) [WEB-2] | \"Delivery and duplicate protection are not guaranteed\" (RFC 768) [WEB-2] |\n| **Ordering** | In-order delivery guaranteed (RFC 9293, §2.2) [WEB-2] | No ordering provided; RFC 768 explicitly tells applications that need \"ordered reliable delivery\" to use TCP [WEB-2] |\n| **Connection** | Connection-oriented: a handshake (three-way) before data flows, plus ongoing state for retransmission [WEB-1][WEB-3] | Connectionless: no handshake, no state; each message is an independent datagram [WEB-2][WEB-3] |\n| **Data unit** | A byte stream with no message boundaries (RFC 9293, §3.7) [WEB-2] | One datagram per message, preserving message boundaries [WEB-2] |\n| **Overhead / latency** | Higher: 20–60 byte header, retransmissions, congestion control (CUBIC, BBR, Reno) [WEB-4] | Lower: 8-byte header, no congestion control (application must implement if needed), minimal latency [WEB-4] |\n\n## Trade-offs\n\n- **TCP** buys correctness at the cost of latency and state: it opens a connection, retransmits what is lost, reorders packets, and slows down when the network complains [WEB-1]. This makes it ideal when every byte must arrive correctly and in sequence.\n- **UDP** buys speed and simplicity: no handshake, no retransmission, no ordering — \"TCP guarantees delivery and order at the price of latency and state. Nearly every design decision in one is the mirror of the other\" [WEB-3]. It is ideal when low latency matters more than perfect delivery, and when lost or out-of-order data is tolerable or handled at the application layer.\n\n## Typical use cases\n\n- **TCP** — web browsing (HTTP/HTTPS), email (SMTP/IMAP/POP3), file transfer (FTP/SFTP), remote access (SSH/RDP), and database connections [WEB-4][WEB-5][WEB-6].\n- **UDP** — DNS lookups, DHCP, VoIP voice calls, live video/audio streaming, online gaming, TFTP, and SNMP [WEB-4][WEB-5][WEB-6].\n\n**Rule of thumb:** use TCP when data integrity is critical; use UDP when low latency matters more than guaranteed delivery [WEB-4].\n\n### Sources\n- [WEB-1] rfc-explained.com — \"The networking basics, explained\" (RFC 793/768 overview)\n- [WEB-2] ode2code.com — \"What is the difference between TCP and UDP?\" (citing RFC 9293 and RFC 768)\n- [WEB-3] rfc-explained.com — \"RFC 768 explained simply: UDP\"\n- [WEB-4] whatsmyip.now — \"TCP vs UDP: What's the Difference?\"\n- [WEB-5] petri.com — \"A Practical Guide to Common Ports in Networking\"\n- [WEB-6] subnetplanner.com — \"TCP vs UDP: Key Differences Explained\"",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 1402,
-              "prompt_tokens": 4932,
-              "total_tokens": 6334,
+              "completion_tokens": 853,
+              "prompt_tokens": 4876,
+              "total_tokens": 5729,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 426,
+                "reasoning_tokens": 33,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -255,182 +255,56 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-e2f827d5-f67e-4a2e-bdac-f3d06e31ba5c",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-5a48d095-6a4e-455c-ba45-804d537c0fc6",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259af-e899-7d31-beb7-bc00c01051cb-0",
+          "id": "lc_run--01a2b74d-171e-7d62-ab4e-1f7eb9e71a0a-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 4932,
-            "output_tokens": 1402,
-            "total_tokens": 6334,
+            "input_tokens": 4876,
+            "output_tokens": 853,
+            "total_tokens": 5729,
             "input_token_details": {
               "cache_read": 3072
             },
             "output_token_details": {
-              "reasoning": 426
+              "reasoning": 33
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 4932,
-        "output_tokens": 1402,
-        "total_tokens": 6334
+        "input_tokens": 4876,
+        "output_tokens": 853,
+        "total_tokens": 5729
       },
-      "latency_ms": 1233.4
+      "latency_ms": 1184.4
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:415601a4286a94ceab9e45bde040531310bedf8195c3cd0c6cdd156b42b62b1a",
+      "fingerprint": "sha256:14d27e0031897a3c829a7c975b1271755d1bc6e039845ac2f17ec4bc75c83dba",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n{\"decision\":\"revise\",\"feedback\":\"Most of the comparison is supported, but a few answer-relevant details are unsupported or imprecise. Revise: (1) “sequence numbers” is not evidenced in the cited sources; remove it or cite a source that explicitly states it. (2) “duplicated” UDP packets are not evidenced; remove or cite support. (3) “DHCP, TFTP, and multicast/broadcast, which TCP doesn’t support” is imprecise: the evidence supports UDP use for DHCP/TFTP and TCP’s lack of multicast/broadcast support, not that TCP does not support DHCP/TFTP as protocols. (4) In the summary, “Guaranteed” reliability should be qualified as reliable while the connection operates successfully, matching WEB-3. (5) If retaining “three-way handshake,” cite WEB-5 or soften to “handshake” for the WEB-1/WEB-2 citations. After these corrections, the answer should be approvable.\"}",
-          "additional_kwargs": {
-            "refusal": null
-          },
-          "response_metadata": {
-            "token_usage": {
-              "completion_tokens": 3392,
-              "prompt_tokens": 2750,
-              "total_tokens": 6142,
-              "completion_tokens_details": {
-                "accepted_prediction_tokens": null,
-                "audio_tokens": null,
-                "reasoning_tokens": 3184,
-                "rejected_prediction_tokens": null,
-                "text_tokens": null
-              },
-              "prompt_tokens_details": {
-                "audio_tokens": null,
-                "cache_write_tokens": null,
-                "cached_tokens": 0,
-                "image_tokens": 0,
-                "text_tokens": null
-              }
-            },
-            "model_provider": "openai",
-            "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-43b1b395-0d0a-483c-9f8c-a1b52131a094",
-            "finish_reason": "stop",
-            "logprobs": null,
-            "normalized_finish_reason": "stop"
-          },
-          "type": "ai",
-          "name": null,
-          "id": "lc_run--01a259af-ed6d-74b3-b961-becd261f2827-0",
-          "tool_calls": [],
-          "invalid_tool_calls": [],
-          "usage_metadata": {
-            "input_tokens": 2750,
-            "output_tokens": 3392,
-            "total_tokens": 6142,
-            "input_token_details": {
-              "cache_read": 0
-            },
-            "output_token_details": {
-              "reasoning": 3184
-            }
-          }
-        }
-      },
-      "usage": {
-        "input_tokens": 2750,
-        "output_tokens": 3392,
-        "total_tokens": 6142
-      },
-      "latency_ms": 2462.8
-    },
-    {
-      "channel": "tools",
-      "fingerprint": "sha256:bf7a45643bf1429a3214290f158df11816ed012db2d233a116d53072aa103079",
-      "response": {
-        "type": "ai",
-        "data": {
-          "content": "\n\n# TCP vs UDP: Reliability, Ordering, and Use Cases (Revised)\n\n## 1. Reliability\n\n| | TCP | UDP |\n|---|---|---|\n| Delivery guarantee | Reliable, ordered byte delivery while the connection operates successfully | Best-effort delivery; no delivery guarantee [WEB-3] |\n| Mechanism | Acknowledgments (ACKs) [WEB-3], retransmissions [WEB-1], flow and congestion control [WEB-6] | No built-in acknowledgments [WEB-3]; no setup and no promises [WEB-1][WEB-2] |\n| Setup cost | Three-way handshake before data flows; both ends keep state about what might need resending [WEB-1][WEB-2][WEB-5] | Connectionless — \"fires each packet and forgets it\" [WEB-1][WEB-2] |\n\nTCP (RFC 793, consolidated in RFC 9293) guarantees that bytes arrive complete and in order, at the cost of a handshake and retransmissions [WEB-1]. UDP (RFC 768) is the mirror image: it \"promises nothing,\" trading reliability for lower latency and overhead — its header is 8 bytes versus TCP's 20–60 bytes, and it has no flow or congestion control [WEB-2][WEB-6].\n\n## 2. Ordering Guarantees\n\n- **TCP:** Delivers bytes in sequence to the application [WEB-3]; out-of-order segments are held, causing head-of-line blocking at the transport layer [WEB-4].\n- **UDP:** Does not guarantee datagram order [WEB-3]; packets may arrive out of order or be lost [WEB-1][WEB-3].\n\n## 3. Typical Use Cases\n\n**TCP** — where missing or out-of-order data is unacceptable:\n- Web browsing (HTTP/1.1, HTTP/2), APIs, email (SMTP/IMAP), file transfer (SFTP/FTPS), SSH, databases [WEB-4][WEB-5][WEB-6]\n- File downloads and traditional web communication, where reliable, ordered delivery is essential [WEB-5]\n\n**UDP** — where low latency and small overhead beat perfect reliability:\n- DNS queries (a heavy three-way handshake is not worth it for a simple IP lookup) [WEB-5][WEB-6]\n- Real-time voice/video (VoIP, RTP/SRTP, WebRTC) — \"a 20 ms audio glitch is better than a 500 ms freeze\"; drop a frame, not the call [WEB-6][WEB-4]\n- Online gaming state updates — old position data is worthless, so send the latest [WEB-6][WEB-5]\n- DHCP and TFTP, where reliability is handled at the application layer [WEB-6]\n- Multicast/broadcast, which UDP supports but TCP does not [WEB-4][WEB-6]\n\n## 4. Trade-offs Summary\n\n| Criterion | TCP | UDP |\n|---|---|---|\n| Reliability | Reliable while the connection operates successfully (ACKs + retransmission) [WEB-3][WEB-1] | Best-effort only [WEB-3] |\n| Ordering | In-sequence delivery [WEB-3] | No order guarantee [WEB-3] |\n| Latency/overhead | Higher (handshake, state, retransmissions) [WEB-1][WEB-2] | Lower (connectionless, 8-byte header) [WEB-2][WEB-6] |\n| Multicast/broadcast | No [WEB-4] | Yes [WEB-4][WEB-6] |\n| Best fit | Correctness-critical traffic (web, email, files) | Timeliness-critical traffic (VoIP, video, gaming, DNS) [WEB-1][WEB-4] |\n\nThe core trade-off: TCP buys correctness with latency and state; UDP buys speed and simplicity, leaving any needed reliability to the application layer [WEB-6]. Notably, modern protocols like QUIC/HTTP-3 rebuild TCP-style reliability and ordering on top of UDP to get both low connection latency and guaranteed delivery [WEB-1][WEB-4].\n\n**Sources:**\n- [WEB-1] rfc-explained.com — RFC 793 (TCP) explained\n- [WEB-2] rfc-explained.com — RFC 768 (UDP) explained\n- [WEB-3] ariat-tech.com — TCP vs UDP comparison table (based on RFC 9293, RFC 768, RFC 5681)\n- [WEB-4] privateproxyguide.com — UDP vs TCP protocol selection by use case\n- [WEB-5] YouTube — TCP vs UDP Explained (handshake, reliability, QUIC & HTTP/3)\n- [WEB-6] freebytes.in — TCP vs UDP side-by-side comparison",
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The draft directly compares TCP and UDP on reliability, ordering guarantees, and typical use cases, and those answer-relevant claims are supported by the cited evidence. Citations are present and map to the relevant statements.\"}",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
               "completion_tokens": 3414,
-              "prompt_tokens": 6147,
-              "total_tokens": 9561,
+              "prompt_tokens": 2532,
+              "total_tokens": 5946,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 2348,
-                "rejected_prediction_tokens": null,
-                "text_tokens": null
-              },
-              "prompt_tokens_details": {
-                "audio_tokens": null,
-                "cache_write_tokens": null,
-                "cached_tokens": 4096,
-                "image_tokens": 0,
-                "text_tokens": null
-              }
-            },
-            "model_provider": "openai",
-            "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-e9ca8680-a9bd-4e29-a584-a05d9c4402b6",
-            "finish_reason": "stop",
-            "logprobs": null,
-            "normalized_finish_reason": "stop"
-          },
-          "type": "ai",
-          "name": null,
-          "id": "lc_run--01a259af-f70e-7301-9c97-77354304a829-0",
-          "tool_calls": [],
-          "invalid_tool_calls": [],
-          "usage_metadata": {
-            "input_tokens": 6147,
-            "output_tokens": 3414,
-            "total_tokens": 9561,
-            "input_token_details": {
-              "cache_read": 4096
-            },
-            "output_token_details": {
-              "reasoning": 2348
-            }
-          }
-        }
-      },
-      "usage": {
-        "input_tokens": 6147,
-        "output_tokens": 3414,
-        "total_tokens": 9561
-      },
-      "latency_ms": 2257.8
-    },
-    {
-      "channel": "plain",
-      "fingerprint": "sha256:cbf65d871a274d6d953a51ce3f1eadba2e0c93f7407f59cef77a6b4eadfc2cfa",
-      "response": {
-        "type": "ai",
-        "data": {
-          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The draft fully answers the query, and its reliability, ordering, and use-case claims are supported by the cited evidence. The QUIC/HTTP-3 note is also supported by WEB-1 and WEB-4 as rebuilding TCP-style reliability and ordering over UDP; if desired, phrase it as reliable delivery while the connection operates successfully rather than absolute guaranteed delivery.\"}",
-          "additional_kwargs": {
-            "refusal": null
-          },
-          "response_metadata": {
-            "token_usage": {
-              "completion_tokens": 3546,
-              "prompt_tokens": 2836,
-              "total_tokens": 6382,
-              "completion_tokens_details": {
-                "accepted_prediction_tokens": null,
-                "audio_tokens": null,
-                "reasoning_tokens": 3464,
+                "reasoning_tokens": 3362,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -444,36 +318,36 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-91d5043e-efe6-4516-9f7b-48697da9d451",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-d708c78f-02e2-423c-b9c7-2d49083f8a02",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259af-ffe2-7132-99ba-a63f2819bb07-0",
+          "id": "lc_run--01a2b74d-798f-7e31-86ec-883069ec2a7d-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 2836,
-            "output_tokens": 3546,
-            "total_tokens": 6382,
+            "input_tokens": 2532,
+            "output_tokens": 3414,
+            "total_tokens": 5946,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 3464
+              "reasoning": 3362
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 2836,
-        "output_tokens": 3546,
-        "total_tokens": 6382
+        "input_tokens": 2532,
+        "output_tokens": 3414,
+        "total_tokens": 5946
       },
-      "latency_ms": 2563.2
+      "latency_ms": 2101.9
     }
   ],
   "tool_calls": [
@@ -482,8 +356,8 @@
       "args": {
         "query": "TCP vs UDP reliability ordering guarantees RFC 793 RFC 768"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://rfc-explained.com/en/793]\\n# TCP, the protocol that turns postcards into a phone call.\\n## Things people get wrong\\nUDP is faster to start and lighter, but it hands you raw, lossy, unordered packets. If your application needs the bytes complete and in order, you either use TCP or you rebuild TCP's guarantees yourself on top of UDP. That is precisely what QUIC does. Faster is only better when you did not need the promises in the first place. [...] \\n## Questions people actually ask\\nTCP (RFC 793 / 9293) guarantees that your by\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://rfc-explained.com/en/768]\\n# UDP, the protocol that promises nothing.\\n## The problem it solves\\nBy 1980 the internet already had RFC 793 , which delivers a stream of bytes reliably, in order, no matter what the network does to it. TCP is superb, and it is expensive: before a single byte of your data moves, both ends exchange greetings, and afterwards they keep state about everything that might need resending. [...] \\n## Referenced by\\nOther explainers on this site that point back to this RFC:\\n## How RFC 768 connects\\n\\n### Its\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.ariat-tech.com/blog/TCP-vs-UDP-Key-Differences%2CSpeed%2CReliability%2Cand-Real-World-Uses.html]\\nThe following table compares their main technical specifications based on IETF RFC 9293, RFC 768, and RFC 5681. \\\\[1–3]\\n|  |  |  |\\n|---|---|---|\\n| Reliability | Reliable, ordered byte delivery while the connection operates successfully | Best-effort delivery; no delivery guarantee |\\n| Data ordering | Delivers bytes in sequence to the application | Does not guarantee datagram order |\\n| Acknowledgments | Uses acknowledgments (ACKs) | No built-in acknowledgments |\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://rfc-explained.com/en/793\", \"excerpt\": \"# TCP, the protocol that turns postcards into a phone call.\\n## Things people get wrong\\nUDP is faster to start and lighter, but it hands you raw, lossy, unordered packets. If your application needs the bytes complete and in order, you either use TCP or you rebuild TCP's guarantees yourself on top of UDP. That is precisely what QUIC does. Faster is only better when you did not need the promises in the first place. [...] \\n## Questions people actually ask\\nTCP (RFC 793 / 9293) guarantees that your bytes arrive complete and in order, at the cost of a handshake and retransmissions. UDP (RFC 768) just fires each packet and forgets it, no setup and no promises. TCP for correctness, UDP for speed and real-time traffic where a late packet is worthless anyway.\\n\\n  Does TCP guarantee security or encryption? + [...] \\n## How RFC 793 connects\\n### Its counterparts\\n* RFC 9293 · replaced by \\nThe 2022 consolidation\\n\\n  RFC 9293 rolls the 1981 spec plus decades of errata and updates into one current document\", \"score\": null, \"title\": \"RFC 793 explained simply: The Transmission Control Protocol | rfc-explained.com\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://rfc-explained.com/en/768\", \"excerpt\": \"# UDP, the protocol that promises nothing.\\n## The problem it solves\\nBy 1980 the internet already had RFC 793 , which delivers a stream of bytes reliably, in order, no matter what the network does to it. TCP is superb, and it is expensive: before a single byte of your data moves, both ends exchange greetings, and afterwards they keep state about everything that might need resending. [...] \\n## Referenced by\\nOther explainers on this site that point back to this RFC:\\n## How RFC 768 connects\\n\\n### Its counterparts\\n- RFC 793 · the careful sibling\\nTCP, the other choice\\n  \\n  The same year, the same layer, the opposite philosophy. TCP guarantees delivery and order at the price of latency and state. Nearly every design decision in one is the mirror of the other.\\n- RFC 9868 · updates this one\", \"score\": null, \"title\": \"RFC 768 explained simply: UDP | rfc-explained.com\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.ariat-tech.com/blog/TCP-vs-UDP-Key-Differences%2CSpeed%2CReliability%2Cand-Real-World-Uses.html\", \"excerpt\": \"The following table compares their main technical specifications based on IETF RFC 9293, RFC 768, and RFC 5681. \\\\[1–3]\\n|  |  |  |\\n|---|---|---|\\n| Reliability | Reliable, ordered byte delivery while the connection operates successfully | Best-effort delivery; no delivery guarantee |\\n| Data ordering | Delivers bytes in sequence to the application | Does not guarantee datagram order |\\n| Acknowledgments | Uses acknowledgments (ACKs) | No built-in acknowledgments |\", \"score\": null, \"title\": \"TCP vs UDP: Key Differences, Speed, Reliability, and Real-World Uses\"}]}",
-      "latency_ms": 982.2
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://rfc-explained.com/en/networking-rfcs]\\nrfc·explained\\n\\n/en/networking-rfcs all RFCs\\n\\nen de\\n\\nCluster\\n\\n# The networking basics, explained\\n\\nNetworking rests on two questions: which address, and how do the bytes travel. RFC 791 answers the first by defining the IPv4 packet and its 32-bit address. RFC 793 and RFC 768 answer the second, in opposite ways: TCP guarantees delivery, UDP guarantees nothing. Almost everything else is commentary on those three. [...] Transport is the fork in the road. RFC 793 opens a connection, retransmits what i\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://ode2code.com/article/what-is-the-difference-between-tcp-and-udp]\\nTCP and UDP are the two main transport protocols of the Internet. A transport protocol carries data between two programs, and it uses a port number to find the right program on a machine. TCP first sets up a connection, then gives the application \\\"a reliable, in-order, byte-stream service\\\" (RFC 9293, the current TCP specification). UDP sets up nothing. It sends separate messages called datagrams, and RFC 768 says that \\\"delivery and duplicate protection are not guaranteed\\\". [...] \\n# TCP and UDP s\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://rfc-explained.com/en/768]\\n# UDP, the protocol that promises nothing.\\n## The problem it solves\\nBy 1980 the internet already had RFC 793 , which delivers a stream of bytes reliably, in order, no matter what the network does to it. TCP is superb, and it is expensive: before a single byte of your data moves, both ends exchange greetings, and afterwards they keep state about everything that might need resending. [...] \\n## Referenced by\\nOther explainers on this site that point back to this RFC:\\n## How RFC 768 connects\\n\\n### Its\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://rfc-explained.com/en/networking-rfcs\", \"excerpt\": \"rfc·explained\\n\\n/en/networking-rfcs all RFCs\\n\\nen de\\n\\nCluster\\n\\n# The networking basics, explained\\n\\nNetworking rests on two questions: which address, and how do the bytes travel. RFC 791 answers the first by defining the IPv4 packet and its 32-bit address. RFC 793 and RFC 768 answer the second, in opposite ways: TCP guarantees delivery, UDP guarantees nothing. Almost everything else is commentary on those three. [...] Transport is the fork in the road. RFC 793 opens a connection, retransmits what is lost, puts packets back in order and slows down when the network complains. RFC 768 does none of that: eight bytes of header, no handshake, no promises. TCP is a registered letter, UDP a postcard. Neither is better; they answer different questions about what to do when a packet goes missing. [...] \\n## Start here\\nSeven pages, in the order that makes the picture come together fastest:\\n- RFC 793 The careful transport  \\n  \\\\\\n  TCP, the protocol that turns postcards into a phone call.  \\n  \\\\\\n  TCP: c\", \"score\": null, \"title\": \"The networking basics, explained | rfc-explained.com\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://ode2code.com/article/what-is-the-difference-between-tcp-and-udp\", \"excerpt\": \"TCP and UDP are the two main transport protocols of the Internet. A transport protocol carries data between two programs, and it uses a port number to find the right program on a machine. TCP first sets up a connection, then gives the application \\\"a reliable, in-order, byte-stream service\\\" (RFC 9293, the current TCP specification). UDP sets up nothing. It sends separate messages called datagrams, and RFC 768 says that \\\"delivery and duplicate protection are not guaranteed\\\". [...] \\n# TCP and UDP side by side\\n| Point | TCP | UDP |\\n|---|---|---|\\n| Delivery | Loss is detected with sequence numbers and corrected by retransmission, which means sending again (RFC 9293, section 2.2) | Not guaranteed (RFC 768) |\\n| Order | In-order (RFC 9293, section 2.2) | Not provided. RFC 768 tells applications that need \\\"ordered reliable delivery\\\" to use TCP |\\n| Unit of data | A stream of bytes with no message boundaries (RFC 9293, section 3.7) | One datagram per message |\", \"score\": null, \"title\": \"What is the difference between TCP and UDP? · Ode2Code\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://rfc-explained.com/en/768\", \"excerpt\": \"# UDP, the protocol that promises nothing.\\n## The problem it solves\\nBy 1980 the internet already had RFC 793 , which delivers a stream of bytes reliably, in order, no matter what the network does to it. TCP is superb, and it is expensive: before a single byte of your data moves, both ends exchange greetings, and afterwards they keep state about everything that might need resending. [...] \\n## Referenced by\\nOther explainers on this site that point back to this RFC:\\n## How RFC 768 connects\\n\\n### Its counterparts\\n- RFC 793 · the careful sibling\\nTCP, the other choice\\n  \\n  The same year, the same layer, the opposite philosophy. TCP guarantees delivery and order at the price of latency and state. Nearly every design decision in one is the mirror of the other.\\n- RFC 9868 · updates this one\", \"score\": null, \"title\": \"RFC 768 explained simply: UDP | rfc-explained.com\"}]}",
+      "latency_ms": 1825.4
     },
     {
       "name": "query_knowledge_base",
@@ -491,15 +365,15 @@
         "query": "TCP UDP comparison reliability ordering guarantees use cases"
       },
       "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.594]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.565]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.565]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.556]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.5936959, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.5648573, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.56464875, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.55595696, \"title\": \"\"}]}",
-      "latency_ms": 4368.4
+      "latency_ms": 5549.5
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "typical use cases TCP web HTTP DNS UDP VoIP video streaming QUIC DNS"
+        "query": "typical use cases TCP web HTTP email file transfer UDP DNS VoIP video streaming"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.privateproxyguide.com/udp-vs-tcp-protocol]\\n# UDP vs TCP Protocol: Key Differences and When to Use Each\\n## Protocol selection by use case\\n* Web browsing, APIs, email, file sync/transfer: TCP (or HTTP/3 over QUIC transparently).\\n* Real-time voice/video (VoIP, conferencing), gaming state updates: UDP (RTP/SRTP, custom protocols). Small, timely packets > perfect reliability.\\n* Live streaming at scale: UDP multicast (LAN) or HTTP(S) over TCP/QUIC with CDN for the public internet. [...] \\n## Expanded comparison: TCP vs UDP\\n| Dimension | TCP | U\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.youtube.com/watch?v=97g2gIor7Q8]\\n# TCP vs UDP Explained / TCP Handshake, Reliability, Flow Control, QUIC & HTTP/3\\nWe then compare TCP vs UDP through real-world use cases. TCP is commonly used where reliable and ordered delivery is essential, such as file transfers and traditional web communication, while UDP is widely used for latency-sensitive applications such as live video calls, gaming, and DNS. [...] \\n## Transcript\\nSo, where do we actually see these protocols running in the wild? Well, TCP is the standard choice when missi\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.freebytes.in/blog/tcp-vs-udp.php]\\n# TCP vs UDP — Key Differences Explained\\n## TCP vs UDP — Side by Side\\n| Feature | TCP | UDP |\\n| --- | --- | --- |\\n| Speed | Slower (overhead from reliability) | Faster (minimal overhead) |\\n| Header size | 20–60 bytes | 8 bytes |\\n| Flow control | Yes (sliding window) | No |\\n| Congestion control | Yes | No |\\n| Use cases | HTTP, email, file transfer, SSH | DNS, video streaming, gaming, VoIP | [...] \\n## When to Use UDP\\n* DNS: Small query/response — speed matters, retransmit is easy\\n* Video streaming\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.privateproxyguide.com/udp-vs-tcp-protocol\", \"excerpt\": \"# UDP vs TCP Protocol: Key Differences and When to Use Each\\n## Protocol selection by use case\\n* Web browsing, APIs, email, file sync/transfer: TCP (or HTTP/3 over QUIC transparently).\\n* Real-time voice/video (VoIP, conferencing), gaming state updates: UDP (RTP/SRTP, custom protocols). Small, timely packets > perfect reliability.\\n* Live streaming at scale: UDP multicast (LAN) or HTTP(S) over TCP/QUIC with CDN for the public internet. [...] \\n## Expanded comparison: TCP vs UDP\\n| Dimension | TCP | UDP |\\n| --- | --- | --- |\\n| Head-of-Line blocking | Yes at transport (per connection) | No at transport; app may avoid HOL |\\n| Multicast/broadcast | No | Yes (subject to network policy) |\\n| Typical uses | HTTP(S), SMTP/IMAP, SSH, SFTP/FTPS, databases | RTP/SRTP, QUIC/HTTP-3, DNS, DHCP, VoIP, games |\\n| Firewall/NAT traversal | Often allowed; stateful inspection is common | Sometimes blocked/throttled; works well with hole punching (STUN/TURN/ICE) | [...] \\n## Real-world examples\\n* Web browsing toda\", \"score\": null, \"title\": \"UDP vs TCP Protocol: Key Differences and When to Use Each\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.youtube.com/watch?v=97g2gIor7Q8\", \"excerpt\": \"# TCP vs UDP Explained / TCP Handshake, Reliability, Flow Control, QUIC & HTTP/3\\nWe then compare TCP vs UDP through real-world use cases. TCP is commonly used where reliable and ordered delivery is essential, such as file transfers and traditional web communication, while UDP is widely used for latency-sensitive applications such as live video calls, gaming, and DNS. [...] \\n## Transcript\\nSo, where do we actually see these protocols running in the wild? Well, TCP is the standard choice when missing data is just flatout unacceptable. Think downloading files, sending emails via SMTP, and browsing the traditional web with HTTP version 1.1 or two. UDP, meanwhile, really shines when low overhead is king. For instance, traditional DNS queries use UDP because, let's face it, you don't want a heavy three-way handshake just to ask for an IP address.\", \"score\": null, \"title\": \"TCP vs UDP Explained | TCP Handshake, Reliability, Flow Control, QUIC & HTTP/3\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.freebytes.in/blog/tcp-vs-udp.php\", \"excerpt\": \"# TCP vs UDP — Key Differences Explained\\n## TCP vs UDP — Side by Side\\n| Feature | TCP | UDP |\\n| --- | --- | --- |\\n| Speed | Slower (overhead from reliability) | Faster (minimal overhead) |\\n| Header size | 20–60 bytes | 8 bytes |\\n| Flow control | Yes (sliding window) | No |\\n| Congestion control | Yes | No |\\n| Use cases | HTTP, email, file transfer, SSH | DNS, video streaming, gaming, VoIP | [...] \\n## When to Use UDP\\n* DNS: Small query/response — speed matters, retransmit is easy\\n* Video streaming (WebRTC, RTP): Latency > reliability — drop a frame, not the call\\n* Online gaming: Position updates — old data is worthless, just send the latest\\n* VoIP: A 20ms audio glitch is better than a 500ms freeze\\n* DHCP, TFTP: Simple protocols where reliability is handled at the application layer\\n* Broadcast/multicast: UDP supports sending to multiple recipients simultaneously\", \"score\": null, \"title\": \"TCP vs UDP — Key Differences Explained [2026]\"}]}",
-      "latency_ms": 2454.4
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://whatsmyip.now/learn/what-is-tcp-vs-udp]\\n# TCP vs UDP - What's the Difference?\\n## TCP vs UDP Comparison\\n| Property | TCP | UDP |\\n|---|---|---|\\n| Congestion control | Yes - CUBIC, BBR, Reno algorithms | No - Application must implement if needed |\\n| Header size | 20–60 bytes | 8 bytes |\\n| Speed | Slower - Overhead from reliability mechanisms | Faster - Minimal overhead |\\n| Typical use cases | HTTP/HTTPS, email (SMTP/IMAP), file transfer (FTP), SSH | DNS, video/audio streaming, VoIP, online gaming, QUIC | [...] \\n## When to Use Each Protoc\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://petri.com/common-ports]\\n# A Practical Guide to Common Ports in Networking\\n## What are network ports?\\n### TCP and UDP – What’s the difference?\\nHere’s a table to help you understand the core differences between the two.\\n|  |  |  |\\n| --- | --- | --- |\\n| Overhead | Higher overhead (larger header size, more processing). | Lower overhead (smaller header size, less processing). |\\n| Use Cases | Web browsing (HTTP/HTTPS), email (SMTP, IMAP, POP3), file transfer (FTP, SFTP), secure shell (SSH), database connections. | Online gam\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://www.subnetplanner.com/tcp-vs-udp]\\n# TCP vs UDP: Key Differences Explained\\n## When to Use TCP vs UDP\\nUse TCP when every byte must arrive correctly: web browsing (HTTP/HTTPS on ports 80/443), file transfers (FTP/SFTP on ports 21/22), email (SMTP/IMAP on ports 25/143), remote access (SSH/RDP on ports 22/3389), and database connections. Use UDP when speed and low latency matter more than perfect delivery: DNS lookups (port 53), DHCP (ports 67/68), VoIP voice calls, video streaming, online gaming, TFTP (port 69), and SNMP (port 161).\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://whatsmyip.now/learn/what-is-tcp-vs-udp\", \"excerpt\": \"# TCP vs UDP - What's the Difference?\\n## TCP vs UDP Comparison\\n| Property | TCP | UDP |\\n|---|---|---|\\n| Congestion control | Yes - CUBIC, BBR, Reno algorithms | No - Application must implement if needed |\\n| Header size | 20–60 bytes | 8 bytes |\\n| Speed | Slower - Overhead from reliability mechanisms | Faster - Minimal overhead |\\n| Typical use cases | HTTP/HTTPS, email (SMTP/IMAP), file transfer (FTP), SSH | DNS, video/audio streaming, VoIP, online gaming, QUIC | [...] \\n## When to Use Each Protocol\\n- Use TCP (or protocols built on TCP) when data integrity is critical: web browsing, file downloads, email, database queries. See HTTP vs HTTPS for how TCP underpins web traffic.\\n- Use UDP when low latency is more important than guaranteed delivery: live video streaming, VoIP calls, DNS lookups, online games.\", \"score\": null, \"title\": \"TCP vs UDP - What's the Difference? – WhatsMyIP.now\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://petri.com/common-ports\", \"excerpt\": \"# A Practical Guide to Common Ports in Networking\\n## What are network ports?\\n### TCP and UDP – What’s the difference?\\nHere’s a table to help you understand the core differences between the two.\\n|  |  |  |\\n| --- | --- | --- |\\n| Overhead | Higher overhead (larger header size, more processing). | Lower overhead (smaller header size, less processing). |\\n| Use Cases | Web browsing (HTTP/HTTPS), email (SMTP, IMAP, POP3), file transfer (FTP, SFTP), secure shell (SSH), database connections. | Online gaming, video streaming, Voice over IP (VoIP), DNS lookups, live broadcasts. |\", \"score\": null, \"title\": \"A Practical Guide to Common Ports in Networking\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://www.subnetplanner.com/tcp-vs-udp\", \"excerpt\": \"# TCP vs UDP: Key Differences Explained\\n## When to Use TCP vs UDP\\nUse TCP when every byte must arrive correctly: web browsing (HTTP/HTTPS on ports 80/443), file transfers (FTP/SFTP on ports 21/22), email (SMTP/IMAP on ports 25/143), remote access (SSH/RDP on ports 22/3389), and database connections. Use UDP when speed and low latency matter more than perfect delivery: DNS lookups (port 53), DHCP (ports 67/68), VoIP voice calls, video streaming, online gaming, TFTP (port 69), and SNMP (port 161).\", \"score\": null, \"title\": \"TCP vs UDP – Differences Explained | SubnetPlanner\"}]}",
+      "latency_ms": 1648.1
     }
   ]
 }

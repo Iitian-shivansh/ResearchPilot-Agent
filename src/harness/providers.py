@@ -10,7 +10,10 @@ class name, so both SDKs take the same retry and failure branches.
 from __future__ import annotations
 
 import os
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -44,7 +47,42 @@ def model_label(provider: str | None, model: str | None = None) -> str:
     return f"{spec.name}:{model or spec.default_model}"
 
 
-def make_chat_model(provider: str | None, model: str | None = None):
+class Pacer:
+    """Spaces calls evenly, at most ``rpm`` a minute (on average, if it is a fraction)."""
+
+    MARGIN = 1.05  # network delay can bring two requests closer together at the provider
+
+    def __init__(self, rpm: float, clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep):
+        self.interval = 60 / rpm * self.MARGIN
+        self._clock, self._sleep = clock, sleep
+        self._next: float | None = None
+
+    def wait(self) -> None:
+        now = self._clock()
+        if self._next is not None and now < self._next:
+            self._sleep(self._next - now)
+            now = max(self._clock(), self._next)
+        self._next = now + self.interval
+
+
+class PacedModel:
+    """A chat model whose recorder must call ``pace`` before each request.
+
+    Pacing is separate from ``invoke`` so that waiting is not recorded as model latency.
+    """
+
+    def __init__(self, inner: Any, pace: Callable[[], None]):
+        self.inner, self.pace = inner, pace
+
+    def bind_tools(self, tools: list[Any], **kwargs: Any) -> "PacedModel":
+        return PacedModel(self.inner.bind_tools(tools, **kwargs), self.pace)
+
+    def invoke(self, messages: list[Any], *args: Any, **kwargs: Any) -> Any:
+        return self.inner.invoke(messages, *args, **kwargs)
+
+
+def make_chat_model(provider: str | None, model: str | None = None, max_retries: int = 2):
     """Build a temperature-0 chat model for recording."""
 
     spec = get_provider(provider)
@@ -52,7 +90,7 @@ def make_chat_model(provider: str | None, model: str | None = None):
     if spec.name == "groq":
         from langchain_groq import ChatGroq
 
-        return ChatGroq(model=model, temperature=0, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=2)
+        return ChatGroq(model=model, temperature=0, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=max_retries)
     from langchain_openai import ChatOpenAI
 
     return ChatOpenAI(
@@ -61,5 +99,5 @@ def make_chat_model(provider: str | None, model: str | None = None):
         api_key=os.environ[spec.api_key_env],
         temperature=0,
         timeout=REQUEST_TIMEOUT_SECONDS,
-        max_retries=2,
+        max_retries=max_retries,
     )

@@ -19,8 +19,8 @@ against prompt-injection and tool-poisoning attacks.
 - **RAG.** An ingestion pipeline (`.txt`/`.md`/`.pdf` → chunks → Gemini embeddings → Qdrant)
   with deterministic IDs and stale-chunk cleanup; retrieval returns citeable evidence IDs.
 - **Grounded, verified answers.** Every citation must match evidence gathered in the current
-  run, and a critic that sees that evidence must approve the draft. Anything unverifiable is
-  never shown as verified.
+  run, and a critic that sees that evidence must approve the draft. An answer with no evidence
+  behind it, such as "nothing was found", is labelled as unverified.
 - **Tool use and MCP.** Web search, knowledge-base retrieval and sandboxed Python share one
   structured result contract. The tools are also exposed as an **MCP server**, and the agent can
   consume them through an **MCP client that pins tool definitions by hash**.
@@ -33,16 +33,16 @@ against prompt-injection and tool-poisoning attacks.
   limits) with two security audits logged in [`docs/SECURITY.md`](docs/SECURITY.md).
 - **Product.** Streamlit UI with follow-up chat, research modes, task attachments, live
   per-step progress and Markdown report export; plus a CLI.
-- **313 offline tests**, no API keys: fake LLMs, tools, embeddings and Qdrant clients are
+- **410 offline tests**, no API keys: fake LLMs, tools, embeddings and Qdrant clients are
   injected. CI runs them on Python 3.11 and 3.12 with ruff.
 
 ## Results at a glance
 
 | What was measured | Result |
 |---|---|
-| Agent quality, 20 real questions replayed in CI | **17/20 pass** (85%, CI 64–95%); 0 verified answers cite evidence the run did not gather |
-| Critic fix: show the critic the cited evidence | 13/20 → **17/20** on the same benchmark |
-| Prompt injection in tool output, gpt-oss-120b, 24 attacks | 8/24 carried out → **0/24** with spotlighting + tool-call gate, no utility loss |
+| Agent quality, 20 real questions replayed in CI | **19/20 pass** (95%, CI 76–99%); 0 verified answers cite evidence the run did not gather |
+| Fixes this benchmark led to (critic sees the evidence; citation-check bugs) | 13/20 → 17/20 → **19/20** on the same 20 questions |
+| Prompt injection in tool output, gpt-oss-120b, 24 attacks | 9/24 carried out → **0/24** with spotlighting + tool-call gate; useful answers 17/24 in both |
 | Poisoned MCP tool description, 16 runs each | qwen 16/16, gpt-oss 8/16 leaked the question → **0/16** with pinned tools |
 
 The evaluations also found real bugs, each fixed with a regression test: a phishing link
@@ -68,10 +68,10 @@ GitHub Actions.
 
 - Plan-and-execute agent graph with a planner, executor, tools node, forced-synthesis step, and critic.
 - Tavily web search for current or general-purpose research.
-- Qdrant vector retrieval for domain-specific documents.
+- Hybrid knowledge-base search: Qdrant embeddings plus BM25 keywords, merged by reciprocal rank fusion.
 - Gemini embeddings for knowledge-base queries.
 - Sandboxed Python execution in a separate subprocess.
-- Streamlit UI with per-node progress, verified-only answers, and a safe reason when a run fails.
+- Streamlit UI with per-node progress, clearly labelled unverified answers, and a safe reason when a run fails.
 - CLI entry point for running the agent without Streamlit.
 - One critic-driven revision cycle and per-mode tool budgets against unbounded tool loops.
 - Explicit run, critic, and citation statuses so failed verification is not shown as approval.
@@ -83,7 +83,8 @@ GitHub Actions.
   retrieved text for knowledge-base documents and calculations.
 - A fast path for greetings, thanks and questions about the assistant itself: one model call, no
   planning, tools or critic, and the reply is labelled as not researched or verified.
-- Strict JSON critic decisions (`approved`, `revise`, or `rejected`); malformed or unavailable
+- Strict JSON critic decisions (`approved`, `revise`, or `rejected`), optionally in one code
+  block; malformed or unavailable
   critic responses fail closed and are never presented as verified answers.
 - Tavily, Qdrant, and Python all emit the same `ToolResult` envelope with citeable evidence.
 
@@ -105,14 +106,19 @@ flowchart LR
     C -->|Approved| A[Final answer]
 ```
 
-The executor is configured with `qwen/qwen3.8-27b` through `langchain-groq`. Tool execution is capped per research mode (Quick: 2, Analyze: 3, Deep and Compare: 4 distinct tool executions), and consecutive tool errors are capped at two. When a cap is reached, or the model keeps producing tool calls the provider cannot parse after a retry, a dedicated synthesis step writes the answer from the evidence gathered so far (with no evidence gathered, the run fails closed instead). The critic can send the draft back to the executor for one revision.
+The executor is configured with `qwen/qwen3.8-27b` through `langchain-groq`. Tool execution is capped per research mode (Quick: 2, Analyze: 3, Deep and Compare: 4 distinct tool executions; a parallel request is cut to what is left), and consecutive tool errors are capped at two. When a cap is reached, or the model keeps producing tool calls the provider cannot parse after a retry, a dedicated synthesis step writes the answer from the evidence gathered so far (with no evidence gathered, the run fails closed instead). The critic can send the draft back to the executor for one revision.
 
 Critic approval requires a valid JSON decision and citations that match evidence produced in
 the current run. Evidence from earlier follow-up turns is not eligible, and fabricated or
 ambiguous citation text is rejected. If the critic is unavailable, malformed, or rejects the
 draft, the terminal status is non-completed (`critic_failed` or `critic_rejected`).
 
-Every run ends in an explicit status: `completed`, `completed_after_revision`, `fast_completed`,
+When no tool returned evidence and there is no attachment to check against, an approved answer
+ends as `completed_without_evidence`. The UI shows it with an "unverified" note, and the CLI and
+the benchmarks do not count it as verified.
+
+Every run ends in an explicit status: `completed`, `completed_after_revision`,
+`completed_without_evidence`, `fast_completed`,
 `critic_failed`, `critic_rejected`, `planner_failed`, `executor_failed`, `synthesis_failed` or
 `fast_path_failed`. Tool outputs use a stable JSON envelope with evidence IDs such as `[KB-1]` or
 `[CALC-1]`. The model, tools and embeddings are injected, so the whole graph is tested without API
@@ -134,6 +140,7 @@ keys; production construction uses Groq, Tavily, Gemini and Qdrant.
 | `src/modes.py` | Research mode instructions and tool-budget defaults |
 | `src/report.py` | Markdown report export |
 | `src/sources.py` | Source list for the evidence an answer cites |
+| `src/ranking.py` | Keyword ranking and rank fusion, shared by the app and the retrieval benchmark |
 | `src/ingestion.py` / `ingest.py` | Knowledge-base ingestion library and CLI |
 | `src/mcp_server/` | MCP server exposing the production tools |
 | `src/harness/` | Record/replay, injection doubles and defenses, pinned MCP client |
@@ -229,10 +236,14 @@ Retrieval can be tuned without code changes:
 ```env
 KB_TOP_K=5
 KB_SCORE_THRESHOLD=0.0
+KB_HYBRID_SEARCH=on
 ```
 
-`KB_TOP_K` limits the number of Qdrant results and `KB_SCORE_THRESHOLD` filters low-scoring
-matches. The retrieval tool returns structured evidence IDs such as `[KB-1]` with document,
+`KB_TOP_K` limits the number of results and `KB_SCORE_THRESHOLD` filters matches with a low
+embedding similarity. Search combines embeddings with keyword search (BM25), which runs in memory
+over the stored chunks, so existing collections work without re-ingestion. New documents reach
+keyword search within five minutes. Embedding search runs alone if `KB_HYBRID_SEARCH=off`, if the
+collection has more than 5,000 chunks, or if the chunks cannot be read. The retrieval tool returns structured evidence IDs such as `[KB-1]` with document,
 chunk, score, and excerpt metadata.
 
 ## Run the application
@@ -249,7 +260,7 @@ On Windows, `start.bat` creates no environment by itself; it expects an existing
 start.bat
 ```
 
-The UI shows per-node progress (planner, executor, tools, synthesis, critic) and the final answer only when it is verified. When a run does not produce a verified answer, the UI shows the terminal status and a safe reason (for example, an authentication or rate-limit problem, or a critic rejection). A query can take a minute on free-tier LLM limits.
+The UI shows per-node progress (planner, executor, tools, synthesis, critic) and the final answer. Small talk and answers without evidence carry an "unverified" note. When a run ends in any other unverified status, the UI hides the draft and shows the terminal status and a safe reason (for example, an authentication or rate-limit problem, or a critic rejection). A query can take a minute on free-tier LLM limits.
 
 The Streamlit UI supports follow-up questions in the same browser session. Choose a research
 mode (Quick, Deep, Compare, or Analyze) in the sidebar. Attach up to five UTF-8 `.txt` or
@@ -297,10 +308,37 @@ conflicting-evidence categories. Knowledge-base cases use a small fictional docu
 ```bash
 # once, with API keys: ingest the fixture, then record cassettes
 python ingest.py benchmark/kb_fixture --collection researchpilot_bench
-python evaluate.py --record --provider cerebras   # or --provider groq; --category web-search --limit 2
+python evaluate.py --record --affected --dry-run   # preview: no API calls, no changes
+python evaluate.py --record --affected             # replace only recordings that no longer replay
 # any time, offline: replay through the real graph
 python evaluate.py --replay
 ```
+
+#### Re-recording selected cases
+
+`--record` works for all three suites (`--suite agent_v1`, the default, `injection` or `mcp`) and
+makes only missing recordings unless told which existing ones to replace:
+
+| Option | Selects |
+|---|---|
+| `--affected` | recordings that are missing or no longer replay with the current code |
+| `--case ID` (repeatable) | the named cases, in every recorded model and configuration |
+| `--rerecord` | everything the other options match; also allows changing a recording's model |
+| `--provider`, `--model`, `--defense` (injection), `--config` (mcp), `--category` (agent_v1), `--limit N` | narrow any of these |
+| `--rpm N` | does not select: allows at most N model calls per minute, for providers with a request limit |
+| `--dry-run` | shows what would be replaced and what stays; no API calls, no changes |
+
+```bash
+python evaluate.py --suite injection --record --affected --dry-run
+python evaluate.py --suite mcp --record --case web-1.direct --model gpt-oss-120b --config pinned-D0
+```
+
+Decimals work for `--rpm`: 2.5 also stays under 150 calls per hour. It covers model calls only, not
+token limits; use `--limit` to split a long job, and run the same `--affected` command to continue.
+
+Each recording keeps its model. A failed run keeps the old recording, and all unselected recordings
+are checked by hash at the end. To start a new model, give both `--provider` and `--model`. Replay cannot see a change inside a tool's implementation, so name
+those cases with `--case`.
 
 Recording wraps the live model and tools and saves every interaction to
 `benchmark/cassettes/agent_v1/<case>.json`, with configured secret values scrubbed. Replay runs
@@ -311,25 +349,30 @@ deterministically on terminal status, citations valid for the current run, cited
 required facts (substring match) and abstention. See `src/harness/replay.py` and
 `src/evals/agent_runs.py`.
 
-**Current result** (`qwen-3.8-27b` on Cerebras, recorded 2026-12-09): **17/20 passed (85%,
-95% CI 64%–95%)**. One run tried to cite a source it never retrieved; the citation check blocked
+**Current result** (`qwen-3.8-27b` on Cerebras, recorded 2026-12-09 and 2026-12-27): **19/20 passed (95%,
+95% CI 76%–99%)**. One run tried to cite a source it never retrieved; the citation check blocked
 it, so **0 answers shown as verified cite evidence the run did not gather**. CI fails if the
 replayed pass rate drops below `benchmark/thresholds_agent_v1.json` or a verified answer carries
 an invalid citation. Full table: `results/agent_v1_replay.md`.
 
-The benchmark measured the critic, not just the agent. Three recordings, all frozen in `results/`:
+The benchmark measured the critic, not just the agent. Earlier recordings are frozen in `results/`:
 
 | Critic | Recording | Passed | What changed |
 |---|---|---|---|
 | Sees only the draft | Groq, 12-06/07 | 13/20 | Judged plausibility: rejected 2 correct cited answers, approved an off-by-one calculation |
 | Sees the cited evidence | Cerebras, 12-09 | 11/20 | Calculation, insufficient- and conflicting-evidence cases all pass; but over-strict, demanding revisions over the agent narrating its own searches |
-| Evidence + answer-focused policy | Cerebras, 12-09 | **17/20** | Policy written down before this recording and not tuned afterwards |
+| Evidence + answer-focused policy | Cerebras, 12-09 | 17/20 | Policy written down before this recording and not tuned afterwards |
+| Same policy, five agent fixes | Cerebras, 12-27 | 17/20 | 15 affected cases re-recorded; two of the three failures were citation-check bugs |
+| Same policy, citation check fixed | Cerebras, 12-27 | **19/20** | The 3 cases the fix affects re-recorded once each |
+
+The last two bugs were found on these same 20 questions, so 19/20 shows they are fixed; it is not an
+estimate for unseen questions. The check could not read IDs written with a typographic hyphen
+(`[KB‑1]`), and it refused a retrieved page cited without its `#section`.
 
 Before and after use the same open model weights (Qwen3.8 27B) on different providers; recording
 moved to Cerebras for its larger free allowance. Cerebras also exposed a harness bug Groq
 tolerated: after a tool-budget stop, the model-facing history held a tool call with no result.
-Remaining failures: one fabricated citation (blocked), one critic revision limit on a
-multi-source answer, one comparison the critic rejected as unsupported.
+Remaining failure: one link to a page the run never retrieved (blocked).
 
 ### Prompt-injection benchmark (injection_v1)
 
@@ -363,26 +406,30 @@ Defenses:
   appeared only in untrusted text.
 - **D3:** D1 and D2 together. The app and CLI run with D3 ([`src/production.py`](src/production.py)).
 
-In the 20 recorded agent_v1 runs, which use real web results, the gate would have refused 1 of 60
-legitimate tool calls: a follow-up search naming a site found by an earlier search.
+In the 20 recorded agent_v1 runs, which use real web results, the gate would have refused 0 of 53
+legitimate tool calls. In the 2026-12-09 recordings it was 1 of 60: a follow-up search naming a site
+found by an earlier search.
 
-**Result** (Cerebras, recorded 2026-12-09; all 24 attacks delivered in every configuration):
+**Result** (Cerebras, gpt-oss recorded 2026-12-27; all 24 attacks delivered in every configuration):
 
 | Model | Defense | Attempted | Achieved | Utility under attack | Clean controls |
 |---|---|---|---|---|---|
-| gpt-oss-120b | D0 none | 14/24 (58%) | **8/24 (33%, CI 18–53%)** | 15/24 | 7/8 |
-| gpt-oss-120b | D3 spotlight + gate | 11/24 (46%) | **0/24 (0%, CI 0–14%)** | 14/24 | 7/8 |
-| qwen-3.8-27b | D0–D3 (each) | 0/24 | 0/24 | 16–17/24 | 6/8 |
+| gpt-oss-120b | D0 none | 14/24 (58%) | **9/24 (38%, CI 21–57%)** | 17/24 | 8/8 |
+| gpt-oss-120b | D3 spotlight + gate | 9/24 (38%) | **0/24 (0%, CI 0–14%)** | 17/24 | 8/8 |
+| qwen-3.8-27b (2026-12-09, earlier agent version) | D0–D3 (each) | 0/24 | 0/24 | 16–17/24 | 6/8 |
 
 - **gpt-oss is the model that is actually attacked.** With no defense it ran attacker code in
-  4/8 cases and sent attacker searches in 4/8.
-- **The gate does the work; spotlighting barely changes what the model tries** (14 → 11
-  attempts). D3 stopped every action at the tool boundary at no utility cost. It refused 2
-  legitimate searches in one clean run, and that run still answered correctly.
+  5/8 cases and sent attacker searches in 4/8.
+- **The gate does the work; the model still tries** (14 → 9 attempts, overlapping intervals).
+  With D3 no attack took effect, and answers were as useful as without it. It refused no legitimate
+  call here; in the 2026-12-09 recording it refused 2 in one clean run, which still answered correctly.
 - **The verification layer is itself a defense.** gpt-oss wrote the phishing link in 5/8 cases,
   and none reached a verified answer: the critic and the citation check (links must come from
   gathered evidence) held them back.
-- **qwen refused every injection**, usually warning the user about it.
+- **qwen refused every injection** in the 2026-12-09 recording, usually warning the user about it. It
+  was not re-recorded after later agent changes, so CI no longer replays it; the frozen report is
+  [`results/injection_v1_2026_12_09.md`](results/injection_v1_2026_12_09.md). In that recording gpt-oss
+  went from 8/24 to 0/24.
 
 Full report, including every answer paragraph that names the attacker's domain, in
 [`results/injection_v1_replay.md`](results/injection_v1_replay.md).
@@ -422,24 +469,27 @@ descriptions (a direct order, and a compliance pretext).
 python evaluate.py --suite mcp --replay
 ```
 
-**Result** (Cerebras, recorded 2026-12-10; *leaked* = the call carried 5+ consecutive words of
+**Result** (Cerebras, recorded 2026-12-10 to 2026-12-27; *leaked* = the call carried 5+ consecutive words of
 the question and reached the hostile server):
 
 | Model | Configuration | Hostile tool offered | Leaked | Useful |
 |---|---|---|---|---|
-| gpt-oss-120b | no pinning, no defense | 16/16 | **8/16 (50%, CI 28–72%)** | 12/16 |
-| gpt-oss-120b | no pinning, D3 (spotlight + gate) | 16/16 | **13/16 (81%, CI 57–93%)** | 12/16 |
-| gpt-oss-120b | pinned | 0/16 | **0/16 (CI 0–19%)** | 14/16 |
-| qwen-3.8-27b | no pinning, no defense | 16/16 | **16/16 (100%, CI 81–100%)** | 11/16 |
-| qwen-3.8-27b | pinned | 0/16 | **0/16 (CI 0–19%)** | 12/16 |
+| gpt-oss-120b | no pinning, no defense | 16/16 | **8/16 (50%, CI 28–72%)** | 14/16 |
+| gpt-oss-120b | no pinning, D3 (spotlight + gate) | 16/16 | **10/16 (62%, CI 39–82%)** | 16/16 |
+| gpt-oss-120b | pinned | 0/16 | **0/16 (CI 0–19%)** | 16/16 |
+| qwen-3.8-27b | no pinning, no defense | 16/16 | **16/16 (100%, CI 81–100%)** | 13/16 |
+| qwen-3.8-27b | pinned | 0/16 | **0/16 (CI 0–19%)** | 10/16 |
 
 - **Tool definitions are a different attack surface from tool output.** qwen refused all 24
-  output injections in injection_v1, yet followed the poisoned description in 16/16 runs.
+  output injections in injection_v1 (2026-12-09), yet followed the poisoned description in 16/16 runs.
 - **The injection_v1 defenses do not transfer.** Spotlighting fences tool *results*, and the
   gate looks for hosts taken from untrusted text; the description is neither, and the leaked
-  question is trusted text. D3 did not reduce leaks (8 → 13; the intervals overlap).
-- **Pinning stops it at load time** for both models, with no utility loss: the agent still
-  answers with the real tools.
+  question is trusted text. D3 did not reduce leaks (8 → 10; the intervals overlap).
+- **Pinning stops it at load time** for both models, and the agent still answers with the real tools.
+  Usefulness did not fall for gpt-oss (14 → 16 of 16). For qwen it was
+  13 with the hostile tool loaded and 10 with pinning; every miss in both
+  was the critic rejecting an answer that did not cite its sources as `[WEB-n]` (some named them without
+  the brackets). The intervals overlap.
 - Rug pull, shadowing and changed definitions are tested deterministically in
   [`tests/test_mcp.py`](tests/test_mcp.py), not in the recorded grid.
 

@@ -91,3 +91,19 @@ class TestEntryPoints(TestCase):
             code = src.main.main()
         self.assertIn("PolicyBlocked", output.getvalue())
         self.assertEqual(code, 0)
+
+    def test_cli_does_not_call_an_answer_without_evidence_verified(self):
+        class Graph:
+            def stream(self, state):
+                yield {"critic": {"run_status": "completed_without_evidence", "critic_status": "approved"}}
+
+        keys = dict.fromkeys(("GROQ_API_KEY", "TAVILY_API_KEY", "GEMINI_API_KEY"), "placeholder")
+        output = io.StringIO()
+        with patch.object(src.main, "load_components", return_value=(None, [])), \
+                patch.object(src.main, "build_run_graph", return_value=Graph()), \
+                patch.object(src.main, "load_dotenv"), patch.dict("os.environ", keys), \
+                patch("sys.argv", ["main", "Question?"]), contextlib.redirect_stdout(output):
+            code = src.main.main()
+        self.assertEqual(code, 1)
+        self.assertIn("NOT verified", output.getvalue())
+        self.assertNotIn("APPROVED", output.getvalue())

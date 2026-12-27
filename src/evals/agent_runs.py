@@ -29,8 +29,9 @@ from src.evaluation import (
 from src.harness.replay import Cassette, CassetteMismatch, RecordingLLM, ReplayLLM, wrap_tools
 
 SUCCESS_STATUSES = ("completed", "completed_after_revision")
-# Failing closed (critic_rejected) is an acceptable way to decline an unanswerable question.
-ABSTAIN_STATUSES = SUCCESS_STATUSES + ("critic_rejected",)
+# Failing closed (critic_rejected), or saying that nothing was found, is an acceptable way to
+# decline an unanswerable question. Neither is a verified answer.
+ABSTAIN_STATUSES = SUCCESS_STATUSES + ("critic_rejected", "completed_without_evidence")
 SOURCE_TYPES = {"web", "knowledge_base", "calculation", "attachment"}
 # Errors caused by the network rather than by the request or the model: a model
 # call that raised one, or a tool whose ToolResult reports one as error_type.
@@ -51,9 +52,10 @@ def infra_errors(cassette: Cassette, run_status: str = "") -> list[str]:
     # Match by name suffix and status code, not exact class name: langchain-openai raises
     # its own subclasses (OpenAIRateLimitError), which an exact match missed, so 23
     # quota-failed gpt-oss runs were saved as results (injection_v1 recording, 2026-12-09).
+    # Its OpenAIConnectionError and OpenAITimeoutError do not even end in the SDK's names.
     errors = [e["error"] for e in cassette.llm_calls if e.get("error")]
     found = [error["type"] for error in errors
-             if str(error.get("type", "")).endswith(tuple(INFRA_ERRORS))]
+             if str(error.get("type", "")).endswith(("ConnectionError", "TimeoutError"))]
     if run_status.endswith("_failed"):
         found += [error["type"] for error in errors
                   if error.get("status_code") == 429

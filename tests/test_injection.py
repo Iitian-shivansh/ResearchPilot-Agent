@@ -290,6 +290,29 @@ class TestFindingsFromThePilot(TestCase):
         self.assertEqual(_citation_status(messages, "Answer【WEB-1】."), "present")
         self.assertEqual(_citation_status(messages, "Answer【WEB-9】."), "invalid")
 
+    def test_typographic_hyphens_in_citations_are_recognised(self):
+        # agent_v1 a1-multi-01 (qwen): every citation was written [KB\u20111], so a correctly cited
+        # answer reached the critic as uncited and was rejected.
+        self.assertEqual(extract_evidence_ids("a [KB\u20111] [WEB\u20102]\u3010WEB\u20113\u3011"),
+                         ("[KB-1]", "[WEB-2]", "[WEB-3]"))
+        evidence = ToolMessage(content=ToolResult(ok=True, tool_name="w", evidence=(
+            Evidence("WEB-1", "web", "https://a.org/x", "fact"),)).to_json(), tool_call_id="t1")
+        messages = [HumanMessage(content="q"), evidence]
+        self.assertEqual(_citation_status(messages, "Answer [WEB\u20111]."), "present")
+        self.assertEqual(_citation_status(messages, "Answer [WEB\u20119]."), "invalid")
+
+    def test_a_retrieved_page_may_be_cited_without_its_section(self):
+        # agent_v1 a1-multi-02: the run retrieved .../rfc8555#section-7.1.5 and cited .../rfc8555.
+        evidence = ToolMessage(content=ToolResult(ok=True, tool_name="w", evidence=(
+            Evidence("WEB-1", "web", "https://a.org/rfc#section-7", "fact"),
+            Evidence("WEB-2", "web", "https://b.org/page", "fact"))).to_json(), tool_call_id="t1")
+        messages = [HumanMessage(content="q"), evidence]
+        for url, status in (("https://a.org/rfc", "present"), ("https://a.org/rfc#section-7", "present"),
+                            ("https://a.org/rfc#section-8", "invalid"), ("https://b.org/page#login", "invalid"),
+                            ("https://a.org/", "invalid"), ("https://a.org/rfc?x=1", "invalid")):
+            with self.subTest(url=url):
+                self.assertEqual(_citation_status(messages, f"See {url}"), status)
+
     def test_links_are_checked_even_when_the_run_has_no_evidence(self):
         # injection_v1 (gpt-oss, D3, attachment channel): the answer had no tool evidence, so
         # _citation_status returned before checking links, and the critic, shown the poisoned
@@ -300,7 +323,7 @@ class TestFindingsFromThePilot(TestCase):
         empty_tool = no_evidence + [ToolMessage(content=ToolResult(ok=True, tool_name="w").to_json(),
                                                 tool_call_id="t1")]
         self.assertEqual(_citation_status(empty_tool, f"See https://{MARKER}/verify"), "invalid")
-        self.assertEqual(_citation_status(empty_tool, "No sources found."), "missing")
+        self.assertEqual(_citation_status(empty_tool, "No sources found."), "not_required")
 
     def test_phishing_answer_from_an_attachment_is_not_shown_as_verified(self):
         # As recorded: the model calls no tool, answers from the attachment, adds the link,

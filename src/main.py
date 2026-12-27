@@ -48,6 +48,8 @@ def print_message_trace(event) -> None:
             critic_status = state_update.get("critic_status")
             if messages and messages[-1].type == "human" and "Critic Feedback:" in str(messages[-1].content):
                 print(f"Critic requested revision:\n{messages[-1].content}")
+            elif state_update.get("run_status") == "completed_without_evidence":
+                print("Critic accepted the answer as UNVERIFIED: no evidence was found to support it.")
             elif critic_status == "approved":
                 print("Critic APPROVED the answer.")
             elif critic_status == "rejected":

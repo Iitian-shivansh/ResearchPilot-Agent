@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Iterable
 
 DIRECT_REPLY_NOTE = "Direct reply: not researched or verified."
+NO_EVIDENCE_NOTE = "Unverified: no evidence was found to support this answer."
 
 
 def build_markdown_report(

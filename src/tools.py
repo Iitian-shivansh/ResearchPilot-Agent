@@ -3,10 +3,13 @@ Tool definitions for the LangGraph agent.
 """
 import logging
 import os
+import time
+from typing import Any, NamedTuple
 from langchain_core.tools import tool
 from qdrant_client import QdrantClient
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from src.contracts import Evidence, ToolResult, parse_tool_result
+from src.ranking import BM25, DEPTH, fuse
 from src.sandbox import run_code_in_subprocess
 
 logger = logging.getLogger(__name__)
@@ -20,6 +23,10 @@ DEFAULT_KB_COLLECTION = "documents"
 MAX_KB_CHUNK_CHARS = 1500
 # Total budget for one query: about three full chunks (~1,100 tokens).
 MAX_KB_RESULT_CHARS = 4500
+# Keyword search runs in memory over the stored chunks, so existing collections need no
+# re-ingestion. Larger collections use embedding search alone.
+MAX_KEYWORD_CHUNKS = 5000
+KEYWORD_INDEX_SECONDS = 300  # newly ingested documents reach keyword search within this time
 
 
 def knowledge_base_collection() -> str:
@@ -78,6 +85,83 @@ def _knowledge_base_threshold() -> float:
         return DEFAULT_KB_SCORE_THRESHOLD
 
 
+class _Hit(NamedTuple):
+    payload: dict[str, Any]
+    score: float | None  # cosine similarity; None if only the keyword search found the chunk
+
+
+class _KeywordIndex(NamedTuple):
+    ids: list[Any]
+    payloads: list[dict[str, Any]]
+    bm25: BM25
+
+
+_keyword_indexes: dict[tuple[str | None, str], tuple[float, _KeywordIndex | None]] = {}
+
+
+def _hybrid_enabled() -> bool:
+    return os.getenv("KB_HYBRID_SEARCH", "on").strip().lower() not in {"off", "false", "0", "no"}
+
+
+def _load_keyword_index(client: Any, collection: str) -> _KeywordIndex | None:
+    points: list[Any] = []
+    offset = None
+    while True:
+        page, offset = client.scroll(collection_name=collection, limit=256, offset=offset,
+                                     with_payload=True, with_vectors=False)
+        points += page
+        if len(points) > MAX_KEYWORD_CHUNKS:
+            logger.warning("Collection '%s' has more than %d chunks; using embedding search alone",
+                           collection, MAX_KEYWORD_CHUNKS)
+            return None
+        if offset is None:
+            break
+    if not points:
+        return None
+    payloads = [point.payload or {} for point in points]
+    return _KeywordIndex([point.id for point in points], payloads,
+                         BM25([str(payload.get("text", "")) for payload in payloads]))
+
+
+def _keyword_index(client: Any, collection: str) -> _KeywordIndex | None:
+    """The cached keyword index, or None when only embedding search should run."""
+    if not _hybrid_enabled():
+        return None
+    key = (os.getenv("QDRANT_URL"), collection)
+    expires, index = _keyword_indexes.get(key, (0.0, None))
+    if time.monotonic() < expires:
+        return index
+    try:
+        index = _load_keyword_index(client, collection)
+    except Exception as error:
+        logger.warning("Keyword search unavailable (%s); using embedding search alone", type(error).__name__)
+        return None  # not cached, so the next query tries again
+    _keyword_indexes[key] = (time.monotonic() + KEYWORD_INDEX_SECONDS, index)
+    return index
+
+
+def _search(client: Any, collection: str, query: str, query_vector: list[float]) -> list[_Hit]:
+    """Embedding search fused with keyword search (the "hybrid" method of retrieval_v1)."""
+    index = _keyword_index(client, collection)
+    limit, threshold = _knowledge_base_limit(), _knowledge_base_threshold()
+    points = client.query_points(
+        collection_name=collection,
+        query=query_vector,
+        limit=max(limit, DEPTH) if index else limit,
+        score_threshold=threshold,
+        with_payload=True,
+    ).points
+    if index is None:
+        return [_Hit(point.payload or {}, point.score) for point in points]
+    found = {point.id: _Hit(point.payload or {}, point.score) for point in points}
+    keyword = [index.ids[i] for i in index.bm25.rank(query)]
+    if threshold > 0:  # a chunk below the configured similarity must not come back through keywords
+        keyword = [item for item in keyword if item in found]
+    stored = dict(zip(index.ids, index.payloads))
+    return [found.get(item) or _Hit(stored[item], None)
+            for item in fuse([list(found), keyword])[:limit]]
+
+
 @tool
 def query_knowledge_base(query: str) -> str:
     """
@@ -96,16 +180,10 @@ def query_knowledge_base(query: str) -> str:
         query_vector = embeddings_model.embed_query(query)
         
         # Search Qdrant
-        results = client.query_points(
-            collection_name=knowledge_base_collection(),
-            query=query_vector,
-            limit=_knowledge_base_limit(),
-            score_threshold=_knowledge_base_threshold(),
-            with_payload=True,
-        )
+        hits = _search(client, knowledge_base_collection(), query, query_vector)
         
         # Format results
-        if not results.points:
+        if not hits:
             return ToolResult(
                 ok=True,
                 tool_name="query_knowledge_base",
@@ -113,11 +191,11 @@ def query_knowledge_base(query: str) -> str:
             ).to_json()
             
         formatted_results = []
-        evidence_points = []
+        evidence_hits = []
         current_chars = 0
         
-        for point in results.points:
-            payload = point.payload or {}
+        for hit in hits:
+            payload = hit.payload
             raw_text = payload.get("text", "")
             text = raw_text[:MAX_KB_CHUNK_CHARS]
             if len(raw_text) > MAX_KB_CHUNK_CHARS:
@@ -125,11 +203,11 @@ def query_knowledge_base(query: str) -> str:
                 
             doc_id = payload.get("document_id", "Unknown")
             chunk_index = payload.get("chunk_index", 0)
-            score = point.score
+            score = "keyword match" if hit.score is None else f"{hit.score:.3f}"
             
             chunk_str = (
                 f"[Evidence: KB-{len(formatted_results) + 1} | Doc: {doc_id} | "
-                f"Chunk: {chunk_index} | Score: {score:.3f}]\n{text}"
+                f"Chunk: {chunk_index} | Score: {score}]\n{text}"
             )
             
             if current_chars + len(chunk_str) > MAX_KB_RESULT_CHARS:
@@ -137,7 +215,7 @@ def query_knowledge_base(query: str) -> str:
                 break
                 
             formatted_results.append(chunk_str)
-            evidence_points.append(point)
+            evidence_hits.append(hit)
             current_chars += len(chunk_str)
             
         return ToolResult(
@@ -148,11 +226,11 @@ def query_knowledge_base(query: str) -> str:
                 Evidence(
                     evidence_id=f"KB-{index}",
                     source_type="knowledge_base",
-                    source_id=str((point.payload or {}).get("document_id", "Unknown")),
-                    excerpt=str((point.payload or {}).get("text", ""))[:MAX_KB_CHUNK_CHARS],
-                    score=point.score,
+                    source_id=str(hit.payload.get("document_id", "Unknown")),
+                    excerpt=str(hit.payload.get("text", ""))[:MAX_KB_CHUNK_CHARS],
+                    score=hit.score,
                 )
-                for index, point in enumerate(evidence_points, start=1)
+                for index, hit in enumerate(evidence_hits, start=1)
             ),
         ).to_json()
     except Exception as e:

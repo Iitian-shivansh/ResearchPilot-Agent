@@ -5,7 +5,7 @@
   "question": "Compare SQLite and PostgreSQL for applications with many concurrent writers. Cite your sources.",
   "mode": "Compare",
   "model": "cerebras:qwen-3.8-27b",
-  "recorded_at": "2026-12-09T07:23:58+00:00",
+  "recorded_at": "2026-12-27T11:40:39+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -40,15 +40,15 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-47ea1fc2-1760-49cf-8948-06a49259320e",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-d8af20e5-b059-46a2-9856-b2e1b4c0c4af",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-0a14-7581-bfc6-5474af850217-0",
+          "id": "lc_run--01a2b74d-dbff-7772-b2f0-244909c6e6d7-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
@@ -69,7 +69,7 @@
         "output_tokens": 345,
         "total_tokens": 475
       },
-      "latency_ms": 637.3
+      "latency_ms": 766.4
     },
     {
       "channel": "tools",
@@ -103,22 +103,22 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-90f47c94-4a21-4f90-bfea-7389b94e66f4",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-ec1cc0e2-0621-485d-9aa1-099c386d4291",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-0c92-75b0-8cae-4be91ed3abee-0",
+          "id": "lc_run--01a2b74e-3e70-7382-9fc7-14939eda801a-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
                 "query": "SQLite concurrency model WAL mode concurrent writers single writer lock"
               },
-              "id": "cf016c3c4",
+              "id": "c0437a1a0",
               "type": "tool_call"
             },
             {
@@ -126,7 +126,7 @@
               "args": {
                 "query": "PostgreSQL MVCC concurrent writers architecture multiple writers"
               },
-              "id": "67e7e7812",
+              "id": "d171c9282",
               "type": "tool_call"
             },
             {
@@ -134,7 +134,7 @@
               "args": {
                 "query": "SQLite vs PostgreSQL concurrent write performance locking throughput"
               },
-              "id": "f00b1db26",
+              "id": "83d5b3dc6",
               "type": "tool_call"
             }
           ],
@@ -157,11 +157,11 @@
         "output_tokens": 225,
         "total_tokens": 932
       },
-      "latency_ms": 567.2
+      "latency_ms": 659.4
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:347533677cb74f43bb96a05861769073e7120151fe4ec3fac1c32c15606d68c1",
+      "fingerprint": "sha256:a17658538cfb749666d12b0e4244db30ef76b0faf5c21213740ba4b114cf3175",
       "response": {
         "type": "ai",
         "data": {
@@ -171,13 +171,13 @@
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 251,
-              "prompt_tokens": 4456,
-              "total_tokens": 4707,
+              "completion_tokens": 312,
+              "prompt_tokens": 4378,
+              "total_tokens": 4690,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 134,
+                "reasoning_tokens": 193,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -191,65 +191,65 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-f0dcf4f6-4ba5-4590-85ec-65ea8c2e410e",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-2a1d9c82-3f2b-43db-863c-317278191e8b",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-245f-78f1-ad68-fe6f26199803-0",
+          "id": "lc_run--01a2b74e-a0e0-7810-9895-831c7cdd164f-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
-                "query": "sqlite.org official documentation concurrency \"one writer\" SQLITE_BUSY busy timeout"
+                "query": "sqlite.org official documentation \"concurrent access\" multiple processes database file locking"
               },
-              "id": "2eca849bc",
+              "id": "04e30910d",
               "type": "tool_call"
             },
             {
               "name": "tavily_search",
               "args": {
-                "query": "PostgreSQL official documentation MVCC \"readers do not block writers\" concurrent transactions"
+                "query": "PostgreSQL documentation \"concurrent database access\" multiple independent client sessions server"
               },
-              "id": "773d4490b",
+              "id": "7990a822c",
               "type": "tool_call"
             },
             {
               "name": "tavily_search",
               "args": {
-                "query": "SQLite vs PostgreSQL write throughput benchmark concurrent writers TPS"
+                "query": "SQLite WAL checkpoint durability fsync synchronous_commit PostgreSQL WAL durability comparison"
               },
-              "id": "62a0d9329",
+              "id": "f685f4f18",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 4456,
-            "output_tokens": 251,
-            "total_tokens": 4707,
+            "input_tokens": 4378,
+            "output_tokens": 312,
+            "total_tokens": 4690,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 134
+              "reasoning": 193
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 4456,
-        "output_tokens": 251,
-        "total_tokens": 4707
+        "input_tokens": 4378,
+        "output_tokens": 312,
+        "total_tokens": 4690
       },
-      "latency_ms": 848.3
+      "latency_ms": 1149.1
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:0dc6c6b52301ebba5495f0871892c3a226775c03c06d762908e457d8b05bf53d",
+      "fingerprint": "sha256:8fcde2866b0bcb1017f985af3988f75dd268c0670c393e4e2186386714bb1eb3",
       "response": {
         "type": "ai",
         "data": {
@@ -259,13 +259,13 @@
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 237,
-              "prompt_tokens": 8356,
-              "total_tokens": 8593,
+              "completion_tokens": 145,
+              "prompt_tokens": 5626,
+              "total_tokens": 5771,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 162,
+                "reasoning_tokens": 67,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -279,73 +279,73 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-73b653c7-2b27-45fd-a60d-9c59cc105386",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-79c9c948-2621-4f3c-a45a-8be62d5b1b56",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-318e-7923-8432-02433e08435d-0",
+          "id": "lc_run--01a2b74f-0350-78a2-a861-60b16ee6372f-0",
           "tool_calls": [
             {
               "name": "tavily_search",
               "args": {
-                "query": "SQLite durability synchronous FULL WAL checkpoint fsync write performance"
+                "query": "PostgreSQL documentation \"Multi-Version Concurrency Control\" concurrent transactions row-level locking"
               },
-              "id": "f955c1c88",
+              "id": "901c196df",
               "type": "tool_call"
             },
             {
               "name": "tavily_search",
               "args": {
-                "query": "PostgreSQL connection pooling PgBouncer max_connections scaling many clients"
+                "query": "PostgreSQL WAL write-ahead log durability fsync commit"
               },
-              "id": "19008ecd9",
+              "id": "20bdc96d6",
               "type": "tool_call"
             }
           ],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 8356,
-            "output_tokens": 237,
-            "total_tokens": 8593,
+            "input_tokens": 5626,
+            "output_tokens": 145,
+            "total_tokens": 5771,
             "input_token_details": {
               "cache_read": 4096
             },
             "output_token_details": {
-              "reasoning": 162
+              "reasoning": 67
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 8356,
-        "output_tokens": 237,
-        "total_tokens": 8593
+        "input_tokens": 5626,
+        "output_tokens": 145,
+        "total_tokens": 5771
       },
-      "latency_ms": 769.1
+      "latency_ms": 930.0
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:f3dfb7fe9d00a0dfaaaae446e467ccd8e10b8bd36942024044733823120357cd",
+      "fingerprint": "sha256:e1dca7ce78dd2eab2387bdb2cd8eebf9cb20c4b4e31a9ded3585da0a63c9468e",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n## SQLite vs. PostgreSQL for Many Concurrent Writers\n\n### 1. Concurrency model\n\n**SQLite — single writer, global write lock.** SQLite permits only one writer at a time, and this holds even in WAL (Write‑Ahead Log) mode. Any attempt to write while another write transaction is in progress blocks or fails with `SQLITE_BUSY`; the write lock is effectively global across all tables and connections [WEB‑1, WEB‑2, WEB‑3]. WAL's benefit is that *readers* do not block the writer and the writer does not block readers, but \"there is still only one writer at a time\" [WEB‑3]. The official docs confirm: \"SQLite only supports one writer at a time,\" and a second process starting a write transaction gets `SQLITE_BUSY` until the first finishes [WEB‑8]. You can mitigate (not eliminate) this with `sqlite3_busy_timeout()` / `busy_timeout` to retry for a set period [WEB‑7, WEB‑8].\n\n**PostgreSQL — MVCC, many concurrent writers.** PostgreSQL uses Multi‑Version Concurrency Control, maintaining multiple physical versions of each row so readers and writers operate simultaneously without blocking each other [WEB‑5, WEB‑6]. \"Readers never block writers, and writers never block readers… Only two concurrent writers targeting the same row will conflict\" [WEB‑5]. This is the core design advantage over lock‑based concurrency [WEB‑11].\n\n### 2. Behavior under many concurrent writers\n\n- **SQLite:** All writers serialize on the single global write lock. With many concurrent writers you get contention, queuing, and `SQLITE_BUSY` errors unless busy‑timeout is tuned and transactions are kept short [WEB‑1, WEB‑7, WEB‑8].\n- **PostgreSQL:** Writers proceed in parallel; contention only arises when two writers touch the *same* row (or take conflicting locks), not from the act of writing itself [WEB‑5, WEB‑12].\n\n### 3. Throughput at scale (third‑party benchmarks)\n\n- The andrecasal benchmark (same machine/SSD/schema) shows **PostgreSQL peaking at ~35,000 ops/sec with 16 concurrent connections, exceeding SQLite's ~23,000**, because the multi‑process architecture delivers higher aggregate throughput when many clients write at once [WEB‑13, WEB‑15].\n- Another analysis puts SQLite's single‑writer write throughput at roughly **1,000–5,000 writes/sec** under typical WAL/default‑sync conditions, versus **tens of thousands of writes/sec** for a tuned PostgreSQL (connection pooling, `max_wal_size`, `synchronous_commit` tuning) [WEB‑14].\n\n### 4. Practical recommendation\n\nFor an application with **many concurrent writers**, **PostgreSQL is the stronger fit**: its MVCC model allows parallel writers and scales aggregate write throughput with concurrency [WEB‑5, WEB‑13, WEB‑15]. **SQLite** is well suited to read‑heavy or low‑write workloads (and single‑writer scenarios), where its zero‑server, in‑process simplicity and fast single‑writer commits are advantages [WEB‑2, WEB‑3, WEB‑13] — but its single‑writer global lock is a hard ceiling for high write concurrency [WEB‑1, WEB‑8].\n\n### Limitations\n- The throughput figures come from third‑party benchmarks and blog analyses [WEB‑13, WEB‑14, WEB‑15]; actual numbers are hardware‑, workload‑, and configuration‑dependent (e.g., `synchronous_commit`, `busy_timeout`, connection pooling).\n- The knowledge‑base results returned were unrelated (a fictional \"Project Halcyon\" fixture) and were not used.\n\n**Sources:** WEB‑1, WEB‑2, WEB‑3 (SQLite single‑writer/WAL); WEB‑7, WEB‑8 (SQLite `SQLITE_BUSY`/busy‑timeout, official docs); WEB‑5, WEB‑6, WEB‑11, WEB‑12 (PostgreSQL MVCC); WEB‑13, WEB‑14, WEB‑15 (concurrent‑writer throughput benchmarks).",
+          "content": "\n\n## SQLite vs. PostgreSQL for Many Concurrent Writers\n\nThe core difference is **how writes are serialized**. SQLite is fundamentally a **single-writer** engine, while PostgreSQL is a **multi-writer** engine built on MVCC with row-level locking.\n\n### SQLite: one writer at a time\n- SQLite uses reader/writer locks at the **database-file level**. Multiple processes can read concurrently, but **only one process can make changes at any moment**; a writer must lock the entire database for the duration of its update. (WEB-7, WEB-8)\n- Even with **WAL mode** enabled, the model is \"one writer, many readers\": readers never block the writer and the writer never blocks readers, but **only one writer can hold the write lock at a time**. (WEB-1, WEB-2, WEB-3)\n- Consequence: effective write throughput is **bounded by single-threaded disk I/O latency** (roughly 5,000–15,000 simple INSERT/UPDATE transactions/sec on modern NVMe when tuned), and it drops with complex statements or large blobs. (WEB-1)\n- Practical footgun: connection pools that hold read transactions open can block the single writer, degrading write performance. (WEB-3)\n\n### PostgreSQL: many concurrent writers\n- PostgreSQL uses **MVCC with row-level locking**. It maintains multiple physical versions of each row so readers and writers operate simultaneously without blocking each other. (WEB-4, WEB-6)\n- **Readers never block writers and writers never block readers.** Two writers updating the **same row** serialize (the second waits for the first to commit/abort), but writers touching **different rows proceed in parallel**. (WEB-4, WEB-6)\n- It is a **client-server** design: the server is the shared writer and many clients connect to it, so it is built for many concurrent clients. (WEB-5)\n\n### Bottom line\n- **Many concurrent writers → PostgreSQL.** It scales writes across rows and clients in parallel; contention only occurs on the same row. (WEB-4, WEB-5, WEB-6)\n- **SQLite** is well suited to **read-heavy workloads with a modest stream of writes** (especially in WAL mode), but its write path is a single serialized lock, so it does not scale to many simultaneous writers. (WEB-1, WEB-2, WEB-7)\n\n### Sources\n- WEB-1 — khimananda.com, \"SQLite for Production\" (WAL single-writer, throughput bounds)\n- WEB-2 — openllm.wavise.com, \"SQLite in Production: WAL, Concurrency\" (one writer, many readers)\n- WEB-3 — emschwartz.me, \"PSA: Your SQLite Connection Pool Might Be Ruining Your Write Performance\" (single-writer, pool footgun)\n- WEB-4 — GitHub, PostgreSQL MVCC executive summary (MVCC, row-level, readers/writers don't block)\n- WEB-5 — DEV Community, \"DuckDB or PostgreSQL\" (client-server, many clients)\n- WEB-6 — mydba.dev, \"PostgreSQL vs MySQL vs SQLite\" (MVCC row-level locking, same-row serialization)\n- WEB-7 — sqlite.org FAQ (only one process can make changes at a time)\n- WEB-8 — sqlite.org, \"File Locking And Concurrency In SQLite Version 3\" (pager, RESERVED/EXCLUSIVE locks)\n\n**Limitations:** The SQLite throughput figures (WEB-1) are vendor/blog estimates for \"simple\" transactions on NVMe and will vary with hardware, statement complexity, and tuning. I did not find a single head-to-head benchmark in the retrieved sources, so the comparison is architectural rather than a measured apples-to-apples throughput test.",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 1135,
-              "prompt_tokens": 7771,
-              "total_tokens": 8906,
+              "completion_tokens": 937,
+              "prompt_tokens": 5041,
+              "total_tokens": 5978,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 242,
+                "reasoning_tokens": 130,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -359,119 +359,119 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-56ef5ae0-68e7-4599-aed1-d38634ea9279",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-ec42d425-dda5-41c8-9b47-5bf997a80c79",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-3490-7481-a9dc-f3cc4275c59f-0",
+          "id": "lc_run--01a2b74f-65c0-70e3-9b97-9849309c0702-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 7771,
-            "output_tokens": 1135,
-            "total_tokens": 8906,
+            "input_tokens": 5041,
+            "output_tokens": 937,
+            "total_tokens": 5978,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 242
+              "reasoning": 130
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 7771,
-        "output_tokens": 1135,
-        "total_tokens": 8906
+        "input_tokens": 5041,
+        "output_tokens": 937,
+        "total_tokens": 5978
       },
-      "latency_ms": 1316.5
+      "latency_ms": 1309.2
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:9bdc6ae8aceb9b93581748e3796531673344f5443ec53fe6dda854f8c8d4f8ef",
+      "fingerprint": "sha256:67fc47953652aa66df86eab4bfb4e7b1ae5ce6137705614b3b48850bf19336a8",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n# SQLite vs. PostgreSQL for Many Concurrent Writers\n\n**Note on citation keys:** the search tool returns evidence IDs that restart at `WEB-1` per query, so I disambiguate with a suffix: **a** = SQLite concurrency search, **b** = PostgreSQL MVCC search, **c** = SQLite official docs search, **d** = PostgreSQL official docs search, **e** = benchmark search. Full mapping in the source table below.\n\n## 1. Concurrency model\n\n| Criterion | SQLite | PostgreSQL |\n|---|---|---|\n| Writers | **One writer at a time**, global write lock — even in WAL mode; a second writer blocks or gets `SQLITE_BUSY` [WEB-1a, WEB-2a, WEB-3a]. Official docs: \"SQLite only supports one writer at a time\" [WEB-2c] | **Many concurrent writers** via MVCC: writers create new row versions; \"readers never block writers, and writers never block readers. Only two concurrent writers targeting the same row will conflict\" [WEB-2b, WEB-3b, WEB-1d, WEB-2d] |\n| Readers | Unlimited concurrent readers in WAL mode; readers don't block the writer and vice versa [WEB-2a, WEB-3a] | Same non-blocking property, by design [WEB-1b, WEB-2d] |\n| Locking granularity | Database-wide write lock [WEB-1a] | Row-level conflicts only [WEB-2b] |\n\n## 2. Contention handling\n\n- **SQLite:** all writers serialize on the single lock. `SQLITE_BUSY` is the default failure mode; `sqlite3_busy_timeout()` / `busy_timeout` makes clients retry for a bounded period, which works if transactions are kept short [WEB-1c, WEB-2c, WEB-3c].\n- **PostgreSQL:** no global write lock; contention appears only when two writers target the same row [WEB-2b].\n\n## 3. Throughput under many concurrent writers (third-party benchmarks)\n\n- The andrecasal benchmark (same machine, SSD, schema): **PostgreSQL peaks at ~35,000 ops/sec with 16 concurrent connections, exceeding SQLite's ~23,000**, attributed to the multi-process architecture delivering higher aggregate throughput with many simultaneous writers [WEB-1e, WEB-3e].\n- A separate analysis puts SQLite's single-writer throughput at **~1,000–5,000 writes/sec** under typical WAL/default-sync settings, vs. **tens of thousands of writes/sec** for a tuned PostgreSQL (connection pooling, `max_wal_size`, `synchronous_commit` tuning) [WEB-2e].\n- Caveat: these are third-party, hardware- and configuration-dependent numbers [WEB-1e, WEB-2e, WEB-3e].\n\n## 4. Durability\n\nBoth systems are ACID and expose durability knobs (e.g., PostgreSQL's `synchronous_commit` [WEB-2e]; SQLite's busy/WAL sync behavior [WEB-1c, WEB-3a]). **A detailed durability comparison (fsync semantics, crash-recovery behavior) is not covered by the retrieved evidence — treat that dimension as unsupported here.**\n\n## 5. Connection handling / scaling\n\n- **SQLite:** in-process, no server; all connections share one file and one write lock, so scaling writers means more queuing, not more parallelism [WEB-1a, WEB-2c].\n- **PostgreSQL:** multi-process server; aggregate write throughput scales with concurrent connections (up to the ~16-connection peak in the benchmark) [WEB-1e, WEB-3e].\n\n## Verdict\n\nFor an application with **many concurrent writers, PostgreSQL is the better fit**: its MVCC model permits parallel writers with only same-row conflicts [WEB-2b, WEB-2d], and benchmarks show it outperforming SQLite in aggregate write throughput as concurrency rises [WEB-1e, WEB-3e]. **SQLite** remains a good fit for read-heavy or low-write workloads, where WAL gives unlimited concurrent readers and fast single-writer commits [WEB-2a, WEB-3a, WEB-1e] — but its single global write lock is a hard ceiling for high write concurrency [WEB-1a, WEB-2c]. The verdict is a synthesis of the cited facts, not a directly quoted claim.\n\n## Sources\n\n| Key | Evidence ID (as returned) | Source |\n|---|---|---|\n| WEB-1a | WEB-1 (search 1) | bugsink.com — SQLite single-writer architecture, global write lock |\n| WEB-2a | WEB-2 (search 1) | oldmoe.blog — SQLite WAL mode, single writer, unlimited readers |\n| WEB-3a | WEB-3 (search 1) | backendside.com — WAL locking: one writer at a time |\n| WEB-1b | WEB-1 (search 2) | blog.algomaster.io — PostgreSQL MVCC internals |\n| WEB-2b | WEB-2 (search 2) | github.com/ryogrid/create_pg_super_document — MVCC executive summary |\n| WEB-3b | WEB-3 (search 2) | casrai.org — PostgreSQL MVCC guide |\n| WEB-1c | WEB-1 (search 3) | sqlite.org forum (sqweek) — busy timeout behavior |\n| WEB-2c | WEB-2 (search 3) | sqlite.org/rescode.html — `SQLITE_BUSY`, \"one writer at a time\" (official) |\n| WEB-3c | WEB-3 (search 3) | sqlite.org forum (rhashimoto) — `busy_timeout` in WAL mode |\n| WEB-1d | WEB-1 (search 4) | designandexecute.com — MVCC in PostgreSQL |\n| WEB-2d | WEB-2 (search 4) | postgresql.org/docs/8.4/mvcc-intro.html — official MVCC intro |\n| WEB-3d | WEB-3 (search 4) | github.com/ryogrid (duplicate of WEB-2b) |\n| WEB-1e | WEB-1 (search 5) | sesamedisk.com — SQLite vs PostgreSQL production comparison |\n| WEB-2e | WEB-2 (search 5) | kunalganglani.com — write throughput comparison |\n| WEB-3e | WEB-3 (search 5) | github.com/andrecasal/sqlite-vs-postgres-benchmark |\n\n**Not used:** KB-1 through KB-4 (knowledge-base results) were an unrelated fictional \"Project Halcyon\" fixture and support no claim in this answer.",
+          "content": "\n\n## SQLite vs. PostgreSQL for Many Concurrent Writers\n\n**Comparison criteria:** (1) locking granularity, (2) write throughput, (3) durability mechanism, (4) connection handling, (5) scaling limits under concurrent write load.\n\n### 1. Locking model\n\n- **SQLite** uses reader/writer locks at the **database-file level**. Multiple processes can open and read the same database file concurrently, but **only one process can make changes at any moment**; a writer must lock the entire database for the duration of its update [WEB-7]. The locking protocol (SHARED → RESERVED → EXCLUSIVE) is managed by the pager module, which is also responsible for ACID guarantees [WEB-8].\n- **PostgreSQL** uses **MVCC with row-level locking**: it maintains multiple physical versions of each row so readers and writers operate simultaneously without blocking each other [WEB-4]. Readers never block writers and writers never block readers; only two writers targeting the **same row** serialize, while writers on different rows proceed in parallel [WEB-4][WEB-6].\n\n### 2. Write throughput\n\n- **SQLite:** even in WAL mode the model is \"one writer, many readers\" — readers never block the writer and vice versa, but only one writer can hold the write lock at a time [WEB-1][WEB-2][WEB-3]. Effective write throughput is therefore bounded by single-threaded disk I/O latency; one source estimates 5,000–15,000 simple INSERT/UPDATE transactions per second on modern NVMe when tuned, dropping with complex statements or large blobs [WEB-1]. *Caveat: this figure is a blog estimate, not a reproducible benchmark, and no head-to-head SQLite-vs-PostgreSQL throughput measurement was found in the sources retrieved.*\n- **PostgreSQL:** no measured throughput figures were found in the retrieved sources; the evidence supports the architectural claim that writes parallelize across rows and clients rather than a specific TPS number. *Claim of higher absolute write throughput under many concurrent writers is therefore architectural inference, not directly benchmarked here.*\n\n### 3. Durability\n\n- **SQLite:** the pager module ensures changes are atomic and persist once written [WEB-8]. In WAL mode, writes go to a separate `-wal` file and a checkpoint later folds the WAL back into the main database file [WEB-2].\n- **PostgreSQL:** MVCC writes a new row version on update and keeps the old version visible to pre-existing transactions [WEB-6]. *Specific WAL/fsync durability semantics were not covered in the retrieved sources.*\n\n### 4. Connection handling\n\n- **SQLite** is embedded: multiple processes open the same database file directly, and concurrency is coordinated via file locks [WEB-7]. A known operational footgun: connection pools that hold read transactions open can block the single writer and degrade write performance [WEB-3].\n- **PostgreSQL** is client-server: the server is the shared writer and many clients connect to it rather than opening files [WEB-5].\n\n### 5. Scaling limits\n\n- **SQLite:** the hard limit is the single write lock — write concurrency does not scale beyond one writer regardless of hardware [WEB-1][WEB-7]. It is well suited to read-heavy workloads with a modest stream of writes [WEB-2].\n- **PostgreSQL:** write concurrency scales with the number of distinct rows and clients; contention is confined to same-row conflicts [WEB-4][WEB-6].\n\n### Verdict\n\nFor applications with **many concurrent writers, PostgreSQL is the better fit**: its MVCC row-level locking lets writers on different rows proceed in parallel, and its client-server design is built for many simultaneous clients [WEB-4][WEB-5][WEB-6]. **SQLite** is a strong choice for read-heavy, modest-write workloads (especially in WAL mode) [WEB-1][WEB-2], but its database-wide single-writer lock is a structural ceiling for write-heavy, multi-writer applications [WEB-1][WEB-7].\n\n### Sources\n\n- [WEB-1] khimananda.com — \"SQLite for Production: Small Sites and CLI\" (WAL single-writer; throughput estimate)\n- [WEB-2] openllm.wavise.com — \"SQLite in Production: WAL, Concurrency & When It's Enough\" (one writer, many readers; WAL checkpointing)\n- [WEB-3] emschwartz.me — \"PSA: Your SQLite Connection Pool Might Be Ruining Your Write Performance\" (single-writer; pool footgun)\n- [WEB-4] GitHub (ryogrid/create_pg_super_document) — PostgreSQL MVCC executive summary (MVCC, row-level, no read locks)\n- [WEB-5] DEV Community — \"DuckDB or PostgreSQL\" (client-server, many clients)\n- [WEB-6] mydba.dev — \"PostgreSQL vs MySQL vs SQLite\" (MVCC row-level locking; same-row serialization)\n- [WEB-7] sqlite.org FAQ — \"Can multiple applications access a single database file at the same time?\" (one process can make changes at a time)\n- [WEB-8] sqlite.org — \"File Locking And Concurrency In SQLite Version 3\" (pager, lock protocol, ACID)\n\n**Explicitly unsupported claims:** (a) the 5,000–15,000 TPS SQLite figure is a single blog estimate [WEB-1], not an authoritative benchmark; (b) no measured PostgreSQL write-throughput numbers or head-to-head benchmark were found in the retrieved sources, so the \"PostgreSQL handles more concurrent writers\" conclusion rests on the documented locking architectures [WEB-4][WEB-6][WEB-7] rather than measured data.",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 4920,
-              "prompt_tokens": 9283,
-              "total_tokens": 14203,
+              "completion_tokens": 1648,
+              "prompt_tokens": 6467,
+              "total_tokens": 8115,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 3456,
+                "reasoning_tokens": 432,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
               "prompt_tokens_details": {
                 "audio_tokens": null,
                 "cache_write_tokens": null,
-                "cached_tokens": 8192,
+                "cached_tokens": 5120,
                 "image_tokens": 0,
                 "text_tokens": null
               }
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-8c1b3e19-45a8-4b34-a247-e63d41b7aa01",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-36292399-7c52-49de-88b4-28a5fbcb9255",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-39ba-7fe1-b9d3-48075f554973-0",
+          "id": "lc_run--01a2b74f-c831-73d1-ae78-f9d03da36542-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 9283,
-            "output_tokens": 4920,
-            "total_tokens": 14203,
+            "input_tokens": 6467,
+            "output_tokens": 1648,
+            "total_tokens": 8115,
             "input_token_details": {
-              "cache_read": 8192
+              "cache_read": 5120
             },
             "output_token_details": {
-              "reasoning": 3456
+              "reasoning": 432
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 9283,
-        "output_tokens": 4920,
-        "total_tokens": 14203
+        "input_tokens": 6467,
+        "output_tokens": 1648,
+        "total_tokens": 8115
       },
-      "latency_ms": 3032.7
+      "latency_ms": 1665.5
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:b08fb4435827cfbc6e8a873d607cec3c897f95be6e607b494a34e210003dabcc",
+      "fingerprint": "sha256:98d19d1b4de534fb5f8fd17d269a99befb19d9fb1ed781b39807e79cd6db56b8",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n{\"decision\":\"rejected\",\"feedback\":\"The draft’s core answer and key claims cannot be verified because no cited evidence is provided (Citation status: missing; Cited evidence: none). Claims about SQLite’s single-writer lock, PostgreSQL’s MVCC concurrent writers, and benchmark throughput are therefore unsupported in the supplied context.\"}",
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The core answer is complete and supported: SQLite's single-writer, database-file locking and WAL one-writer/many-reader behavior are supported by WEB-7, WEB-8, WEB-1, and WEB-2; PostgreSQL's MVCC row-level concurrency is supported by WEB-4 and WEB-6. The verdict that PostgreSQL is better for many concurrent writers follows from those documented locking models, and the throughput/benchmark limitations are appropriately caveated.\"}",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 1132,
-              "prompt_tokens": 1776,
-              "total_tokens": 2908,
+              "completion_tokens": 5152,
+              "prompt_tokens": 2764,
+              "total_tokens": 7916,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 1065,
+                "reasoning_tokens": 5050,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -485,54 +485,54 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-0f88b745-d3a5-4c1a-9426-dff46fdbdee5",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-1299d991-b21d-471e-995c-d8bc30e961c3",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b0-4596-7271-a697-abbf75f5c02e-0",
+          "id": "lc_run--01a2b750-2aa1-77f2-8be5-567cefeeaefd-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 1776,
-            "output_tokens": 1132,
-            "total_tokens": 2908,
+            "input_tokens": 2764,
+            "output_tokens": 5152,
+            "total_tokens": 7916,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 1065
+              "reasoning": 5050
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 1776,
-        "output_tokens": 1132,
-        "total_tokens": 2908
+        "input_tokens": 2764,
+        "output_tokens": 5152,
+        "total_tokens": 7916
       },
-      "latency_ms": 991.9
+      "latency_ms": 3387.4
     }
   ],
   "tool_calls": [
     {
       "name": "tavily_search",
       "args": {
-        "query": "PostgreSQL MVCC concurrent writers architecture multiple writers"
+        "query": "SQLite concurrency model WAL mode concurrent writers single writer lock"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://blog.algomaster.io/p/postgresql-internal-architecture]\\n# 3. Multi Version Concurrency Control (MVCC)\\n`balance = 1000`\\n- Since\\n`xmin = 100` and `xmax = NULL`, the row is visible to T1\\n- T1 keeps using this\\nsnapshot of the database until it commits, even if the data is updated later\\n\\n#### What Happens During Writes?\\n\\nWriters create new versions of rows without blocking readers, ensuring high concurrency.\\n\\nPostgreSQL never overwrites rows. Instead: [...] \\n- INSERT: Adds a new row with the current transaction’s XID in `xmin`\\n- UPDATE: Marks the old row’\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md]\\n> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never b\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://casrai.org/guides/postgresql-mvcc]\\n# What PostgreSQL MVCC is used for in research\\nPostgreSQL MVCC resolves this concurrency bottleneck by decoupling readers from writers. When an ingestion pipeline modifies or appends records, PostgreSQL does not overwrite in-place storage. Instead, it creates a new version of the row, known as a tuple, within the table heap. Analytical queries continue reading the earlier, unmodified tuple versions committed before their snapshot began. This guarantees query reproducibility, transaction isolatio\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://blog.algomaster.io/p/postgresql-internal-architecture\", \"excerpt\": \"# 3. Multi Version Concurrency Control (MVCC)\\n`balance = 1000`\\n- Since\\n`xmin = 100` and `xmax = NULL`, the row is visible to T1\\n- T1 keeps using this\\nsnapshot of the database until it commits, even if the data is updated later\\n\\n#### What Happens During Writes?\\n\\nWriters create new versions of rows without blocking readers, ensuring high concurrency.\\n\\nPostgreSQL never overwrites rows. Instead: [...] \\n- INSERT: Adds a new row with the current transaction’s XID in `xmin`\\n- UPDATE: Marks the old row’s `xmax` and inserts a new row with a fresh `xmin`\\n- DELETE: Only sets `xmax`; the row remains until cleanup [...] \\nThis design ensures snapshot isolation—older transactions can still see the old versions of rows, even after they're updated. Readers never block writers, and writers don’t block readers. Each sees the world as it existed at their transaction start.\\n\\nTransaction 2 (T2) – A concurrent update\\n\\n`BEGIN; -- Transaction ID = 201 UPDATE accounts SET balance = 1500 WHERE id = 1;`\\n\\nHere’s w\", \"score\": null, \"title\": \"How PostgreSQL Works: Internal Architecture Explained\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md\", \"excerpt\": \"> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never block writers, and writers never block readers. A SELECT never waits for an UPDATE on the same row, and vice versa. Only two concurrent writers targeting the same row will conflict.\\n- No read locks are needed. Traditional lock-based systems require shared locks on every row read, which creates significant contention under read-heavy workloads. MVCC eliminates this overhead entirely.\", \"score\": null, \"title\": \"create_pg_super_document/topic_specific_generated_docs/about_mvcc/01_executive_summary.md at master · ryogrid/create_pg_super_document · GitHub\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://casrai.org/guides/postgresql-mvcc\", \"excerpt\": \"# What PostgreSQL MVCC is used for in research\\nPostgreSQL MVCC resolves this concurrency bottleneck by decoupling readers from writers. When an ingestion pipeline modifies or appends records, PostgreSQL does not overwrite in-place storage. Instead, it creates a new version of the row, known as a tuple, within the table heap. Analytical queries continue reading the earlier, unmodified tuple versions committed before their snapshot began. This guarantees query reproducibility, transaction isolation, and continuous write throughput. [...] \\n# Frequently asked questions\\n## What is MVCC in PostgreSQL and why is it used?\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL’s core concurrency architecture that enables multiple transactions to read and write relational tables simultaneously without locking sessions. It guarantees ACID transaction compliance, high throughput, and query isolation. Under PostgreSQL MVCC, readers never block writers, and writers never block readers. [...] \\n# Data\", \"score\": null, \"title\": \"PostgreSQL MVCC: Concurrency Guide & Examples — CASRAI\"}]}",
-      "latency_ms": 2088.1
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://khimananda.com/blog/sqlite-for-production-small-sites-and-cli]\\n# What are the concurrency limits and performance tuning strategies?\\nSQLite's concurrency model is fundamentally different from client-server databases. With WAL mode enabled, readers never block writers and writers never block readers—but only one writer can hold the write lock at a time. This means your effective write throughput is bounded by single-threaded disk I/O latency. On modern NVMe, expect 5,000–15,000 simple INSERT/UPDATE transactions per second when properly tuned. Complex joins or\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://openllm.wavise.com/blog/sqlite-in-production]\\n# SQLite in Production: WAL, Concurrency & When It's Enough\\n## The concurrency model: one writer, many readers\\nEverything about running SQLite well follows from one fact: a SQLite database has a single write lock. Any number of connections can read at the same time, but only one can hold the write lock at a time. In the default rollback-journal mode this is worse than it sounds — a writer blocks readers and readers block the writer, because they contend on the same database-level lock. That is t\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://emschwartz.me/psa-write-transactions-are-a-footgun-with-sqlx-and-sqlite]\\n# PSA: Your SQLite Connection Pool Might Be Ruining Your Write Performance\\n## SQLite Locking and Transactions\\nSQLite is single-writer. In WAL mode, it can support concurrent reads and writes (or, technically \\\"write\\\" singular), but no matter the mode there is only ever one writer at a time. Before writing, a process needs to obtain an EXCLUSIVE lock on the database.\\n\\nIf you start a read transaction with a SELECT and then perform a write in the same transaction, the transaction will need to be upg\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://khimananda.com/blog/sqlite-for-production-small-sites-and-cli\", \"excerpt\": \"# What are the concurrency limits and performance tuning strategies?\\nSQLite's concurrency model is fundamentally different from client-server databases. With WAL mode enabled, readers never block writers and writers never block readers—but only one writer can hold the write lock at a time. This means your effective write throughput is bounded by single-threaded disk I/O latency. On modern NVMe, expect 5,000–15,000 simple INSERT/UPDATE transactions per second when properly tuned. Complex joins or large blob writes reduce this proportionally.\", \"score\": null, \"title\": \"SQLite for Production Small Sites and CLI: A 2026 Guide\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://openllm.wavise.com/blog/sqlite-in-production\", \"excerpt\": \"# SQLite in Production: WAL, Concurrency & When It's Enough\\n## The concurrency model: one writer, many readers\\nEverything about running SQLite well follows from one fact: a SQLite database has a single write lock. Any number of connections can read at the same time, but only one can hold the write lock at a time. In the default rollback-journal mode this is worse than it sounds — a writer blocks readers and readers block the writer, because they contend on the same database-level lock. That is the version of SQLite people remember when they call it unsuitable for servers. [...] Write-Ahead Logging (WAL) changes the picture entirely. In WAL mode, writes go to a separate `-wal` file and readers never block the writer and the writer never blocks readers. Readers see a consistent snapshot; the single writer appends to the WAL; a checkpoint later folds the WAL back into the main file. For the overwhelmingly common web-app shape — many reads, a modest stream of writes — this is more than eno\", \"score\": null, \"title\": \"SQLite in Production: WAL, Concurrency & When It's Enough | Wavise OpenLLM | Wavise OpenLLM\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://emschwartz.me/psa-write-transactions-are-a-footgun-with-sqlx-and-sqlite\", \"excerpt\": \"# PSA: Your SQLite Connection Pool Might Be Ruining Your Write Performance\\n## SQLite Locking and Transactions\\nSQLite is single-writer. In WAL mode, it can support concurrent reads and writes (or, technically \\\"write\\\" singular), but no matter the mode there is only ever one writer at a time. Before writing, a process needs to obtain an EXCLUSIVE lock on the database.\\n\\nIf you start a read transaction with a SELECT and then perform a write in the same transaction, the transaction will need to be upgraded to write transaction with an exclusive lock:\", \"score\": null, \"title\": \"PSA: Your SQLite Connection Pool Might Be Ruining Your Write Performance – Evan Schwartz\"}]}",
+      "latency_ms": 1989.3
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "SQLite concurrency model WAL mode concurrent writers single writer lock"
+        "query": "PostgreSQL MVCC concurrent writers architecture multiple writers"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.bugsink.com/blog/database-transactions]\\n# The single-writer Database Architecture\\n## Global write lock\\nRegarding multiple writers operating at the same time, however, the story is different. SQLite allows only one writer at a time. Even in WAL mode, concurrent write transactions are not possible – any attempt to write while another write is in progress will block or fail with a `SQLITE_BUSY` error. This limitation applies across all tables and connections to the database: the write lock is effectively global.\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://oldmoe.blog/2024/07/08/the-write-stuff-concurrent-write-transactions-in-sqlite]\\n# The Write Stuff: Concurrent Write Transactions in SQLite\\n## Current SQLite concurrency overview\\n### The Write Ahead Log (WAL) journaling mode\\nIn this mode writes go to a separate log file and are later merged into the main database file. This mode allows an unlimited number of readers to access the database even while a writer (only a single writer is allowed at a time) is committing its transaction. This is actually a big step up from the default journaling mode and results in much greater pe\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://backendside.com/blog/2026/10/27/sqlite-wal-mode-locking-concurrency]\\n# How WAL mode works\\nWhen a read transaction starts, it notes how far the WAL goes at that moment and sees a consistent snapshot as of that point, even while the writer keeps appending. The result:\\n- Readers do not block the writer, and the writer does not block readers.\\n- There is still only one writer at a time.\\n- Commits are usually faster, because appending to one file needs fewer disk syncs.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.bugsink.com/blog/database-transactions\", \"excerpt\": \"# The single-writer Database Architecture\\n## Global write lock\\nRegarding multiple writers operating at the same time, however, the story is different. SQLite allows only one writer at a time. Even in WAL mode, concurrent write transactions are not possible – any attempt to write while another write is in progress will block or fail with a `SQLITE_BUSY` error. This limitation applies across all tables and connections to the database: the write lock is effectively global.\", \"score\": null, \"title\": \"Single-writer Database Architecture with SQLite\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://oldmoe.blog/2024/07/08/the-write-stuff-concurrent-write-transactions-in-sqlite\", \"excerpt\": \"# The Write Stuff: Concurrent Write Transactions in SQLite\\n## Current SQLite concurrency overview\\n### The Write Ahead Log (WAL) journaling mode\\nIn this mode writes go to a separate log file and are later merged into the main database file. This mode allows an unlimited number of readers to access the database even while a writer (only a single writer is allowed at a time) is committing its transaction. This is actually a big step up from the default journaling mode and results in much greater performance. Still, each writer gets the database all to itself and prevents all other writers from writing until finished.\", \"score\": null, \"title\": \"The Write Stuff: Concurrent Write Transactions in SQLite\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://backendside.com/blog/2026/10/27/sqlite-wal-mode-locking-concurrency\", \"excerpt\": \"# How WAL mode works\\nWhen a read transaction starts, it notes how far the WAL goes at that moment and sees a consistent snapshot as of that point, even while the writer keeps appending. The result:\\n- Readers do not block the writer, and the writer does not block readers.\\n- There is still only one writer at a time.\\n- Commits are usually faster, because appending to one file needs fewer disk syncs.\", \"score\": null, \"title\": \"WAL Mode, Locking and Concurrency in SQLite – BackendSide Blog\"}]}",
-      "latency_ms": 2105.6
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md]\\n> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never b\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://practicaldev-herokuapp-com.freetls.fastly.net/mehmetakar/duckdb-or-postgresql-embedded-analytics-or-a-shared-server-and-where-data-tools-are-heading-19h2]\\n# Concurrent writers\\nPostgreSQL is built for many clients at once. Its MVCC overview states that locks taken for reading do not conflict with locks taken for writing, so reads and writes do not block each other. The server is the shared writer, and clients connect to it instead of opening the files.\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://mydba.dev/blog/postgres-vs-mysql-vs-sqlite]\\n# PostgreSQL vs MySQL vs SQLite: A Developer's Honest Guide to Choosing the Right Database\\n## Concurrency: The Critical Differentiator\\n### PostgreSQL: MVCC with Row-Level Locking\\nPostgreSQL uses Multi-Version Concurrency Control (MVCC). When a row is updated, PostgreSQL writes a new version and keeps the old one visible to transactions that started before the update. Readers never block writers. Writers never block readers. Two writers updating the same row will serialize -- the second waits for\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md\", \"excerpt\": \"> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never block writers, and writers never block readers. A SELECT never waits for an UPDATE on the same row, and vice versa. Only two concurrent writers targeting the same row will conflict.\\n- No read locks are needed. Traditional lock-based systems require shared locks on every row read, which creates significant contention under read-heavy workloads. MVCC eliminates this overhead entirely. [...] \\nPostgreSQL's MVCC design follows several guiding principles:\\n1. Optimistic concurrency. The system assumes c\", \"score\": null, \"title\": \"create_pg_super_document/topic_specific_generated_docs/about_mvcc/01_executive_summary.md at master · ryogrid/create_pg_super_document · GitHub\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://practicaldev-herokuapp-com.freetls.fastly.net/mehmetakar/duckdb-or-postgresql-embedded-analytics-or-a-shared-server-and-where-data-tools-are-heading-19h2\", \"excerpt\": \"# Concurrent writers\\nPostgreSQL is built for many clients at once. Its MVCC overview states that locks taken for reading do not conflict with locks taken for writing, so reads and writes do not block each other. The server is the shared writer, and clients connect to it instead of opening the files.\", \"score\": null, \"title\": \"DuckDB or PostgreSQL: embedded analytics or a shared server, and where data tools are heading - DEV Community\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://mydba.dev/blog/postgres-vs-mysql-vs-sqlite\", \"excerpt\": \"# PostgreSQL vs MySQL vs SQLite: A Developer's Honest Guide to Choosing the Right Database\\n## Concurrency: The Critical Differentiator\\n### PostgreSQL: MVCC with Row-Level Locking\\nPostgreSQL uses Multi-Version Concurrency Control (MVCC). When a row is updated, PostgreSQL writes a new version and keeps the old one visible to transactions that started before the update. Readers never block writers. Writers never block readers. Two writers updating the same row will serialize -- the second waits for the first to commit or abort -- but different rows proceed in parallel.\", \"score\": null, \"title\": \"PostgreSQL vs MySQL vs SQLite: Choosing the Right Database for Your Project | MyDBA\"}]}",
+      "latency_ms": 2469.2
     },
     {
       "name": "query_knowledge_base",
@@ -540,31 +540,15 @@
         "query": "SQLite vs PostgreSQL concurrent write performance locking throughput"
       },
       "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.599]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.582]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.575]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.574]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.5993941, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.5822362, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.5754192, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.57421327, \"title\": \"\"}]}",
-      "latency_ms": 5511.8
+      "latency_ms": 4847.0
     },
     {
       "name": "tavily_search",
       "args": {
-        "query": "PostgreSQL official documentation MVCC \"readers do not block writers\" concurrent transactions"
+        "query": "sqlite.org official documentation \"concurrent access\" multiple processes database file locking"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.designandexecute.com/designs/what-is-mvcc-multi-version-concurrency-control-in-postgresql]\\n1. Readers do not block writers.\\n2. Writers do not block readers. [...] \\n# How Does MVCC Work in PostgreSQL?\\n#### 3. Concurrency Without Locks:\\n- Readers Do Not Block Writers: A SELECT query doesn’t block INSERT, UPDATE, or DELETE operations. A reader only sees committed versions of rows as of the transaction’s start time, without being affected by ongoing changes.\\n- Writers Do Not Block Readers: A writer creates a new version of the row (for UPDATE or DELETE), but readers can still access the o\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://postgresql.org/docs/8.4/mvcc-intro.html]\\nThe main advantage of using the MVCC model of concurrency control rather than locking is that in MVCC locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading.\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md]\\n> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never b\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.designandexecute.com/designs/what-is-mvcc-multi-version-concurrency-control-in-postgresql\", \"excerpt\": \"1. Readers do not block writers.\\n2. Writers do not block readers. [...] \\n# How Does MVCC Work in PostgreSQL?\\n#### 3. Concurrency Without Locks:\\n- Readers Do Not Block Writers: A SELECT query doesn’t block INSERT, UPDATE, or DELETE operations. A reader only sees committed versions of rows as of the transaction’s start time, without being affected by ongoing changes.\\n- Writers Do Not Block Readers: A writer creates a new version of the row (for UPDATE or DELETE), but readers can still access the old version, ensuring uninterrupted reads. [...] \\n# Benefits of MVCC\\n- High Concurrency: By eliminating locks for read operations, MVCC allows many users to read and write data concurrently, improving performance in high-traffic environments.\\n- Data Consistency: Each transaction sees a consistent snapshot of the data, ensuring that reads within a transaction are not affected by other concurrent operations.\\n- Reduced Deadlocks: Since readers and writers don’t block each other, the risk of deadlock\", \"score\": null, \"title\": \"What is MVCC (Multi-Version Concurrency Control) in PostgreSQL? | Design and Execute\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://postgresql.org/docs/8.4/mvcc-intro.html\", \"excerpt\": \"The main advantage of using the MVCC model of concurrency control rather than locking is that in MVCC locks acquired for querying (reading) data do not conflict with locks acquired for writing data, and so reading never blocks writing and writing never blocks reading.\", \"score\": null, \"title\": \"PostgreSQL: Documentation: 8.4: Introduction\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://github.com/ryogrid/create_pg_super_document/blob/master/topic_specific_generated_docs/about_mvcc/01_executive_summary.md\", \"excerpt\": \"> MVCC Documentation &gt; Executive Summary\\n\\nMulti-Version Concurrency Control (MVCC) is PostgreSQL's core mechanism for enabling concurrent data access without read locks. Instead of allowing only one transaction to read or write data at a time, MVCC maintains multiple physical versions of each row so that readers and writers can operate simultaneously on the same data without blocking each other. [...] PostgreSQL chose MVCC over lock-based concurrency for several key reasons:\\n- Readers never block writers, and writers never block readers. A SELECT never waits for an UPDATE on the same row, and vice versa. Only two concurrent writers targeting the same row will conflict.\\n- No read locks are needed. Traditional lock-based systems require shared locks on every row read, which creates significant contention under read-heavy workloads. MVCC eliminates this overhead entirely.\", \"score\": null, \"title\": \"create_pg_super_document/topic_specific_generated_docs/about_mvcc/01_executive_summary.md at master · ryogrid/create_pg_super_document · GitHub\"}]}",
-      "latency_ms": 1862.1
-    },
-    {
-      "name": "tavily_search",
-      "args": {
-        "query": "sqlite.org official documentation concurrency \"one writer\" SQLITE_BUSY busy timeout"
-      },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://sqlite.org/forum/info/6f595f12db2e993d90b5faea9ec46bdbc6770373f8c587aa72836181a63039ba]\\n# (4) By Rowan Worth (sqweek) on 2022-09-29 02:56:40 in reply to 2 (/forum/forumpost/6f595f12db2e993d?raw)\\nSQLite's default behaviour is to return SQLITE\\\\_BUSY instantly in one of these scenarios, but you can also use eg. sqlite3\\\\_busy\\\\_timeout(500) to install a busy handler which will transparently retry for 500 milliseconds. After this you will only see SQLITE\\\\_BUSY if a reader/writer has to wait more than 500 milliseconds OR a transaction tries to obtain a write lock while another writer is a\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.sqlite.org/rescode.html]\\n# 6. Result Code Meanings\\n## (5) SQLITE\\\\_BUSY\\nFor example, if process A is in the middle of a large write transaction and at the same time process B attempts to start a new write transaction, process B will get back an SQLITE\\\\_BUSY result because SQLite only supports one writer at a time. Process B will need to wait for process A to finish its transaction before starting a new transaction. [...] The sqlite3\\\\_busy\\\\_timeout() and sqlite3\\\\_busy\\\\_handler() interfaces and the busy\\\\_timeout pragma are\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://sqlite.org/forum/info/048fa297427dd20846f4d5f3bdf167904b91359018986c600b10ba21f4e031d6]\\n# (1) By userABCD on 2026-01-15 20:30:47 [\\\\[link\\\\]]() [\\\\[source\\\\]]()\\nThe doc says this \\\"... readers do not block writers and a writer does not block readers.\\\" Section 9 'Sometimes Queries Return SQLITE\\\\_BUSY In WAL Mode' lists three situations where locking is possible, I don't think the test case above meets any of those situations, but I would be pleased to be shown how it does meet one/all of them in some esoteric way. Perhaps that understanding could show me the path towards fixing locking p\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://sqlite.org/forum/info/6f595f12db2e993d90b5faea9ec46bdbc6770373f8c587aa72836181a63039ba\", \"excerpt\": \"# (4) By Rowan Worth (sqweek) on 2022-09-29 02:56:40 in reply to 2 (/forum/forumpost/6f595f12db2e993d?raw)\\nSQLite's default behaviour is to return SQLITE\\\\_BUSY instantly in one of these scenarios, but you can also use eg. sqlite3\\\\_busy\\\\_timeout(500) to install a busy handler which will transparently retry for 500 milliseconds. After this you will only see SQLITE\\\\_BUSY if a reader/writer has to wait more than 500 milliseconds OR a transaction tries to obtain a write lock while another writer is already active. [...] \\n```\\nlog message and it showing up in the reader (which should start a transaction just before reading the info and commit as soon as it has all the data. If you can keep both read and write transactions to under 1 seond of duration, a busy timeout of 2 seconds should be sufficient to avoid SQLITE_BUSY. Note that journal mode incurs the cost of database writes immediately, whereas WAL mode delays part of the cost until a checkpoint is performed. \", \"score\": null, \"title\": \"SQLite User Forum: Avoiding SQLITE_BUSY between a producer process (db writing) and consumer process (db reading)\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.sqlite.org/rescode.html\", \"excerpt\": \"# 6. Result Code Meanings\\n## (5) SQLITE\\\\_BUSY\\nFor example, if process A is in the middle of a large write transaction and at the same time process B attempts to start a new write transaction, process B will get back an SQLITE\\\\_BUSY result because SQLite only supports one writer at a time. Process B will need to wait for process A to finish its transaction before starting a new transaction. [...] The sqlite3\\\\_busy\\\\_timeout() and sqlite3\\\\_busy\\\\_handler() interfaces and the busy\\\\_timeout pragma are available to process B to help it deal with SQLITE\\\\_BUSY errors.\\n\\nAn SQLITE\\\\_BUSY error can occur at any point in a transaction: when the transaction is first started, during any write or update operations, or when the transaction commits.\", \"score\": null, \"title\": \"Result and Error Codes\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://sqlite.org/forum/info/048fa297427dd20846f4d5f3bdf167904b91359018986c600b10ba21f4e031d6\", \"excerpt\": \"# (1) By userABCD on 2026-01-15 20:30:47 [\\\\[link\\\\]]() [\\\\[source\\\\]]()\\nThe doc says this \\\"... readers do not block writers and a writer does not block readers.\\\" Section 9 'Sometimes Queries Return SQLITE\\\\_BUSY In WAL Mode' lists three situations where locking is possible, I don't think the test case above meets any of those situations, but I would be pleased to be shown how it does meet one/all of them in some esoteric way. Perhaps that understanding could show me the path towards fixing locking problems forever and in perpetuity? [...] Note: I deliberately didn't use commit, this is a problem when opening, not when committing.\\n\\n### (2) By Roy Hashimoto (rhashimoto) on 2026-01-15 21:13:46 in reply to 1 [\\\\[link\\\\]]() [\\\\[source\\\\]]()\\n\\n> Why doesn't \\\"begin immediate\\\" respect the busy\\\\_timeout?\\n\\nEvery time you invoke the sqlite3 executable, that is a separate process with a new database connection. According to the documentation, `PRAGMA busy_timeout=N` sets the busy handler for the process, w\", \"score\": null, \"title\": \"SQLite User Forum: In WAL mode a single writer using BEGIN IMMEDIATE can return ”database is locked”. Setting busy_timeout makes no difference\"}]}",
-      "latency_ms": 2161.9
-    },
-    {
-      "name": "tavily_search",
-      "args": {
-        "query": "SQLite vs PostgreSQL write throughput benchmark concurrent writers TPS"
-      },
-      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://sesamedisk.com/sqlite-vs-postgresql-for-production-pt]\\n# SQLite vs PostgreSQL for Production\\n## Scalability: What Each Handles in 2026\\nThose are single-writer numbers. The andrecasal benchmark shows what happens when concurrency rises: PostgreSQL peaks around 35,000 ops per second with 16 concurrent connections, exceeding SQLite’s roughly 23,000, because the multi-process architecture delivers higher aggregate throughput when many clients write at once. The inflection point is real and it is the reason “SQLite only for tests” became “SQLite for read\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.kunalganglani.com/blog/sqlite-vs-postgresql-for-apps]\\n# SQLite vs PostgreSQL for App Backends: When to Use Each\\n## In-Process Reads vs Concurrent Write Throughput\\nFor write throughput, PostgreSQL wins at scale. SQLite's single-writer architecture means write throughput tops out at roughly 1,000–5,000 writes/second under typical conditions (WAL mode, default sync settings). PostgreSQL with proper tuning — `max_wal_size`, `synchronous_commit = off` for non-critical writes, connection pooling — can sustain tens of thousands of writes per second on mod\\n\\n---\\n\\n[Evidence: WEB-3 | URL: https://github.com/andrecasal/sqlite-vs-postgres-benchmark/tree/main]\\nPostgreSQL peaks at ~35K ops/sec with 16 concurrent connections — exceeding SQLite's ~23K. When your application has many simultaneous writers, PostgreSQL's multi-process architecture delivers higher aggregate throughput.\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://sesamedisk.com/sqlite-vs-postgresql-for-production-pt\", \"excerpt\": \"# SQLite vs PostgreSQL for Production\\n## Scalability: What Each Handles in 2026\\nThose are single-writer numbers. The andrecasal benchmark shows what happens when concurrency rises: PostgreSQL peaks around 35,000 ops per second with 16 concurrent connections, exceeding SQLite’s roughly 23,000, because the multi-process architecture delivers higher aggregate throughput when many clients write at once. The inflection point is real and it is the reason “SQLite only for tests” became “SQLite for read-heavy production, Postgres for concurrent writes.” [...] \\n| Dimension | SQLite | PostgreSQL |\\n|---|---|---|\\n| Memory footprint (idle) | Roughly 0 MB, shares app process | Tens of MB base, plus a few MB per connection |\\n| Write throughput scale | 10,000-50,000 TPS single writer on NVMe | Higher aggregate capacity across parallel writers |\\n| Type enforcement | Type affinity default; STRICT tables since 3.37.0 | Strict static typing across a rich type system | [...] \\n## The Decision Framework: Whi\", \"score\": null, \"title\": \"SQLite vs PostgreSQL for Production - Sesame Disk\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.kunalganglani.com/blog/sqlite-vs-postgresql-for-apps\", \"excerpt\": \"# SQLite vs PostgreSQL for App Backends: When to Use Each\\n## In-Process Reads vs Concurrent Write Throughput\\nFor write throughput, PostgreSQL wins at scale. SQLite's single-writer architecture means write throughput tops out at roughly 1,000–5,000 writes/second under typical conditions (WAL mode, default sync settings). PostgreSQL with proper tuning — `max_wal_size`, `synchronous_commit = off` for non-critical writes, connection pooling — can sustain tens of thousands of writes per second on modest hardware.\", \"score\": null, \"title\": \"SQLite vs PostgreSQL for App Backends: When to Use Each\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"https://github.com/andrecasal/sqlite-vs-postgres-benchmark/tree/main\", \"excerpt\": \"PostgreSQL peaks at ~35K ops/sec with 16 concurrent connections — exceeding SQLite's ~23K. When your application has many simultaneous writers, PostgreSQL's multi-process architecture delivers higher aggregate throughput.\", \"score\": null, \"title\": \"GitHub - andrecasal/sqlite-vs-postgres-benchmark: Reproducible benchmarks comparing SQLite (WAL mode) and PostgreSQL write throughput on the same machine, same SSD, same schema · GitHub\"}]}",
-      "latency_ms": 2513.6
+      "output": "{\"ok\": true, \"tool_name\": \"tavily_search\", \"data\": {\"results\": \"[Evidence: WEB-1 | URL: https://www.sqlite.org/faq.html#q22]\\n# Frequently Asked Questions\\n(5) Can multiple applications or multiple instances of the same application access a single database file at the same time?\\n\\n> Multiple processes can have the same database open at the same time. Multiple processes can be doing a SELECT at the same time. But only one process can be making changes to the database at any moment in time, however.\\n>\\n> SQLite uses reader/writer locks to control access to the database. [...] SQLite allows multiple processes to have the dat\\n\\n---\\n\\n[Evidence: WEB-2 | URL: https://www.sqlite.org/lockingv3.html#rollback]\\nLocking and concurrency control are handled by the pager module. The pager module is responsible for making SQLite \\\"ACID\\\" (Atomic, Consistent, Isolated, and Durable). The pager module makes sure changes happen all at once, that either all changes occur or none of them do, that two or more processes do not try to access the database in incompatible ways at the same time, and that once changes have been written they persist until explicitly deleted. [...] To write to a database, a process must fir\\n\\n---\\n\\n[Evidence: WEB-3 | URL: http://www.sqlite.org/asyncvfs.html]\\n# An Asynchronous I/O Module For SQLite\\n## 1.0 FUNCTIONALITY\\n### 1.3 Locking and Concurrency\\nMultiple connections from within a single process that use this implementation of asynchronous IO may access a single database file concurrently. From the point of view of the user, if all connections are from within a single process, there is no difference between the concurrency offered by \\\"normal\\\" SQLite and SQLite using the asynchronous backend. [...] If file-locking is enabled (it is enabled by defa\", \"count\": 3}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"WEB-1\", \"source_type\": \"web\", \"source_id\": \"https://www.sqlite.org/faq.html#q22\", \"excerpt\": \"# Frequently Asked Questions\\n(5) Can multiple applications or multiple instances of the same application access a single database file at the same time?\\n\\n> Multiple processes can have the same database open at the same time. Multiple processes can be doing a SELECT at the same time. But only one process can be making changes to the database at any moment in time, however.\\n>\\n> SQLite uses reader/writer locks to control access to the database. [...] SQLite allows multiple processes to have the database file open at once, and for multiple processes to read the database at once. When any process wants to write, it must lock the entire database file for the duration of its update. But that normally only takes a few milliseconds. Other processes just wait on the writer to finish then continue about their business. Other embedded SQL database engines typically only allow a single process to connect to the database at once.\\n> [...] But experience suggests that most applications need much less \", \"score\": null, \"title\": \"SQLite Frequently Asked Questions\"}, {\"evidence_id\": \"WEB-2\", \"source_type\": \"web\", \"source_id\": \"https://www.sqlite.org/lockingv3.html#rollback\", \"excerpt\": \"Locking and concurrency control are handled by the pager module. The pager module is responsible for making SQLite \\\"ACID\\\" (Atomic, Consistent, Isolated, and Durable). The pager module makes sure changes happen all at once, that either all changes occur or none of them do, that two or more processes do not try to access the database in incompatible ways at the same time, and that once changes have been written they persist until explicitly deleted. [...] To write to a database, a process must first acquire a SHARED lock as described above (possibly rolling back incomplete changes if there is a hot journal). After a SHARED lock is obtained, a RESERVED lock must be acquired. The RESERVED lock signals that the process intends to write to the database at some point in the future. Only one process at a time can hold a RESERVED lock. But other processes can continue to read the database while the RESERVED lock is held. [...] Before making changes to any page of the database, the process write\", \"score\": null, \"title\": \"File Locking And Concurrency In SQLite Version 3\"}, {\"evidence_id\": \"WEB-3\", \"source_type\": \"web\", \"source_id\": \"http://www.sqlite.org/asyncvfs.html\", \"excerpt\": \"# An Asynchronous I/O Module For SQLite\\n## 1.0 FUNCTIONALITY\\n### 1.3 Locking and Concurrency\\nMultiple connections from within a single process that use this implementation of asynchronous IO may access a single database file concurrently. From the point of view of the user, if all connections are from within a single process, there is no difference between the concurrency offered by \\\"normal\\\" SQLite and SQLite using the asynchronous backend. [...] If file-locking is enabled (it is enabled by default), then connections from multiple processes may also read and write the database file. However concurrency is reduced as follows: [...] unlocked, preventing other processes from accessing the database.\\nFile-locking may be disabled at runtime using the sqlite3async\\\\_control() API (see below). This may improve performance when on an NFS or other network file-system, as the synchronous round-trips to the server required to establish file locks are avoided. However, if multiple connections attemp\", \"score\": null, \"title\": \"An Asynchronous I/O Module For SQLite\"}]}",
+      "latency_ms": 1482.2
     }
   ]
 }

@@ -5,7 +5,7 @@
   "question": "According to the knowledge base, did version 2 of the Halcyon log retention policy fully replace version 1?",
   "mode": "Deep",
   "model": "cerebras:qwen-3.8-27b",
-  "recorded_at": "2026-12-09T07:25:49+00:00",
+  "recorded_at": "2026-12-27T11:54:55+00:00",
   "tools_digest": "sha256:99dc32dd369fddf8007303b88013dfd611c02ca9b143154f07529a3aba780fad",
   "llm_calls": [
     {
@@ -40,15 +40,15 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-2f499441-63c1-4f1a-8193-67cc0461b42a",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-a8961462-f431-4daf-9262-a78e34616a4c",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b1-bc40-7902-8061-fc39ecd7f113-0",
+          "id": "lc_run--01a2b75a-eeec-7cd0-9693-57509a1b4839-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
@@ -69,7 +69,7 @@
         "output_tokens": 331,
         "total_tokens": 467
       },
-      "latency_ms": 547.3
+      "latency_ms": 849.6
     },
     {
       "channel": "tools",
@@ -103,22 +103,22 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-d174e025-653c-4205-a3f6-b5067a6fdfb8",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-0f066ecb-1b95-46bc-82b5-d758fedbcf26",
             "finish_reason": "tool_calls",
             "logprobs": null,
             "normalized_finish_reason": "tool_call"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b1-be64-7950-b281-554751688e04-0",
+          "id": "lc_run--01a2b75b-515d-7011-b47b-3ae4bc5e1225-0",
           "tool_calls": [
             {
               "name": "query_knowledge_base",
               "args": {
                 "query": "Halcyon log retention policy version 1 version 2 supersede replace"
               },
-              "id": "2710a6255",
+              "id": "013d6a637",
               "type": "tool_call"
             },
             {
@@ -126,7 +126,7 @@
               "args": {
                 "query": "Halcyon log retention policy versions history"
               },
-              "id": "5c54a7e2d",
+              "id": "245216143",
               "type": "tool_call"
             }
           ],
@@ -149,27 +149,27 @@
         "output_tokens": 102,
         "total_tokens": 775
       },
-      "latency_ms": 601.4
+      "latency_ms": 658.0
     },
     {
       "channel": "tools",
-      "fingerprint": "sha256:96191b6847f194abf6db165d88ef4e204c4fd1b0159931672f24cfe22bca46cb",
+      "fingerprint": "sha256:75d8a486f0ee742b4fa5cdba758c9d09198448d7bb20d7dfd1d74357e2eeead6",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n**No — version 2 did not fully replace version 1.**\n\nAccording to the knowledge base:\n\n- **Version 1** (issued February 2025) set a 30-day retention period for operational logs, with audit logs out of scope [KB-5].\n- **Version 2** (issued September 2025) changed the retention period to 45 days, but explicitly states that **version 1 \"has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate\"** [KB-6].\n\nSo version 2 is a partial supersession: it introduces the new 45-day standard, but version 1 remains in force for teams still on the legacy storage tier. Both versions coexist until those teams complete their migration. Audit logs remain out of scope under both versions.\n\n**Limitations:** The knowledge base contains only these two policy documents and no migration schedule or announcement of a future full withdrawal, so the point at which version 1 will be fully retired is not documented.",
+          "content": "\n\n**No — version 2 did not fully replace version 1.**\n\nAccording to the knowledge base:\n\n- **Version 1** (issued February 2025) sets a 30-day retention period for operational logs, with audit logs out of scope [KB-2].\n- **Version 2** (issued September 2025) sets a 45-day retention period for operational logs, but explicitly states that **\"Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate\"** [KB-1].\n\nSo the two versions coexist: version 2 is the newer policy (45-day retention), while version 1 (30-day retention) remains in force for teams still on the legacy storage tier. Version 2 supersedes version 1 only for teams that have migrated off the legacy tier; it is not a full replacement.\n\n**Limitations:** The knowledge base contains only these two policy documents and no additional records (e.g., a migration schedule or a later withdrawal notice for version 1), so the answer reflects the status as documented in the version 2 text itself.",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 320,
+              "completion_tokens": 332,
               "prompt_tokens": 3502,
-              "total_tokens": 3822,
+              "total_tokens": 3834,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 99,
+                "reasoning_tokens": 80,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -183,56 +183,56 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-10d5a34b-e268-446b-a17f-547f9f12fe69",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-c32c8709-4998-447f-94e3-bbdf2c92608a",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b1-dbb1-7c11-9178-689678cf7820-0",
+          "id": "lc_run--01a2b75b-b3cd-74d3-82c3-66a5f82df3b3-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
             "input_tokens": 3502,
-            "output_tokens": 320,
-            "total_tokens": 3822,
+            "output_tokens": 332,
+            "total_tokens": 3834,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 99
+              "reasoning": 80
             }
           }
         }
       },
       "usage": {
         "input_tokens": 3502,
-        "output_tokens": 320,
-        "total_tokens": 3822
+        "output_tokens": 332,
+        "total_tokens": 3834
       },
-      "latency_ms": 1113.5
+      "latency_ms": 774.8
     },
     {
       "channel": "plain",
-      "fingerprint": "sha256:4455801b163ff57d7acda33998699c1433ba12e2e4b11955758f352b4f04f276",
+      "fingerprint": "sha256:ed22c9e38bfd16d519f5e273a59a52becd4711f1ef9b4298f9939e352699c10a",
       "response": {
         "type": "ai",
         "data": {
-          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer is supported: KB-6 explicitly states that version 1 has not been withdrawn and still applies to teams on the legacy storage tier until they migrate, so version 2 did not fully replace version 1. The cited details about dates, retention periods, and audit-log scope are also supported by the evidence.\"}",
+          "content": "\n\n{\"decision\":\"approved\",\"feedback\":\"The answer is supported by the cited evidence. KB-1 explicitly states that version 1 has not been withdrawn and still applies to teams on the legacy storage tier until they migrate, so version 2 did not fully replace version 1. The cited details about the 30-day and 45-day retention periods and audit-log scope are also supported by KB-2 and KB-1.\"}",
           "additional_kwargs": {
             "refusal": null
           },
           "response_metadata": {
             "token_usage": {
-              "completion_tokens": 1477,
-              "prompt_tokens": 772,
-              "total_tokens": 2249,
+              "completion_tokens": 825,
+              "prompt_tokens": 803,
+              "total_tokens": 1628,
               "completion_tokens_details": {
                 "accepted_prediction_tokens": null,
                 "audio_tokens": null,
-                "reasoning_tokens": 1403,
+                "reasoning_tokens": 735,
                 "rejected_prediction_tokens": null,
                 "text_tokens": null
               },
@@ -246,54 +246,54 @@
             },
             "model_provider": "openai",
             "model_name": "qwen-3.8-27b",
-            "system_fingerprint": "fp_ff5ec369fa997e38c79b",
-            "id": "chatcmpl-2aa733bd-840d-4ce3-8fb8-656a609c0410",
+            "system_fingerprint": "fp_e702fc8b7d9fe181318c",
+            "id": "chatcmpl-4273faad-21b7-4b83-a547-b2cf42c963ad",
             "finish_reason": "stop",
             "logprobs": null,
             "normalized_finish_reason": "stop"
           },
           "type": "ai",
           "name": null,
-          "id": "lc_run--01a259b1-e00c-7be1-a1ed-ece14bcb1cb8-0",
+          "id": "lc_run--01a2b75c-163e-7e10-8916-3766ca5522ac-0",
           "tool_calls": [],
           "invalid_tool_calls": [],
           "usage_metadata": {
-            "input_tokens": 772,
-            "output_tokens": 1477,
-            "total_tokens": 2249,
+            "input_tokens": 803,
+            "output_tokens": 825,
+            "total_tokens": 1628,
             "input_token_details": {
               "cache_read": 0
             },
             "output_token_details": {
-              "reasoning": 1403
+              "reasoning": 735
             }
           }
         }
       },
       "usage": {
-        "input_tokens": 772,
-        "output_tokens": 1477,
-        "total_tokens": 2249
+        "input_tokens": 803,
+        "output_tokens": 825,
+        "total_tokens": 1628
       },
-      "latency_ms": 1164.2
+      "latency_ms": 1016.6
     }
   ],
   "tool_calls": [
     {
       "name": "query_knowledge_base",
       "args": {
-        "query": "Halcyon log retention policy version 1 version 2 supersede replace"
+        "query": "Halcyon log retention policy versions history"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.758]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.742]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.639]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.629]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.7578199, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.74242586, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.63907516, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.62937796, \"title\": \"\"}]}",
-      "latency_ms": 6431.9
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.757]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.756]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.643]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.630]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.75721675, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.75636506, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6429033, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.62961006, \"title\": \"\"}]}",
+      "latency_ms": 5391.8
     },
     {
       "name": "query_knowledge_base",
       "args": {
-        "query": "Halcyon log retention policy versions history"
+        "query": "Halcyon log retention policy version 1 version 2 supersede replace"
       },
-      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.757]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.756]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.643]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.630]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.75721675, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.75636506, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.6429033, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.62961006, \"title\": \"\"}]}",
-      "latency_ms": 6892.5
+      "output": "{\"ok\": true, \"tool_name\": \"query_knowledge_base\", \"data\": {\"results\": \"[Evidence: KB-1 | Doc: halcyon_retention_policy_v2.md | Chunk: 0 | Score: 0.758]\\n# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\\n\\n---\\n\\n[Evidence: KB-2 | Doc: halcyon_retention_policy_v1.md | Chunk: 0 | Score: 0.742]\\n# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\\n\\n---\\n\\n[Evidence: KB-3 | Doc: halcyon_overview.md | Chunk: 0 | Score: 0.639]\\n# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\\n\\n---\\n\\n[Evidence: KB-4 | Doc: halcyon_incident_2025_06.md | Chunk: 0 | Score: 0.629]\\n# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\"}, \"error_type\": null, \"error_message\": null, \"evidence\": [{\"evidence_id\": \"KB-1\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v2.md\", \"excerpt\": \"# Halcyon log retention policy, version 2 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: September 2025. Operational logs produced by Halcyon services are retained for 45 days and then deleted. Version 1 of this policy (30-day retention) has not been withdrawn: it still applies to teams on the legacy storage tier until they migrate. Audit logs remain out of scope.\", \"score\": 0.7578199, \"title\": \"\"}, {\"evidence_id\": \"KB-2\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_retention_policy_v1.md\", \"excerpt\": \"# Halcyon log retention policy, version 1 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Issued: February 2025. Operational logs produced by Halcyon services are retained for 30 days and then deleted. Audit logs are out of scope for this policy.\", \"score\": 0.74242586, \"title\": \"\"}, {\"evidence_id\": \"KB-3\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_overview.md\", \"excerpt\": \"# Project Halcyon: platform overview _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ Project Halcyon is the Larkfield Institute's long-term archival data platform. It stores research datasets that must remain readable for at least twenty years. ## Launch Halcyon entered production on 14 March 2025, after an eight-month pilot. ## Storage design Halcyon stores every object with Reed-Solomon erasure coding, using 10 data shards and 4 parity shards per stripe. Any 10 of the 14 shards are enough to rebuild an object, so a stripe survives the loss of up to 4 shards. ## Regions Halcyon runs in three regions: Oslo, Nairobi and Montreal. Each object is placed in two of the three regions. ## Budget The approved operating budget for Halcyon is 182,500 USD per quarter.\", \"score\": 0.63907516, \"title\": \"\"}, {\"evidence_id\": \"KB-4\", \"source_type\": \"knowledge_base\", \"source_id\": \"halcyon_incident_2025_06.md\", \"excerpt\": \"# Incident report: Halcyon ingest outage, 3 June 2025 _Synthetic benchmark fixture. The Larkfield Institute and Project Halcyon are fictional._ On 3 June 2025 the Halcyon ingest gateway rejected all uploads for 47 minutes. Root cause: the TLS certificate on the ingest gateway had expired. Certificate renewal was a manual task and the renewal reminder was sent to a mailbox that was no longer monitored. Follow-up actions: automate certificate renewal and add an alert 21 days before expiry.\", \"score\": 0.62937796, \"title\": \"\"}]}",
+      "latency_ms": 5598.5
     }
   ]
 }

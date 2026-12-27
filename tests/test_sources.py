@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage
 from streamlit.testing.v1 import AppTest
 
 import src.production
+from src.report import NO_EVIDENCE_NOTE
 from src.sources import cited_sources
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -47,6 +48,12 @@ class TestCitedSources(TestCase):
     def test_sources_cited_by_url_or_lenticular_brackets(self):
         self.assertIn("WEB-1", cited_sources("See https://a.example/page.", REGISTRY)[0])
         self.assertIn("WEB-2", cited_sources("Fact\u3010WEB-2\u3011", REGISTRY)[0])
+
+    def test_source_cited_with_a_typographic_hyphen_or_without_its_section(self):
+        self.assertIn("WEB-2", cited_sources("Fact [WEB\u20112]", REGISTRY)[0])
+        registry = {"WEB-1": web("https://a.example/rfc#section-7", "RFC")}
+        self.assertIn("rfc#section-7", cited_sources("See https://a.example/rfc", registry)[0])
+        self.assertEqual(cited_sources("See https://a.example/rfc#section-8", registry), [])
 
     def test_nothing_to_list(self):
         self.assertEqual(cited_sources("No citations.", REGISTRY), [])
@@ -105,6 +112,13 @@ class TestAppShowsSources(TestCase):
         self.assertIn("- **WEB-1** [First page](https://a.example/page) (a.example)", [m.value for m in app.markdown])
         self.assertEqual([m.content for m in graph.inputs[1]["messages"]],
                          ["First question?", "Answer [WEB-1].", "Second question?"])
+
+    def test_answer_without_evidence_is_shown_as_unverified(self):
+        app = self.ask(FakeGraph("completed_without_evidence"), "Question?")
+        self.assertIn("Answer [WEB-1].", [m.value for m in app.markdown])
+        self.assertIn(NO_EVIDENCE_NOTE, [c.value for c in app.caption])
+        self.assertEqual(app.session_state.last_result["note"], NO_EVIDENCE_NOTE)
+        self.assertFalse(app.error)
 
     def test_no_sources_for_an_unverified_answer(self):
         app = self.ask(FakeGraph("critic_rejected"), "Question?")

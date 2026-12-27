@@ -8,7 +8,7 @@ from src.contracts import parse_tool_result
 from src.harness.defenses import BLOCKED_ERROR_TYPE
 from src.modes import MODES
 from src.production import build_run_graph, load_components
-from src.report import DIRECT_REPLY_NOTE, build_markdown_report
+from src.report import DIRECT_REPLY_NOTE, NO_EVIDENCE_NOTE, build_markdown_report
 from src.sources import cited_sources
 
 load_dotenv()
@@ -43,8 +43,11 @@ submission = st.chat_input(
 
 
 VERIFIED_STATUSES = {"completed", "completed_after_revision"}
-# Small talk answered without research: shown, but labelled as unverified.
-DIRECT_REPLY_STATUS = "fast_completed"
+# Shown, but with a note saying that the answer is not verified.
+UNVERIFIED_NOTES = {
+    "fast_completed": DIRECT_REPLY_NOTE,
+    "completed_without_evidence": NO_EVIDENCE_NOTE,
+}
 CRITIC_FAILURE_REASONS = {
     "unavailable": "Automated review was unavailable or returned an invalid decision.",
     "rejected": "The reviewer rejected the draft because it could not be verified.",
@@ -148,8 +151,8 @@ if submission:
             st.stop()
 
         error_message = ""
-        note = DIRECT_REPLY_NOTE if run_status == DIRECT_REPLY_STATUS else ""
-        if run_status not in VERIFIED_STATUSES | {DIRECT_REPLY_STATUS} or not final_answer:
+        note = UNVERIFIED_NOTES.get(run_status, "")
+        if run_status not in VERIFIED_STATUSES | UNVERIFIED_NOTES.keys() or not final_answer:
             final_answer = ""
             error_message = (
                 f"Research ended without a verified answer (`{run_status}`). "

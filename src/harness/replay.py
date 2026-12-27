@@ -223,11 +223,15 @@ class Cassette:
 
     def save(self, path: str | Path) -> None:
         payload = {**self.meta, "llm_calls": self.llm_calls, "tool_calls": self.tool_calls}
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text(
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Replace in one step, so an interrupted save cannot damage the existing recording.
+        partial = path.with_name(path.name + ".tmp")
+        partial.write_text(
             json.dumps(scrub(payload), ensure_ascii=False, indent=2, default=str) + "\n",
             encoding="utf-8",
         )
+        os.replace(partial, path)
 
     # -- recording ---------------------------------------------------------- #
     def add_llm(self, entry: dict[str, Any]) -> None:
@@ -325,6 +329,9 @@ class RecordingLLM:
 
     def invoke(self, messages: list[Any], *args: Any, **kwargs: Any) -> Any:
         request = fingerprint(messages)
+        pace = getattr(self.inner, "pace", None)
+        if pace:  # wait for the provider's rate limit before the latency clock starts
+            pace()
         started = time.perf_counter()
         try:
             response = self.inner.invoke(messages, *args, **kwargs)

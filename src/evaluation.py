@@ -18,6 +18,8 @@ EVIDENCE_ID_PATTERN = re.compile(
     r"(?<!\w)\[([A-Z][A-Z0-9_-]*-\d+)\](?!\w)"  # [KB-1], not inside a word
     r"|【([A-Z][A-Z0-9_-]*-\d+)】"  # 【KB-1】, usually written straight after a word
 )
+# Some models (qwen) write the ID with a typographic hyphen, [KB\u20111], which looks the same.
+_HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-"})
 MARKDOWN_URL_PATTERN = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
 BARE_URL_PATTERN = re.compile(r"(?<![\w\"'=])(https?://[^\s<>\"]+)")
 
@@ -44,8 +46,20 @@ def extract_citation_urls(answer: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(urls))
 
 
+def citable_urls(source_url: str) -> tuple[str, ...]:
+    """The links that count as citing a retrieved page: its URL, and that URL without ``#section``.
+
+    The reverse is not accepted: a ``#`` part the run did not retrieve is the model's invention.
+    """
+
+    normalized = normalize_citation_url(source_url)
+    if normalized is None:
+        return ()
+    return tuple(dict.fromkeys((normalized, normalized.split("#", 1)[0])))
+
+
 def available_evidence_urls(messages: Iterable[Any], current_run_only: bool = True) -> tuple[str, ...]:
-    """Collect valid source URLs from successful current-run evidence."""
+    """Collect the URLs an answer may cite: those of successful current-run evidence."""
 
     urls: list[str] = []
     for message in current_run_messages(messages) if current_run_only else messages:
@@ -55,9 +69,8 @@ def available_evidence_urls(messages: Iterable[Any], current_run_only: bool = Tr
         if not result or not result.ok:
             continue
         for evidence in result.evidence:
-            normalized = normalize_citation_url(evidence.source_id) if evidence.source_type == "web" else None
-            if normalized:
-                urls.append(normalized)
+            if evidence.source_type == "web":
+                urls.extend(citable_urls(evidence.source_id))
     return tuple(dict.fromkeys(urls))
 
 
@@ -118,7 +131,7 @@ def extract_evidence_ids(answer: str) -> tuple[str, ...]:
 
     return tuple(dict.fromkeys(
         f"[{ascii_id or lenticular_id}]"
-        for ascii_id, lenticular_id in EVIDENCE_ID_PATTERN.findall(answer or "")
+        for ascii_id, lenticular_id in EVIDENCE_ID_PATTERN.findall((answer or "").translate(_HYPHENS))
     ))
 
 

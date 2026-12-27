@@ -6,7 +6,7 @@ import re
 from typing import Any, Mapping
 from urllib.parse import quote, urlsplit
 
-from src.evaluation import extract_citation_urls, extract_evidence_ids, normalize_citation_url
+from src.evaluation import citable_urls, extract_citation_urls, extract_evidence_ids, normalize_citation_url
 
 MAX_TITLE_CHARS = 120
 # The whole chunk the critic saw: a shorter cut can hide the very fact being cited.
@@ -52,6 +52,6 @@ def cited_sources(answer: str, registry: Mapping[str, Mapping[str, Any]] | None)
     urls = {normalize_citation_url(url) for url in extract_citation_urls(answer)} - {None}
     cited += [
         evidence_id for evidence_id, item in registry.items()
-        if item.get("source_type") == "web" and normalize_citation_url(str(item.get("source_id") or "")) in urls
+        if item.get("source_type") == "web" and urls.intersection(citable_urls(str(item.get("source_id") or "")))
     ]
     return [_source_line(eid, registry[eid]) for eid in dict.fromkeys(cited) if eid in registry]

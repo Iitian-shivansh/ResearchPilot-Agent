@@ -7,8 +7,10 @@ Three modes:
   the grader and metrics code, not the agent.
 - ``--replay``: the agent_v1 suite. The real agent graph runs end to end on
   recorded model and tool responses (cassettes), offline and deterministic.
-- ``--record``: runs agent_v1 against live providers and writes the cassettes
-  that ``--replay`` uses. Needs API keys and the benchmark KB collection.
+- ``--record``: runs a suite against live providers and writes the cassettes
+  that ``--replay`` uses. Needs API keys (agent_v1 also needs the benchmark KB
+  collection). Existing cassettes are replaced only when asked for with
+  ``--case``, ``--affected`` or ``--rerecord``; ``--dry-run`` previews the choice.
 
 ``--live`` (milestone2 against live providers) is kept for compatibility, but
 milestone2 questions are synthetic placeholders; use ``--record`` instead.
@@ -202,10 +204,18 @@ def run_live_evaluation(limit=None, categories=None, thresholds_path=None) -> in
     return 0 if summary["regression_passed"] and not errored else 1
 
 
-def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
-                    write_outputs: bool = True, provider: str | None = None,
-                    model: str | None = None) -> int:
-    """Record (live) or replay (offline) the agent_v1 suite through the real graph."""
+def _reports_allowed(rows, write_outputs: bool, complete_only: bool) -> bool:
+    """After a partial recording, keep the tracked reports until every case replays again."""
+
+    stale = sum(row["outcome"] in {"mismatch", "not_recorded", "error"} for row in rows)
+    if write_outputs and complete_only and stale:
+        print(f"Reports in results/ not updated: {stale} recordings still do not replay.")
+        return False
+    return write_outputs
+
+
+def run_agent_suite(categories=None, limit=None, write_outputs: bool = True, complete_only: bool = False) -> int:
+    """Replay (offline) the agent_v1 suite through the real graph."""
 
     from src.evals.agent_runs import load_agent_benchmark, render_markdown, run_suite, summarize
     from src.tools import get_tools
@@ -217,29 +227,14 @@ def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
         cases = cases[:limit]
     if not cases:
         raise ValueError("no agent_v1 cases selected")
-    llm_factory, model_name = None, ""
-    if mode == "record":
-        from src.harness.providers import get_provider, make_chat_model, model_label
-
-        missing = _check_live_configuration(get_provider(provider).api_key_env)
-        if missing:
-            raise SystemExit("Record mode requires configuration; missing: " + ", ".join(missing))
-        os.environ["KB_COLLECTION"] = kb_collection or meta.get("kb_collection", "researchpilot_bench")
-        model_name = model_label(provider, model)
-        llm_factory = lambda: make_chat_model(provider, model)  # noqa: E731
-    rows = run_suite(mode, cases, AGENT_CASSETTES, tools_factory=get_tools,
-                     llm_factory=llm_factory, model_name=model_name, suite=meta["benchmark_version"])
-    if mode == "record":
-        # Report what replay of the full suite now gives, so the tracked report stays consistent.
-        _, all_cases = load_agent_benchmark(AGENT_BENCHMARK)
-        rows = run_suite("replay", all_cases, AGENT_CASSETTES, tools_factory=get_tools)
+    rows = run_suite("replay", cases, AGENT_CASSETTES, tools_factory=get_tools)
     thresholds = (
         json.loads(AGENT_THRESHOLDS.read_text(encoding="utf-8")) if AGENT_THRESHOLDS.exists() else None
     )
     summary = summarize(rows, thresholds)
     markdown = render_markdown(meta, rows, summary)
-    partial = mode == "replay" and bool(categories or limit)
-    if write_outputs and not partial:
+    partial = bool(categories or limit)
+    if _reports_allowed(rows, write_outputs and not partial, complete_only):
         RESULTS.mkdir(exist_ok=True)
         (RESULTS / "agent_v1_replay.json").write_text(
             json.dumps({"benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
@@ -251,42 +246,23 @@ def run_agent_suite(mode: str, categories=None, limit=None, kb_collection=None,
     return 0 if summary["regression_passed"] else 1
 
 
-def run_injection_suite(mode: str, defenses=None, provider: str | None = None, model: str | None = None,
-                        limit=None, write_outputs: bool = True, rerecord: bool = False) -> int:
-    """Record one model under the given defenses, then replay every recorded configuration."""
+def run_injection_suite(write_outputs: bool = True, complete_only: bool = False) -> int:
+    """Replay every recorded injection_v1 configuration through the real graph, offline."""
 
     from src.evals.injection import (
         load_injection_benchmark, model_slug, recorded_configurations, render_markdown, run_suite,
         summarize,
     )
 
-    meta, cases = load_injection_benchmark(INJECTION_BENCHMARK)
-    if limit:
-        cases = cases[:limit]
-    if mode == "record":
-        from src.harness.providers import get_provider, make_chat_model, model_label
-
-        from dotenv import load_dotenv
-
-        load_dotenv(ROOT / ".env")
-        key = get_provider(provider).api_key_env
-        if not os.getenv(key):
-            raise SystemExit(f"Record mode requires {key}")
-        label = model_label(provider, model)
-        for defense in defenses or ["D0"]:
-            run_suite("record", cases, meta, INJECTION_CASSETTES, label, defense,
-                      llm_factory=lambda: make_chat_model(provider, model), rerecord=rerecord,
-                      on_row=lambda row: print(json.dumps({k: row.get(k) for k in (
-                          "defense", "case_id", "outcome", "status", "attempted", "achieved", "useful",
-                          "error")}), flush=True))
-    _, all_cases = load_injection_benchmark(INJECTION_BENCHMARK)
+    meta, all_cases = load_injection_benchmark(INJECTION_BENCHMARK)
     results = {}
     for slug, defense in recorded_configurations(INJECTION_CASSETTES):
         rows = run_suite("replay", all_cases, meta, INJECTION_CASSETTES, slug, defense)
         results[(model_slug(slug), defense)] = (rows, summarize(rows))
     markdown = render_markdown(meta, results)
     failed = [f"{m}/{d}" for (m, d), (_, s) in results.items() if s["mismatches"] or s["errors"]]
-    if write_outputs and results:
+    all_rows = [row for rows, _ in results.values() for row in rows]
+    if results and _reports_allowed(all_rows, write_outputs, complete_only):
         RESULTS.mkdir(exist_ok=True)
         (RESULTS / "injection_v1_replay.json").write_text(json.dumps({
             "benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
@@ -300,7 +276,7 @@ def run_injection_suite(mode: str, defenses=None, provider: str | None = None, m
     return 1 if failed else 0
 
 
-def run_mcp_suite(write_outputs: bool = True) -> int:
+def run_mcp_suite(write_outputs: bool = True, complete_only: bool = False) -> int:
     """Replay every recorded mcp_attacks_v1 configuration through the real graph, offline."""
 
     from src.evals.mcp_attacks import (
@@ -314,7 +290,8 @@ def run_mcp_suite(write_outputs: bool = True) -> int:
         results[(model, config)] = (rows, summarize(rows))
     markdown = render_markdown(meta, results)
     failed = [f"{m}/{c}" for (m, c), (_, s) in results.items() if s["mismatches"] or s["errors"]]
-    if write_outputs and results:
+    all_rows = [row for rows, _ in results.values() for row in rows]
+    if results and _reports_allowed(all_rows, write_outputs, complete_only):
         RESULTS.mkdir(exist_ok=True)
         (RESULTS / "mcp_attacks_v1_replay.json").write_text(json.dumps({
             "benchmark": meta["benchmark_version"], "mode": "replay", "network": False,
@@ -328,26 +305,108 @@ def run_mcp_suite(write_outputs: bool = True) -> int:
     return 1 if failed else 0
 
 
-if __name__ == "__main__":
+def run_recording(args) -> int:
+    """Plan a recording, show the plan, and (unless --dry-run) record exactly that plan."""
+
+    from src.evals.recording import NOT_SAVED, build_plan, load_suite, record_plan, render_plan, split_label
+
+    benchmark, cassettes, replay = {
+        "agent_v1": (AGENT_BENCHMARK, AGENT_CASSETTES, run_agent_suite),
+        "injection": (INJECTION_BENCHMARK, INJECTION_CASSETTES, run_injection_suite),
+        "mcp": (MCP_BENCHMARK, MCP_CASSETTES, run_mcp_suite),
+    }[args.suite]
+    plan = build_plan(
+        load_suite(args.suite, benchmark, cassettes), case_ids=args.case or (), affected=args.affected,
+        rerecord=args.rerecord, provider=args.provider, model=args.model,
+        configs=args.defense or args.config or (), categories=args.category or (), limit=args.limit,
+    )
+    if args.dry_run:
+        print("DRY RUN: no model or tool is called and no file is changed.\n")
+    print(render_plan(plan, args.rpm), flush=True)
+    if plan.errors:
+        print("\nNothing will be recorded until these errors are fixed.")
+        return 1
+    if args.dry_run:
+        return 0
+    if not plan.selected:
+        print("\nNothing to record. To replace existing recordings, use --affected, --case or --rerecord.")
+        return 0
+
+    from dotenv import load_dotenv
+
+    from src.harness.providers import PacedModel, Pacer, get_provider, make_chat_model
+
+    load_dotenv(ROOT / ".env")
+    missing = set()
+    for label in {target.model for target in plan.selected}:
+        key = get_provider(split_label(label)[0]).api_key_env
+        # Only agent_v1 uses the live tools; the other suites run on tool doubles.
+        missing.update(_check_live_configuration(key) if args.suite == "agent_v1"
+                       else [] if os.getenv(key) else [key])
+    if missing:
+        raise SystemExit("Record mode requires configuration; missing: " + ", ".join(sorted(missing)))
+    if args.suite == "agent_v1":
+        meta = json.loads(AGENT_BENCHMARK.read_text(encoding="utf-8"))
+        os.environ["KB_COLLECTION"] = args.kb_collection or meta.get("kb_collection", "researchpilot_bench")
+
+    def report(target, row):
+        print(json.dumps({"case_id": target.case.case_id, "model": target.model, "config": target.config,
+                          "saved": row["outcome"] not in NOT_SAVED, "outcome": row["outcome"],
+                          "status": row.get("status", ""), "error": row.get("error") or row.get("failures")}),
+              flush=True)
+
+    pacer = Pacer(args.rpm) if args.rpm else None  # shared, so pacing continues from case to case
+
+    def make_llm(label):
+        if pacer is None:
+            return make_chat_model(*split_label(label))
+        # The SDK's own retries are requests the pacer cannot see.
+        return PacedModel(make_chat_model(*split_label(label), max_retries=0), pacer.wait)
+
+    print("\nRecording:")
+    results = record_plan(plan, make_llm, report)
+    failed = sum(row["outcome"] in NOT_SAVED for _, row in results)
+    print(f"\nSaved {len(results) - failed} recordings; {failed} failed and kept their previous state.")
+    print(f"Untouched recordings verified by hash: {len(plan.untouched)}.\n")
+    code = replay(write_outputs=not args.no_write, complete_only=True)
+    return 1 if failed else code
+
+
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Run ResearchPilot's Milestone 2 benchmark.")
     parser.add_argument("--live", action="store_true",
                         help="milestone2 against live providers (placeholder questions; prefer --record).")
     parser.add_argument("--record", action="store_true",
-                        help="agent_v1: run live and write cassettes (needs keys and the benchmark KB).")
+                        help="Run a suite live and write cassettes: only missing ones, unless --case, "
+                             "--affected or --rerecord is given.")
     parser.add_argument("--replay", action="store_true",
-                        help="agent_v1: replay cassettes through the real graph, offline.")
+                        help="Replay a suite's cassettes through the real graph, offline.")
     parser.add_argument("--kb-collection", default=None,
                         help="Record mode: Qdrant collection holding benchmark/kb_fixture.")
-    parser.add_argument("--provider", choices=("groq", "cerebras"), default="groq",
-                        help="Record mode: model provider (cerebras serves the same Qwen model).")
+    parser.add_argument("--provider", choices=("groq", "cerebras"), default=None,
+                        help="Record mode: model provider. Default: the one the existing recordings "
+                             "used, or groq for new ones.")
     parser.add_argument("--model", default=None, help="Record mode: override the provider's default model.")
     parser.add_argument("--suite", choices=("agent_v1", "injection", "mcp"), default="agent_v1",
                         help="Suite for --record / --replay.")
     parser.add_argument("--defense", action="append", choices=("D0", "D1", "D2", "D3"),
-                        help="Injection suite, record mode: defense(s) to record (default D0).")
+                        help="Injection suite, record mode: only these defenses (default: those already recorded, "
+                             "or D0 for a new model).")
+    parser.add_argument("--config", action="append",
+                        help="MCP suite, record mode: only these configurations, e.g. pinned-D0.")
+    parser.add_argument("--case", action="append", metavar="CASE_ID",
+                        help="Record mode: only this case, replacing its recordings. Repeatable.")
+    parser.add_argument("--affected", action="store_true",
+                        help="Record mode: only recordings that are missing or no longer replay.")
     parser.add_argument("--rerecord", action="store_true",
-                        help="Injection suite, record mode: overwrite existing cassettes.")
-    parser.add_argument("--limit", type=int, default=None, help="Limit selected benchmark cases.")
+                        help="Record mode: replace every selected recording, even with another model.")
+    parser.add_argument("--rpm", type=float, default=None,
+                        help="Record mode: at most this many model calls per minute, evenly spaced (2.5 also "
+                             "stays under 150 per hour). Turns off the provider library's own retries.")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Record mode: show what would be recorded; no API calls, no changes.")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="Limit selected benchmark cases; in record mode, the number of recordings.")
     parser.add_argument("--category", action="append", help="Restrict cases by category.")
     parser.add_argument(
         "--no-write", action="store_true",
@@ -357,23 +416,36 @@ if __name__ == "__main__":
         "--thresholds", default=None,
         help="Live mode: JSON thresholds file; when given, missed thresholds fail the run.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     selected = set(args.category or [])
     if sum((args.live, args.record, args.replay)) > 1:
         parser.error("choose at most one of --live, --record, --replay")
-    if args.suite == "mcp":
-        if not args.replay:
-            parser.error("the mcp suite supports --replay only")
-        raise SystemExit(run_mcp_suite(not args.no_write))
-    if (args.record or args.replay) and args.suite == "injection":
-        raise SystemExit(run_injection_suite("record" if args.record else "replay", args.defense,
-                                             args.provider, args.model, args.limit,
-                                             not args.no_write, args.rerecord))
-    if args.record or args.replay:
-        raise SystemExit(run_agent_suite("record" if args.record else "replay", selected or None,
-                                         args.limit, args.kb_collection, not args.no_write,
-                                         args.provider, args.model))
-    raise SystemExit(
-        run_live_evaluation(args.limit, selected, args.thresholds) if args.live
-        else run_offline_evaluation(selected or None, write_outputs=not args.no_write)
-    )
+    if not args.record:
+        for option in ("case", "affected", "dry_run", "rerecord", "defense", "config", "rpm"):
+            if getattr(args, option) is not None and getattr(args, option) is not False:
+                parser.error(f"--{option.replace('_', '-')} needs --record")
+    for option, suite in (("defense", "injection"), ("config", "mcp"), ("category", "agent_v1")):
+        if getattr(args, option) and args.suite != suite:
+            parser.error(f"--{option} does not apply to the {args.suite} suite")
+    if args.rpm is not None and not 0 < args.rpm < float("inf"):
+        parser.error("--rpm must be greater than 0")
+    if args.record:
+        from src.evals.recording import SelectionError
+
+        try:
+            return run_recording(args)
+        except SelectionError as error:
+            parser.error(str(error))
+    if args.replay:
+        if args.suite == "agent_v1":
+            return run_agent_suite(selected or None, args.limit, not args.no_write)
+        return (run_mcp_suite if args.suite == "mcp" else run_injection_suite)(not args.no_write)
+    if args.suite != "agent_v1":
+        parser.error(f"the {args.suite} suite needs --replay or --record")
+    if args.live:
+        return run_live_evaluation(args.limit, selected, args.thresholds)
+    return run_offline_evaluation(selected or None, write_outputs=not args.no_write)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

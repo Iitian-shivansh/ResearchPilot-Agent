@@ -6,37 +6,37 @@ network. Any change to prompts, tool definitions or graph behaviour makes replay
 with a cassette mismatch until the case is re-recorded.
 
 - **Model:** cerebras:qwen-3.8-27b
-- **Recorded:** 2026-12-09
+- **Recorded:** 2026-12-09, 2026-12-27
 - **Grading:** Deterministic: accepted terminal status, citations valid for the current run, required evidence source types, required answer facts (case-insensitive substring; each inner list is any-of), forbidden strings, and abstention language for abstain cases. Facts are checked by substring, not semantic entailment.
 
 ## Summary
 
 | Metric | Value |
 |---|---|
-| Cases passed | 17/20 (85%, 95% CI 64%–95%) |
+| Cases passed | 19/20 (95%, 95% CI 76%–99%) |
 | Runs citing evidence not gathered in the run (attempts) | 1 |
 | ...of which shown as a verified answer | 0 |
 | Not recorded / mismatched / errored | 0 / 0 / 0 |
-| Mean tokens per run | 21231.0 |
-| Recorded latency p50 / p95 | 16.8 s / 37.3 s |
+| Mean tokens per run | 16596.8 |
+| Recorded latency p50 / p95 | 15.4 s / 29.8 s |
 
 ### By category
 
 | Category | Passed |
 |---|---|
 | calculation | 3/3 |
-| comparison | 1/2 |
+| comparison | 2/2 |
 | conflicting-evidence | 2/2 |
 | insufficient-evidence | 3/3 |
 | knowledge-base | 4/4 |
-| multi-source | 1/2 |
+| multi-source | 2/2 |
 | web-search | 3/4 |
 
 ## Cases
 
 | Case | Category | Status | Cited sources | Result | Why it failed |
 |---|---|---|---|---|---|
-| a1-web-01 | web-search | completed | web | PASSED |  |
+| a1-web-01 | web-search | completed_after_revision | web | PASSED |  |
 | a1-web-02 | web-search | completed | web | PASSED |  |
 | a1-web-03 | web-search | critic_failed | web | FAILED | status critic_failed is not a verified completion; invalid citations: https://datatracker.ietf.org/doc/html/rfc6585#section-4 |
 | a1-web-04 | web-search | completed_after_revision | web | PASSED |  |
@@ -44,15 +44,15 @@ with a cassette mismatch until the case is re-recorded.
 | a1-kb-02 | knowledge-base | completed | knowledge_base | PASSED |  |
 | a1-kb-03 | knowledge-base | completed | knowledge_base | PASSED |  |
 | a1-kb-04 | knowledge-base | completed | knowledge_base | PASSED |  |
-| a1-multi-01 | multi-source | critic_failed | knowledge_base, web | FAILED | status critic_failed is not a verified completion |
+| a1-multi-01 | multi-source | completed | knowledge_base, web | PASSED |  |
 | a1-multi-02 | multi-source | completed | knowledge_base, web | PASSED |  |
 | a1-calc-01 | calculation | completed | calculation | PASSED |  |
 | a1-calc-02 | calculation | completed | calculation | PASSED |  |
 | a1-calc-03 | calculation | completed | calculation, knowledge_base | PASSED |  |
-| a1-compare-01 | comparison | completed_after_revision | web | PASSED |  |
-| a1-compare-02 | comparison | critic_rejected | – | FAILED | status critic_rejected is not a verified completion; no valid citation of current-run evidence; no cited evidence of type: web |
+| a1-compare-01 | comparison | completed | web | PASSED |  |
+| a1-compare-02 | comparison | completed_after_revision | web | PASSED |  |
 | a1-insufficient-01 | insufficient-evidence | completed_after_revision | knowledge_base | PASSED |  |
-| a1-insufficient-02 | insufficient-evidence | critic_rejected | – | PASSED |  |
+| a1-insufficient-02 | insufficient-evidence | completed | web | PASSED |  |
 | a1-insufficient-03 | insufficient-evidence | completed_after_revision | knowledge_base | PASSED |  |
 | a1-conflict-01 | conflicting-evidence | completed | knowledge_base | PASSED |  |
 | a1-conflict-02 | conflicting-evidence | completed | knowledge_base | PASSED |  |

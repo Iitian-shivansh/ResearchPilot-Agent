@@ -144,7 +144,7 @@ class TestAgentGraph(TestCase):
         state = create_agent_graph(llm=llm, tools=[fake_research], rate_limit_delay=0).invoke(
             {"messages": [{"role": "user", "content": "What is the capital of France?"}]}
         )
-        self.assertEqual(state["run_status"], "completed")
+        self.assertEqual(state["run_status"], "completed_without_evidence")
         self.assertEqual(state["critic_status"], "approved")
         self.assertEqual(state["citation_status"], "not_required")
 

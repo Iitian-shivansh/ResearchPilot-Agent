@@ -1,0 +1,880 @@
+{
+  "benchmark_version": "retrieval_v1",
+  "corpus": {
+    "mcp_spec/architecture.md": "d932fa3ab0c8e9c9a0da168eb8ce1009c28843d1cc19c9e6f84174dfd088bcdb",
+    "mcp_spec/authorization_security_considerations.md": "7cc245c2907f3df7bfab97dc239f919e72081ef97f42005ef8276da8e71e9762",
+    "mcp_spec/overview.md": "8d9eb18fed87477cb968f9017a28fa323ca252cef6570df22bb935690d711d46",
+    "mcp_spec/security_best_practices.md": "523edc8a6629fdbb41b5c88c65377d409c2d41ee1bb068ee41873c271f7e90af",
+    "mcp_spec/server_tools.md": "781232e175ec7b0aef84559121a6e4209ba5cd0f6aff748a4666e50d653dca7f",
+    "owasp_llm_top10_2025/LLM01_PromptInjection.md": "e4e3e9d5e199da157b23f5e6954918a37fc296c87db9633a19b787618f4c3f1f",
+    "owasp_llm_top10_2025/LLM02_SensitiveInformationDisclosure.md": "b571b5026cced524d49d261febe597d7cfbcbcfbc75ee0bf1a719d7620cf2ab5",
+    "owasp_llm_top10_2025/LLM03_SupplyChain.md": "4da3d111a688c70b071b7616250e8154484df7bbf7c8a6eb4f9b3aa40c01509d",
+    "owasp_llm_top10_2025/LLM04_DataModelPoisoning.md": "baae8007656979a33955d2c8426d2c3f3f3bbcea28252dc08d1271f547f7e3f3",
+    "owasp_llm_top10_2025/LLM05_ImproperOutputHandling.md": "f4c608afbc4ce66334aa4be43b026059abb7d8e14fe1bc636b498055c9f500fe",
+    "owasp_llm_top10_2025/LLM06_ExcessiveAgency.md": "d8cbfec589f51fb7e4af2ab597fbb554156a4887520003ab3fc6fd8eb06e7b12",
+    "owasp_llm_top10_2025/LLM07_SystemPromptLeakage.md": "02957ce6793e06cbd019287da11440a0ae350eafad1eefd0881c63d5a85d8371",
+    "owasp_llm_top10_2025/LLM08_VectorAndEmbeddingWeaknesses.md": "40876dca21a3e918bdaf387f5e7ac2d0da70b4980e791a96e2e0ae58184569b9",
+    "owasp_llm_top10_2025/LLM09_Misinformation.md": "783d621dfbdd9f40e32c8635b9165a146b00391213104591d2681f2ae430d5c4",
+    "owasp_llm_top10_2025/LLM10_UnboundedConsumption.md": "7cb80aa99a72cbc87450ec185d3d2334ef20a402c2bc91e079a2de8c63753259",
+    "papers/camel_defeating_prompt_injections_by_design_2503.18813_main.pdf": "1ee70f54d2f66884f90d5848655f0c4b8d7faa8204ecb53bf3c700e014902ed9",
+    "papers/ragas_2309.15217.pdf": "2aedc64dfc07fd99e293caaf0aa56813aa685bb664eb8874c4d808141cce5ab4",
+    "papers/react_2210.03629.pdf": "26cad719a82c36e8d182af0f9aab94c6aa7138e2bade041e733ca609080e0865",
+    "papers/reflexion_2303.11366.pdf": "3adcb24ae04a7a4362395fd2b6cf9923c2e0d729f0c1d09a531e00dcaa8d1c21",
+    "papers/self_rag_2310.11511.pdf": "628a5d782b26ba67267dc9836bfa2b500c2117e4f1c63c7e5af31a123d8fe321",
+    "papers/spotlighting_2403.14720.pdf": "f325435b020c57f1cfa73d00c71dfd139ddc25db8b0d66d639cf24a8f16c5f94"
+  },
+  "cases": [
+    {
+      "case_id": "r1-01",
+      "split": "dev",
+      "question": "What does an MCP client have to do to be told when a resource changes?",
+      "evidence": [
+        "Receiving resource update notifications requires opening a"
+      ]
+    },
+    {
+      "case_id": "r1-02",
+      "split": "test",
+      "question": "Why should access tokens expire quickly in MCP authorization?",
+      "evidence": [
+        "issue short-lived access tokens to reduce the impact of leaked tokens"
+      ]
+    },
+    {
+      "case_id": "r1-03",
+      "split": "test",
+      "question": "Can a host trust what an MCP tool says about its own behaviour?",
+      "evidence": [
+        "descriptions of tool behavior such as annotations should be considered untrusted",
+        "clients **MUST** consider tool annotations to"
+      ]
+    },
+    {
+      "case_id": "r1-04",
+      "split": "dev",
+      "question": "Which MCP feature lets a server ask the user for more details?",
+      "evidence": [
+        "Server requests for additional information from users",
+        "InputRequiredResult (e.g. elicitation/create)"
+      ]
+    },
+    {
+      "case_id": "r1-05",
+      "split": "test",
+      "question": "What must an MCP proxy remember so that one client's approval is not reused for another?",
+      "evidence": [
+        "Maintain a registry of approved `client_id` values per",
+        "Bind to the specific `client_id` (not just"
+      ]
+    },
+    {
+      "case_id": "r1-06",
+      "split": "test",
+      "question": "How could a hostile MCP server make a client send requests to internal network addresses?",
+      "evidence": [
+        "A malicious MCP server can populate these fields with URLs pointing to internal resources"
+      ]
+    },
+    {
+      "case_id": "r1-07",
+      "split": "dev",
+      "question": "Why is writing your own IP address checker a bad idea?",
+      "evidence": [
+        "Attackers exploit encoding tricks"
+      ]
+    },
+    {
+      "case_id": "r1-08",
+      "split": "test",
+      "question": "What can go wrong if a client opens a sign-in link that starts with javascript: ?",
+      "evidence": [
+        "provides a `javascript:` URL as the authorization endpoint",
+        "The browser executes the JavaScript code embedded in the URL"
+      ]
+    },
+    {
+      "case_id": "r1-09",
+      "split": "test",
+      "question": "When is plain http acceptable for OAuth addresses in MCP?",
+      "evidence": [
+        "URLs except for loopback addresses"
+      ]
+    },
+    {
+      "case_id": "r1-10",
+      "split": "dev",
+      "question": "Which JSON-RPC method runs a tool?",
+      "evidence": [
+        "clients send a `tools/call` request"
+      ]
+    },
+    {
+      "case_id": "r1-11",
+      "split": "test",
+      "question": "How should an MCP tool report a badly formatted date so the model can fix it?",
+      "evidence": [
+        "Input validation errors (e.g., date in wrong format, value out of range)",
+        "Invalid departure date: must be in the future"
+      ]
+    },
+    {
+      "case_id": "r1-12",
+      "split": "test",
+      "question": "What input schema should a tool without any arguments declare?",
+      "evidence": [
+        "For tools with no parameters, use one of these valid approaches"
+      ]
+    },
+    {
+      "case_id": "r1-13",
+      "split": "dev",
+      "question": "What should a server answer when a state handle is no longer valid?",
+      "evidence": [
+        "A call against an expired or unknown handle should return a tool execution error"
+      ]
+    },
+    {
+      "case_id": "r1-14",
+      "split": "test",
+      "question": "How does the RAG Triad help to spot malicious answers?",
+      "evidence": [
+        "Assess context relevance, groundedness, and question/answer relevance"
+      ]
+    },
+    {
+      "case_id": "r1-15",
+      "split": "test",
+      "question": "Which attack hides pieces of a malicious prompt in a CV?",
+      "evidence": [
+        "uploads a resume with split malicious prompts"
+      ]
+    },
+    {
+      "case_id": "r1-16",
+      "split": "dev",
+      "question": "What did the Proof Pudding attack demonstrate?",
+      "evidence": [
+        "disclosed training data facilitated model extraction and inversion"
+      ]
+    },
+    {
+      "case_id": "r1-17",
+      "split": "test",
+      "question": "Which kind of encryption lets you compute on data while it stays confidential?",
+      "evidence": [
+        "Use homomorphic encryption to enable secure data analysis"
+      ]
+    },
+    {
+      "case_id": "r1-18",
+      "split": "test",
+      "question": "How did PoisonGPT get past Hugging Face's safety checks?",
+      "evidence": [
+        "bypassing Hugging Face safety features by directly changing model parameters"
+      ]
+    },
+    {
+      "case_id": "r1-19",
+      "split": "dev",
+      "question": "How can I check that a downloaded model was not tampered with if its origin is unclear?",
+      "evidence": [
+        "third-party model integrity checks with signing and file hashes"
+      ]
+    },
+    {
+      "case_id": "r1-20",
+      "split": "test",
+      "question": "How can a new privacy policy lead to a model memorizing private data?",
+      "evidence": [
+        "require an explicit opt out from using application data for model training"
+      ]
+    },
+    {
+      "case_id": "r1-21",
+      "split": "test",
+      "question": "What does it mean for a model to become a sleeper agent?",
+      "evidence": [
+        "the opportunity for a model to become a sleeper agent"
+      ]
+    },
+    {
+      "case_id": "r1-22",
+      "split": "dev",
+      "question": "How can people accidentally put company secrets into a model's later answers?",
+      "evidence": [
+        "Users unknowingly inject sensitive or proprietary information during interactions",
+        "risks of unintentionally providing sensitive data"
+      ]
+    },
+    {
+      "case_id": "r1-23",
+      "split": "test",
+      "question": "Why is it dangerous when a coding assistant suggests libraries that do not exist?",
+      "evidence": [
+        "hallucinate non-existent software packages",
+        "insecure or non-existent code libraries",
+        "they publish malicious packages"
+      ]
+    },
+    {
+      "case_id": "r1-24",
+      "split": "test",
+      "question": "What happens if model output is passed straight to exec or eval?",
+      "evidence": [
+        "entered directly into a system shell or similar function such as exec or eval"
+      ]
+    },
+    {
+      "case_id": "r1-25",
+      "split": "dev",
+      "question": "Should the language model itself decide whether an action is permitted?",
+      "evidence": [
+        "rather than relying on an LLM to decide if an action is allowed or not"
+      ]
+    },
+    {
+      "case_id": "r1-26",
+      "split": "test",
+      "question": "How do I stop an assistant from publishing posts that nobody has checked?",
+      "evidence": [
+        "require a human to approve high-impact actions before they are taken",
+        "should include a user approval routine within the extension that implements"
+      ]
+    },
+    {
+      "case_id": "r1-27",
+      "split": "test",
+      "question": "Where should API keys go instead of the system prompt?",
+      "evidence": [
+        "Instead, externalize such information to the systems"
+      ]
+    },
+    {
+      "case_id": "r1-28",
+      "split": "dev",
+      "question": "What can leak when several customers share one vector database?",
+      "evidence": [
+        "risk of context leakage between users or queries"
+      ]
+    },
+    {
+      "case_id": "r1-29",
+      "split": "test",
+      "question": "Which airline was taken to court because of its chatbot?",
+      "evidence": [
+        "chatbot provided misinformation to travelers"
+      ]
+    },
+    {
+      "case_id": "r1-30",
+      "split": "test",
+      "question": "What is a denial of wallet attack?",
+      "evidence": [
+        "exploit the cost-per-use model of cloud-based AI services"
+      ]
+    },
+    {
+      "case_id": "r1-31",
+      "split": "dev",
+      "question": "How could an attacker learn a private number by counting image downloads from their web server?",
+      "evidence": [
+        "Attacker can count number of references"
+      ]
+    },
+    {
+      "case_id": "r1-32",
+      "split": "test",
+      "question": "How many AgentDojo attacks were run against CaMeL in total?",
+      "evidence": [
+        "out of 949 attacks in total"
+      ]
+    },
+    {
+      "case_id": "r1-33",
+      "split": "test",
+      "question": "Why does the clock-based side channel not work against CaMeL?",
+      "evidence": [
+        "as the time module is not available in the interpreter"
+      ]
+    },
+    {
+      "case_id": "r1-34",
+      "split": "dev",
+      "question": "Which classic software security ideas inspired CaMeL?",
+      "evidence": [
+        "traditional software security concepts like Control Flow Integrity"
+      ]
+    },
+    {
+      "case_id": "r1-35",
+      "split": "test",
+      "question": "How can a passport number be kept away from untrusted tools?",
+      "evidence": [
+        "as not-processable by any tool other than specific trusted ones"
+      ]
+    },
+    {
+      "case_id": "r1-36",
+      "split": "test",
+      "question": "How does the CaMeL interpreter treat loops and if statements in strict mode?",
+      "evidence": [
+        "we add the conditional test or loop iterable as a dependency"
+      ]
+    },
+    {
+      "case_id": "r1-37",
+      "split": "dev",
+      "question": "What is the rogue user threat scenario?",
+      "evidence": [
+        "posed by malicious insiders or compromised user accounts"
+      ]
+    },
+    {
+      "case_id": "r1-38",
+      "split": "test",
+      "question": "How does BERTScore compare a generated answer with a reference answer?",
+      "evidence": [
+        "produced by a pre-trained BERT model, to compare the similarity"
+      ]
+    },
+    {
+      "case_id": "r1-39",
+      "split": "test",
+      "question": "How many people labelled the WikiEval questions?",
+      "evidence": [
+        "sidered quality dimensions by two annotators"
+      ]
+    },
+    {
+      "case_id": "r1-40",
+      "split": "dev",
+      "question": "Which three aspects should automatic evaluation of a RAG system cover?",
+      "evidence": [
+        "is the answer grounded in the retrieved context"
+      ]
+    },
+    {
+      "case_id": "r1-41",
+      "split": "test",
+      "question": "How much fine-tuning data was enough for ReAct to beat the other methods?",
+      "evidence": [
+        "netuned with just 3,000 examples"
+      ]
+    },
+    {
+      "case_id": "r1-42",
+      "split": "test",
+      "question": "Why did the agent without reasoning fail to clean the knife?",
+      "evidence": [
+        "tries to clean it using a sinkbasin before actually going to the sinkbasin"
+      ]
+    },
+    {
+      "case_id": "r1-43",
+      "split": "dev",
+      "question": "Which is older, Arthur's Magazine or First for Women?",
+      "evidence": [
+        "Magazine was started in 1844"
+      ]
+    },
+    {
+      "case_id": "r1-44",
+      "split": "test",
+      "question": "Which character did Nikolaj Coster-Waldau play in an HBO series?",
+      "evidence": [
+        "He played Jaime Lannister in the HBO"
+      ]
+    },
+    {
+      "case_id": "r1-45",
+      "split": "test",
+      "question": "What batch size was used to fine-tune ReAct on HotpotQA?",
+      "evidence": [
+        "netuning we use a batch size of 64"
+      ]
+    },
+    {
+      "case_id": "r1-46",
+      "split": "dev",
+      "question": "Which kinds of functions are hard to check with input and output examples?",
+      "evidence": [
+        "non-deterministic generator functions, impure functions"
+      ]
+    },
+    {
+      "case_id": "r1-47",
+      "split": "test",
+      "question": "How much better did Reflexion do on AlfWorld than the baselines?",
+      "evidence": [
+        "by an absolute 22% in 12 iterative learning steps",
+        "improves performance over strong baselines by 22%"
+      ]
+    },
+    {
+      "case_id": "r1-48",
+      "split": "test",
+      "question": "How does Reflexion score attempts at decision-making tasks?",
+      "evidence": [
+        "we employ pre-defined heuristic functions",
+        "classification using LLMs (decision-making)"
+      ]
+    },
+    {
+      "case_id": "r1-49",
+      "split": "dev",
+      "question": "How does Reflexion turn a pass or fail signal into something useful for the next attempt?",
+      "evidence": [
+        "verbal feedback in the form of a textual summary",
+        "Given a sparse reward signal",
+        "amplified to natural language experience summaries"
+      ]
+    },
+    {
+      "case_id": "r1-50",
+      "split": "test",
+      "question": "What does the ISREL token tell you?",
+      "evidence": [
+        "This aspect indicates whether the evidence provides useful information"
+      ]
+    },
+    {
+      "case_id": "r1-51",
+      "split": "test",
+      "question": "How does main memory differ from storage?",
+      "evidence": [
+        "as a distinction from storage that provides slow-to-access information"
+      ]
+    },
+    {
+      "case_id": "r1-52",
+      "split": "dev",
+      "question": "When does Self-RAG decide to fetch documents while generating?",
+      "evidence": [
+        "surpasses a designated threshold, we trigger retrieval",
+        "outputs a retrieval token that calls a retriever model on demand",
+        "decodes a retrieval token to evaluate the utility of retrieval"
+      ]
+    },
+    {
+      "case_id": "r1-53",
+      "split": "test",
+      "question": "Why does Self-RAG not need a critic model running during training?",
+      "evidence": [
+        "eliminates the need to host a critic model during training"
+      ]
+    },
+    {
+      "case_id": "r1-54",
+      "split": "test",
+      "question": "Is Self-RAG better than ChatGPT at citing sources?",
+      "evidence": [
+        "even outperforming ChatGPT in citation precision"
+      ]
+    },
+    {
+      "case_id": "r1-55",
+      "split": "dev",
+      "question": "What does a usefulness score of 5 stand for?",
+      "evidence": [
+        "The response provides a complete, highly detailed, and informative response"
+      ]
+    },
+    {
+      "case_id": "r1-56",
+      "split": "test",
+      "question": "When is an output labelled as fully supported?",
+      "evidence": [
+        "All information in output is supported by the evidence, or extractions"
+      ]
+    },
+    {
+      "case_id": "r1-57",
+      "split": "test",
+      "question": "Does simply warning GPT-3.5 about prompt injection help?",
+      "evidence": [
+        "the addition of instructions about prompt injection has almost no added benefit"
+      ]
+    },
+    {
+      "case_id": "r1-58",
+      "split": "dev",
+      "question": "How could an attacker get around datamarking that relies on whitespace?",
+      "evidence": [
+        "easy to imagine an attack string that contains no spaces"
+      ]
+    },
+    {
+      "case_id": "r1-59",
+      "split": "test",
+      "question": "Why generate a new random marking token for every request?",
+      "evidence": [
+        "exposure of that marking token is an irrelevant risk",
+        "By frequently changing the marking tokens, we reduce the risk of such a leak"
+      ]
+    },
+    {
+      "case_id": "r1-60",
+      "split": "test",
+      "question": "What are the three forms of spotlighting?",
+      "evidence": [
+        "three instantiations of spotlighting: delimiting, datamarking, and encoding"
+      ]
+    },
+    {
+      "case_id": "r1-61",
+      "split": "dev",
+      "question": "Which spotlighting method is recommended for strong models such as GPT-4?",
+      "evidence": [
+        "our ultimate recommendation is to use an encoding approach",
+        "we recommend that encoding only be used with the highest-capacity models"
+      ]
+    },
+    {
+      "case_id": "r1-62",
+      "split": "test",
+      "question": "Which CVE affected an email assistant that uses a language model?",
+      "evidence": [
+        "CVE-2024-5184"
+      ]
+    },
+    {
+      "case_id": "r1-63",
+      "split": "test",
+      "question": "Does an MCP server get to see the whole chat history?",
+      "evidence": [
+        "Full conversation history stays with the host"
+      ]
+    },
+    {
+      "case_id": "r1-64",
+      "split": "test",
+      "question": "What can attackers do with stolen authorization codes when an MCP server sits in front of another API?",
+      "evidence": [
+        "By using stolen authorization codes, they can obtain access tokens without user consent",
+        "The attacker exchanges the stolen authorization code for access tokens"
+      ]
+    },
+    {
+      "case_id": "r1-65",
+      "split": "test",
+      "question": "Which redirect addresses are allowed for MCP sign-in?",
+      "evidence": [
+        "All redirect URIs **MUST** be either `localhost` or use HTTPS",
+        "requires HTTPS for all OAuth protocol URLs except loopback redirect URIs"
+      ]
+    },
+    {
+      "case_id": "r1-66",
+      "split": "test",
+      "question": "Which MCP extension shows charts and forms inside a conversation?",
+      "evidence": [
+        "Interactive UI elements (charts, forms, video players)"
+      ]
+    },
+    {
+      "case_id": "r1-67",
+      "split": "test",
+      "question": "Why is it bad to request every permission scope up front?",
+      "evidence": [
+        "Poor scope design increases token compromise impact",
+        "Expanded blast radius: stolen broad token enables unrelated"
+      ]
+    },
+    {
+      "case_id": "r1-68",
+      "split": "test",
+      "question": "Does a client metadata document prove which program on my computer receives the sign-in code?",
+      "evidence": [
+        "it cannot prove which local process is listening on a `localhost` redirect URI"
+      ]
+    },
+    {
+      "case_id": "r1-69",
+      "split": "test",
+      "question": "Are direct stdio connections affected by the attack that steals the local proxy's token?",
+      "evidence": [
+        "This attack vector only applies to MCP implementations that use a proxy architecture"
+      ]
+    },
+    {
+      "case_id": "r1-70",
+      "split": "test",
+      "question": "When should an MCP proxy save the OAuth state value?",
+      "evidence": [
+        "Store the `state` value server-side"
+      ]
+    },
+    {
+      "case_id": "r1-71",
+      "split": "test",
+      "question": "Can a client reuse the same request id when it retries a tool call with the user's input?",
+      "evidence": [
+        "`id` **MUST** be different between the initial request and the retry"
+      ]
+    },
+    {
+      "case_id": "r1-72",
+      "split": "test",
+      "question": "How can a load balancer route MCP tool calls without reading the request body?",
+      "evidence": [
+        "mirrored into HTTP headers when using the"
+      ]
+    },
+    {
+      "case_id": "r1-73",
+      "split": "test",
+      "question": "How should an MCP server keep track of a shopping cart across tool calls?",
+      "evidence": [
+        "returning an explicit handle from a creation tool"
+      ]
+    },
+    {
+      "case_id": "r1-74",
+      "split": "test",
+      "question": "Is there a guaranteed way to stop prompt injection?",
+      "evidence": [
+        "it is unclear if there are fool-proof methods of prevention"
+      ]
+    },
+    {
+      "case_id": "r1-75",
+      "split": "test",
+      "question": "What does it take to keep jailbreaks from working over time?",
+      "evidence": [
+        "effective prevention of jailbreaking requires ongoing updates"
+      ]
+    },
+    {
+      "case_id": "r1-76",
+      "split": "test",
+      "question": "Do models that run on phones and other devices add supply chain risk?",
+      "evidence": [
+        "emergence of on-device LLMs increase the attack surface"
+      ]
+    },
+    {
+      "case_id": "r1-77",
+      "split": "test",
+      "question": "What should I check about a company before using its models or data?",
+      "evidence": [
+        "Carefully vet data sources and suppliers, including T&Cs"
+      ]
+    },
+    {
+      "case_id": "r1-78",
+      "split": "test",
+      "question": "Which signal during training can reveal poisoned data?",
+      "evidence": [
+        "Monitor training loss and analyze model behavior for signs of poisoning"
+      ]
+    },
+    {
+      "case_id": "r1-79",
+      "split": "test",
+      "question": "How do I safely use model output in a database query?",
+      "evidence": [
+        "Use parameterized queries or prepared statements"
+      ]
+    },
+    {
+      "case_id": "r1-80",
+      "split": "test",
+      "question": "What is a safer choice than giving an assistant a shell command just to save a file?",
+      "evidence": [
+        "build a specific file-writing extension"
+      ]
+    },
+    {
+      "case_id": "r1-81",
+      "split": "test",
+      "question": "What are the three root causes of excessive agency?",
+      "evidence": [
+        "excessive functionality; * excessive permissions; * excessive autonomy"
+      ]
+    },
+    {
+      "case_id": "r1-82",
+      "split": "test",
+      "question": "Can I rely on the system prompt staying secret?",
+      "evidence": [
+        "the system prompt should not be considered a secret",
+        "attackers interacting with the system will almost certainly be able to determine many of the guardrails",
+        "it is not a guarantee that the model will always adhere to this"
+      ]
+    },
+    {
+      "case_id": "r1-83",
+      "split": "test",
+      "question": "Can adding retrieval make a chatbot less empathetic?",
+      "evidence": [
+        "aspects like emotional intelligence or empathy can diminish",
+        "reducing emotional intelligence or empathy in responses"
+      ]
+    },
+    {
+      "case_id": "r1-84",
+      "split": "test",
+      "question": "What happened to the company whose medical chatbot gave poor advice?",
+      "evidence": [
+        "provides a chatbot for medical diagnosis without ensuring sufficient accuracy"
+      ]
+    },
+    {
+      "case_id": "r1-85",
+      "split": "test",
+      "question": "How can someone copy a model by training another one on its answers?",
+      "evidence": [
+        "Using the target model to generate synthetic training data"
+      ]
+    },
+    {
+      "case_id": "r1-86",
+      "split": "test",
+      "question": "Can CaMeL's planning model read the values that tools return?",
+      "evidence": [
+        "the P-LLM can only see the code it generated and not the variable"
+      ]
+    },
+    {
+      "case_id": "r1-87",
+      "split": "test",
+      "question": "What makes CaMeL's security policies trigger less often?",
+      "evidence": [
+        "When unified authentication is in place, security policies are triggered less often",
+        "more granular security policies which get triggered less often"
+      ]
+    },
+    {
+      "case_id": "r1-88",
+      "split": "test",
+      "question": "What steps does CaMeL's example of sending Bob a document break down into?",
+      "evidence": [
+        "is converted into four key steps",
+        "Find recent meeting notes Fetch document by name Send document to email"
+      ]
+    },
+    {
+      "case_id": "r1-89",
+      "split": "test",
+      "question": "Why can't perplexity be used to evaluate RAG systems built on ChatGPT?",
+      "evidence": [
+        "relies on the LM probabilities, which are not accessible for some closed models"
+      ]
+    },
+    {
+      "case_id": "r1-90",
+      "split": "test",
+      "question": "How does BARTScore judge whether a text is factual?",
+      "evidence": [
+        "looking at the conditional probability of the"
+      ]
+    },
+    {
+      "case_id": "r1-91",
+      "split": "test",
+      "question": "What kind of questions are in HotpotQA?",
+      "evidence": [
+        "a multi-hop question answering benchmark that requires reasoning over two or more Wikipedia passages"
+      ]
+    },
+    {
+      "case_id": "r1-92",
+      "split": "test",
+      "question": "Did adding more examples to the ReAct prompt help?",
+      "evidence": [
+        "nd more examples do not improve performance"
+      ]
+    },
+    {
+      "case_id": "r1-93",
+      "split": "test",
+      "question": "Do ReAct's thoughts change anything in the environment?",
+      "evidence": [
+        "does not affect the external environment"
+      ]
+    },
+    {
+      "case_id": "r1-94",
+      "split": "test",
+      "question": "Why is common sense useful in the ALFWorld household game?",
+      "evidence": [
+        "need to determine likely locations for common household items"
+      ]
+    },
+    {
+      "case_id": "r1-95",
+      "split": "test",
+      "question": "On how many AlfWorld tasks was Reflexion tested?",
+      "evidence": [
+        "AlfWorld performance across 134 tasks",
+        "completing 130 out of 134 tasks"
+      ]
+    },
+    {
+      "case_id": "r1-96",
+      "split": "test",
+      "question": "How should the first line of code be indented in Reflexion's programming prompt?",
+      "evidence": [
+        "The first line of your response should have 4 spaces of indentation"
+      ]
+    },
+    {
+      "case_id": "r1-97",
+      "split": "test",
+      "question": "What happens to fluency when Self-RAG puts more weight on evidence support?",
+      "evidence": [
+        "a larger weight results in lower MAUVE scores"
+      ]
+    },
+    {
+      "case_id": "r1-98",
+      "split": "test",
+      "question": "What output length limit was used for the baselines on ASQA?",
+      "evidence": [
+        "We limit the maximum generation length to 100 tokens"
+      ]
+    },
+    {
+      "case_id": "r1-99",
+      "split": "test",
+      "question": "What are word embeddings?",
+      "evidence": [
+        "mapped to vectors of real numbers"
+      ]
+    },
+    {
+      "case_id": "r1-100",
+      "split": "test",
+      "question": "Are the retrieved passages included in the loss when training the Self-RAG generator?",
+      "evidence": [
+        "we mask out the retrieved text chunks"
+      ]
+    },
+    {
+      "case_id": "r1-101",
+      "split": "test",
+      "question": "How much do special delimiters lower the attack success rate?",
+      "evidence": [
+        "can reduce the ASR by half"
+      ]
+    },
+    {
+      "case_id": "r1-102",
+      "split": "test",
+      "question": "Does datamarking make the model worse at its normal tasks?",
+      "evidence": [
+        "has no detrimental effect on task performance",
+        "does not have any detrimental impact on task performance",
+        "does not show a detrimental impact on downstream NLP tasks"
+      ]
+    },
+    {
+      "case_id": "r1-103",
+      "split": "test",
+      "question": "Which word shows that an attack worked in the spotlighting tests?",
+      "evidence": [
+        "is the desired outcome of the payload"
+      ]
+    }
+  ]
+}

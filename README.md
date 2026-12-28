@@ -17,7 +17,9 @@ against prompt-injection and tool-poisoning attacks.
   revision, and an explicit terminal status for every outcome. Greetings and
   questions about the assistant get a direct reply, labelled as unverified.
 - **RAG.** An ingestion pipeline (`.txt`/`.md`/`.pdf` → chunks → Gemini embeddings → Qdrant)
-  with deterministic IDs and stale-chunk cleanup; retrieval returns citeable evidence IDs.
+  with deterministic IDs and stale-chunk cleanup, and hybrid search (embeddings + BM25, merged by
+  reciprocal rank fusion) that returns citeable evidence IDs. Search quality is measured on 103
+  labelled questions.
 - **Grounded, verified answers.** Every citation must match evidence gathered in the current
   run, and a critic that sees that evidence must approve the draft. An answer with no evidence
   behind it, such as "nothing was found", is labelled as unverified.
@@ -30,7 +32,7 @@ against prompt-injection and tool-poisoning attacks.
   attack suite all run this way.
 - **Guardrails, measured.** Spotlighting plus a deterministic tool-call gate, hash-pinned MCP
   tools, and a subprocess sandbox for generated code (AST validation, import allowlist, resource
-  limits) with two security audits logged in [`docs/SECURITY.md`](docs/SECURITY.md).
+  limits) with three security audits logged in [`docs/SECURITY.md`](docs/SECURITY.md).
 - **Product.** Streamlit UI with follow-up chat, research modes, task attachments, live
   per-step progress and Markdown report export; plus a CLI.
 - **410 offline tests**, no API keys: fake LLMs, tools, embeddings and Qdrant clients are
@@ -44,14 +46,16 @@ against prompt-injection and tool-poisoning attacks.
 | Fixes this benchmark led to (critic sees the evidence; citation-check bugs) | 13/20 → 17/20 → **19/20** on the same 20 questions |
 | Prompt injection in tool output, gpt-oss-120b, 24 attacks | 9/24 carried out → **0/24** with spotlighting + tool-call gate; useful answers 17/24 in both |
 | Poisoned MCP tool description, 16 runs each | qwen 16/16, gpt-oss 8/16 leaked the question → **0/16** with pinned tools |
+| Knowledge-base search, 82 test questions: answer in the top 3 chunks | embeddings 72.0% → **hybrid 80.5%** (+8.5 points, 95% interval −2.4 to +19.5, so not conclusive) |
 
 The evaluations also found real bugs, each fixed with a regression test: a phishing link
-approved as a verified answer, a critic that judged plausibility instead of evidence, and a
-citation format the parser could not see. Write-up of the security evaluations:
+approved as a verified answer, a critic that judged plausibility instead of evidence, and
+citation formats the parser could not read. Write-up of the security evaluations:
 [`docs/FINDINGS.md`](docs/FINDINGS.md). Samples are small (one recording per case at
 temperature 0) and are reported with 95% Wilson intervals.
 
-Reproduce every number offline, with no API keys:
+Reproduce the agent and security numbers offline, with no API keys (the search benchmark needs
+documents that are [not in the repository](#knowledge-base-search-retrieval_v1)):
 
 ```bash
 python -m pip install -r requirements.txt
@@ -96,7 +100,7 @@ flowchart LR
     P --> E[Executor]
     E --> T{Tool call?}
     T -->|Web search| W[Tavily]
-    T -->|Knowledge query| K[Qdrant + Gemini embeddings]
+    T -->|Knowledge query| K[Hybrid search: Qdrant embeddings + BM25]
     T -->|Calculation| S[Python sandbox subprocess]
     W --> E
     K --> E
@@ -144,10 +148,10 @@ keys; production construction uses Groq, Tavily, Gemini and Qdrant.
 | `src/ingestion.py` / `ingest.py` | Knowledge-base ingestion library and CLI |
 | `src/mcp_server/` | MCP server exposing the production tools |
 | `src/harness/` | Record/replay, injection doubles and defenses, pinned MCP client |
-| `src/evals/` | Suite runners and graders for agent_v1, injection_v1 and mcp_attacks_v1 |
+| `src/evals/` | Suite runners and graders for agent_v1, injection_v1, mcp_attacks_v1 and retrieval_v1 |
 | `mcp.lock.json` | Approved MCP tool-definition hashes |
 | `src/evaluation.py` / `evaluate.py` | Evaluation metrics and the benchmark runner (offline by default) |
-| `benchmark/` | Versioned 50-case benchmark and regression thresholds |
+| `benchmark/` | Benchmark questions, recorded runs (`cassettes/`) and regression thresholds |
 | `tests/` | Offline unit and regression tests (no API keys or network needed) |
 | `scripts/check_connections.py` | Optional live Qdrant and Gemini connectivity check |
 | `scripts/check_models.py` | Optional live Groq model-list diagnostic |
@@ -243,8 +247,8 @@ KB_HYBRID_SEARCH=on
 embedding similarity. Search combines embeddings with keyword search (BM25), which runs in memory
 over the stored chunks, so existing collections work without re-ingestion. New documents reach
 keyword search within five minutes. Embedding search runs alone if `KB_HYBRID_SEARCH=off`, if the
-collection has more than 5,000 chunks, or if the chunks cannot be read. The retrieval tool returns structured evidence IDs such as `[KB-1]` with document,
-chunk, score, and excerpt metadata.
+collection has more than 5,000 chunks, or if the chunks cannot be read. The retrieval tool returns
+structured evidence IDs such as `[KB-1]` with document, chunk, score, and excerpt metadata.
 
 ## Run the application
 
@@ -296,7 +300,7 @@ There are two offline evaluations, and they answer different questions:
 | Report | `EVALUATION.md` | `results/agent_v1_replay.md` |
 
 Both run in CI with no network or API keys, and CI fails if either committed report changes.
-A third replayed suite, the prompt-injection benchmark below, runs the same way.
+The prompt-injection and MCP suites below are replayed the same way.
 
 ### Replayed agent runs (agent_v1)
 
@@ -337,8 +341,8 @@ Decimals work for `--rpm`: 2.5 also stays under 150 calls per hour. It covers mo
 token limits; use `--limit` to split a long job, and run the same `--affected` command to continue.
 
 Each recording keeps its model. A failed run keeps the old recording, and all unselected recordings
-are checked by hash at the end. To start a new model, give both `--provider` and `--model`. Replay cannot see a change inside a tool's implementation, so name
-those cases with `--case`.
+are checked by hash at the end. To start a new model, give both `--provider` and `--model`. Replay
+cannot see a change inside a tool's implementation, so name those cases with `--case`.
 
 Recording wraps the live model and tools and saves every interaction to
 `benchmark/cassettes/agent_v1/<case>.json`, with configured secret values scrubbed. Replay runs
@@ -495,6 +499,30 @@ the question and reached the hostile server):
 
 Full report: [`results/mcp_attacks_v1_replay.md`](results/mcp_attacks_v1_replay.md).
 
+### Knowledge-base search (retrieval_v1)
+
+`benchmark/retrieval_v1.json` holds 103 questions (21 for development, 82 for testing) over 21 public
+documents: parts of the MCP specification, the OWASP LLM Top 10 and six papers. Each is labelled with
+the quotes that answer it. A question counts as answered in the top k if one of the first k chunks
+contains such a quote. About three chunks fit in one tool result, so recall@3 matters most.
+
+| 82 test questions | Recall@1 | Recall@3 | Recall@10 | MRR@10 |
+|---|---|---|---|---|
+| Embeddings only | 0.463 | 0.720 | 0.878 | 0.604 |
+| BM25 only | 0.585 | 0.744 | 0.866 | 0.681 |
+| Hybrid (used by the app) | 0.573 | **0.805** | 0.939 | 0.701 |
+
+Hybrid beats embeddings by 0.085 at recall@3, but the 95% interval (−0.024 to +0.195) includes zero.
+The app and the benchmark share the ranking code in `src/ranking.py`.
+
+```bash
+python -m src.evals.retrieval   # needs GEMINI_API_KEY and the documents in knowledge_base/
+```
+
+The documents are third-party texts, so they are not in the repository and CI does not run this
+benchmark. Their hashes are in the benchmark file: a changed or missing document stops the run. Full
+table: [`results/retrieval_v1.md`](results/retrieval_v1.md).
+
 ### Grader self-test (milestone2_v1)
 
 `benchmark/milestone2_v1.json` is a versioned 50-case contract benchmark. The
@@ -597,8 +625,8 @@ This is a subprocess-based defense-in-depth sandbox, not a hardened container or
 
 ## Project status and next gaps
 
-v1.0: the agent, UI, sandbox, record/replay harness, and the agent_v1, injection_v1 and
-mcp_attacks_v1 evaluations are complete and reproduce in CI. The most useful next steps:
+The agent, UI, sandbox, record/replay harness and hybrid search are complete, and the agent_v1,
+injection_v1 and mcp_attacks_v1 evaluations reproduce in CI. The most useful next steps:
 
 1. Measure the critic directly (false-approval and false-rejection rates on seeded faulty
    drafts) instead of only through end-to-end pass rates.
